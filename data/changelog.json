@@ -3,7 +3,7 @@
     {
       "date": "2026-12-05",
       "title": "No moves: a second harness preprint, and one correction",
-      "summary": "The whole watchlist was checked except Artificial Analysis, whose API could not be reached, so the model digest was not refreshed and still reads as of December 4, 2026. Nothing moved: a new preprint and three earlier pieces add evidence, and one line about Zmiev's essay is corrected.",
+      "summary": "The whole watchlist was checked except Artificial Analysis, whose API could not be reached, so the model digest was not refreshed and still reads as of December 4, 2026. Nothing moved: a preprint posted this week and three earlier pieces add evidence, and one line about Zmiev's essay is corrected.",
       "items": [
         { "type": "note", "workflow": "decide-less-harness", "text": "HarnessTax, a preprint posted to arXiv on December 3, found that for a given model the harness barely changes the success rate but changes cost a lot, with the four-tool Pi on the cost-success frontier throughout. It is now cited in four entries; no positions change.", "sources": ["harnesstax"] },
         { "type": "note", "workflow": "risk-tiered-oversight", "text": "Ramp's engineering leaders told The Pragmatic Engineer that an agent decides which changes need a human reviewer, and that shipping low-risk changes with no human is still an experiment.", "sources": ["orosz-ramp"] },
