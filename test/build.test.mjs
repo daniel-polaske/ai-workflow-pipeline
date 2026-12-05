@@ -1,6 +1,7 @@
 // The built site: every page is there, every link resolves, every statement is cited.
 
 import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
@@ -109,4 +110,16 @@ test('the single-file preview is self-contained', async () => {
   for (const id of ['page-home', 'page-models', 'page-log', 'page-sources']) assert.ok(html.includes(`id="${id}"`), id);
   const ids = new Set([...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]));
   for (const match of html.matchAll(/href="#([^"]+)"/g)) assert.ok(ids.has(match[1]), `preview link #${match[1]} goes nowhere`);
+});
+
+test('the Worker configuration has what Cloudflare needs to publish and to preview', async () => {
+  const text = await readFile(path.join(root, 'wrangler.jsonc'), 'utf8');
+  const config = JSON.parse(text.replace(/^\s*\/\/.*$/gm, ''));
+  const pkg = JSON.parse(await readFile(path.join(root, 'package.json'), 'utf8'));
+  assert.equal(config.name, pkg.name, 'the Worker is named after the project');
+  assert.equal(config.assets.directory, './dist', 'the Worker serves what the build writes');
+  assert.equal(config.assets.not_found_handling, '404-page');
+  assert.equal(config.main, undefined, 'static assets only: no Worker script');
+  // `npx wrangler preview` stops with an error when this block is missing, even if it would be empty.
+  assert.deepEqual(config.previews, {}, 'preview builds need a previews block');
 });

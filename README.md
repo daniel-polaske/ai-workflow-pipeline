@@ -57,8 +57,8 @@ test/               the rules, tested
 The site is a Worker with static assets and no Worker script:
 [`wrangler.jsonc`](wrangler.jsonc) tells Cloudflare to serve `dist/`. Connect
 the repository once with Workers Builds. After that, every merge to `main`
-publishes. With preview builds on, every other branch gets a preview address
-to look at before merging.
+publishes. With preview builds on, every push to any other branch gets a
+Preview of its own to look at before merging.
 
 1. Cloudflare dashboard: **Workers & Pages**, then **Create application**,
    then **GitHub**. Authorize GitHub if asked, and pick this repository.
@@ -75,15 +75,18 @@ to look at before merging.
 
 3. **Save and Deploy**. The site is then live on the Worker's `workers.dev`
    address. Add your own domain in the Worker's settings if you want one.
-4. For a preview of every pull request: the Worker's **Settings**, then
-   **Build**, then **Branch control**, and check **Enable Preview Builds** if
-   it is not already on. Cloudflare then comments on each pull request with
-   the preview's address.
+4. For Previews: the Worker's **Settings**, then **Build**, then **Branch
+   control**, and make sure **Enable Preview Builds** is checked. Each push
+   to a branch other than `main` then builds a Preview, and Cloudflare
+   comments its address on the pull request.
 5. Put the site's address in `data/site.json` as `url` (no trailing slash).
    That switches on canonical links, absolute feed links and a sitemap.
 
 Things worth knowing:
 
+- Preview builds run `npx wrangler preview`, which needs the `previews` block
+  in `wrangler.jsonc`. It is empty because the site has no variables, secrets
+  or bindings; without the block the preview build stops with an error.
 - The build image reads `.node-version` (22), the same file the tests on
   GitHub use.
 - Wrangler is not a dependency of this repository: `npx` fetches the current
