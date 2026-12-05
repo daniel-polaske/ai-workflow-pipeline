@@ -59,7 +59,7 @@
     {
       "name": "Artificial Analysis",
       "url": "https://artificialanalysis.ai/",
-      "why": "Independent model measurements. Its site terms bar automated scraping, so an unattended run reads it only through its API or MCP server: see docs/UPDATE_PLAYBOOK.md."
+      "why": "Independent model measurements. Its site terms bar automated scraping, so an unattended run reads it only through its API: see docs/UPDATE_PLAYBOOK.md."
     }
   ]
 }

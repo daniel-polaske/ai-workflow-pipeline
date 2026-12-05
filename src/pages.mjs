@@ -186,7 +186,7 @@ function picksBlock(ctx, { heading = 'h2', linkToProfiles = true, byline = true 
   const open = raw(`<${heading}>`);
   const close = raw(`</${heading}>`);
   return html`${open}Which model for which job${close}
-    ${byline ? html`<p class="byline">Read from <a href="${m.attribution.url}">${m.attribution.name}</a> on ${shortDate(m.asOf)}, ${m.indexVersion}${ctx.cite(m.basisSources)}. These are levels, not their figures: follow the links for the numbers.</p>` : ''}
+    ${byline ? html`<p class="byline">Based on data from <a href="${m.attribution.url}">${m.attribution.name}</a>, read on ${shortDate(m.asOf)}, ${m.indexVersion}${ctx.cite(m.basisSources)}. These are levels, not their figures: follow the links for the numbers.</p>` : ''}
     <dl class="picks">
       ${m.picks.map((p) => html`<div class="pick"><dt>${prose(p.job)}</dt><dd><strong>${prose(p.reach)}</strong> ${prose(p.why)}${ctx.cite(p.sources)}</dd></div>`)}
     </dl>
@@ -257,6 +257,20 @@ export function timelinePage(ctx) {
 
 // ---- models page ---------------------------------------------------------------
 
+/** One sentence on how fresh the levels are, and by which route they arrived. */
+function refreshLine(m) {
+  if (!m.automatedRefresh) return `Read on ${shortDate(m.asOf)}.`;
+  const names = (mode) => Object.values(m.scales).filter((scale) => scale.refresh === mode).map((scale) => scale.label.toLowerCase());
+  const list = (items) => (items.length > 1 ? `${items.slice(0, -1).join(', ')} and ${items.at(-1)}` : items[0]);
+  return `The ${list(names('api'))} levels come through their API, last on ${shortDate(m.asOf)}. The ${list(names('manual'))} levels are read from their published pages, last on ${shortDate(m.manualAsOf)}.`;
+}
+
+/** Where one scale's levels come from. Said only once the two routes differ. */
+function scaleNote(m, scale) {
+  if (!m.automatedRefresh) return '';
+  return scale.refresh === 'api' ? ' Refreshed through their API.' : ' Read from their published pages.';
+}
+
 function licenseText(model) {
   return model.license === 'open' ? model.licenseNote ?? 'Open weights' : 'Proprietary';
 }
@@ -267,8 +281,9 @@ export function modelsPage(ctx) {
   const main = html`
     <section class="page-head">
       <h1>Model digest</h1>
-      <p class="lede">What each leading model is and is not good for, read from the measurements <a href="${m.attribution.url}">${m.attribution.name}</a> publishes.</p>
-      <p class="byline">${prose(m.note)} Read on ${shortDate(m.asOf)}, ${m.indexVersion}${ctx.cite(m.basisSources)}.</p>
+      <p class="lede">What each leading model is and is not good for.</p>
+      <p class="byline">Based on data from <a href="${m.attribution.url}">${m.attribution.name}</a>. ${prose(m.note)}</p>
+      <p class="byline">${refreshLine(m)} ${m.indexVersion}${ctx.cite(m.basisSources)}. This digest is an independent reading and does not represent the views or endorsement of ${m.attribution.name}.</p>
     </section>
 
     <section class="digest">
@@ -290,7 +305,7 @@ export function modelsPage(ctx) {
       <details class="rules">
         <summary>How the levels are assigned</summary>
         <dl>
-          ${scaleKeys.map((k) => html`<div><dt>${m.scales[k].label}</dt><dd>${prose(m.scales[k].basis)}${ctx.cite([m.scales[k].source])}. ${prose(m.scales[k].rule)}</dd></div>`)}
+          ${scaleKeys.map((k) => html`<div><dt>${m.scales[k].label}</dt><dd>${prose(m.scales[k].basis)}${ctx.cite([m.scales[k].source])}. ${prose(m.scales[k].rule)}${scaleNote(m, m.scales[k])}</dd></div>`)}
         </dl>
       </details>
     </section>
@@ -383,7 +398,7 @@ export function sourcesPage(ctx) {
 
       <h2>How the daily update runs</h2>
       <p>Each day an AI agent reads the sources on the watchlist below, checks them against the timeline and proposes any change as a pull request. A person reviews it, and the site republishes when it is merged. The procedure is ${playbook}.</p>
-      <p>The model digest is a reading of the measurements ${data.models.attribution.name} publishes. Their figures stay on their site: this one gives levels, assigned by the rules on the <a href="${ctx.link('/models/')}">models page</a>, and links to each model’s page there.</p>
+      <p>The model digest is based on data from ${data.models.attribution.name}. Their figures stay on their site: this one gives levels, assigned by the rules on the <a href="${ctx.link('/models/')}">models page</a>, and links to each model’s page there. It is an independent reading and does not represent their views or endorsement.</p>
       <p>This is one reader’s judgment, drafted with an AI model and checked by a person. It will be wrong sometimes. The sources are there so you can check.</p>
     </section>
 
@@ -444,7 +459,7 @@ function footer(ctx) {
   const repo = site.repository;
   return html`<footer class="site-foot">
     <p>Drafted each day by an AI agent from the sources cited, then reviewed and merged by ${site.maintainer.url ? html`<a href="${site.maintainer.url}">${site.maintainer.name}</a>` : site.maintainer.name}. Latest reading: ${shortDate(changelog.entries[0].date)}.</p>
-    <p>Model measurements belong to <a href="${models.attribution.url}">${models.attribution.name}</a>. This site gives a reading of them, not the figures.</p>
+    <p>The model digest is based on data from <a href="${models.attribution.url}">${models.attribution.name}</a>. It is an independent reading: it gives levels, not their figures, and does not represent their views or endorsement.</p>
     <p class="foot-links"><a href="${ctx.link('/sources/')}">Sources and method</a>${ctx.single ? '' : html` <a href="${ctx.asset('feed.xml')}">Feed</a>`}${repo?.public && repo.url ? html` <a href="${repo.url}">Source</a>` : ''}</p>
   </footer>`;
 }

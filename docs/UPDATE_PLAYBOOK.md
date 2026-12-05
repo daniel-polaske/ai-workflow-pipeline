@@ -49,20 +49,68 @@ work by the same authors and for direct responses to anything already cited.
 
 ### Artificial Analysis
 
-The model digest is a reading of Artificial Analysis's measurements. Their
-website's terms do not allow automated scraping, so an unattended run must
-**not** fetch pages from artificialanalysis.ai.
+The model digest is based on Artificial Analysis's data. There are two ways to
+read it, and the rules differ.
 
-- If this session has their API key (`AA_API_KEY`) or their MCP server
-  connected, use that, and refresh the digest (step 4).
-- If it has neither, leave `data/models.json` alone and say in the changelog
-  summary that the model digest was not refreshed, with its `asOf` date.
-- A person working interactively, who asks for the digest to be refreshed, may
-  read the site in the ordinary way.
+**Their website.** Its terms do not allow automated scraping. An unattended
+run must **not** fetch their web pages. The API address the script below calls
+is the one exception on that host. When the owner asks for a re-read in an
+interactive session, the pages may be read in the ordinary way.
 
-Whichever way it is read: never copy their figures into the data. The digest
-holds levels (see `scales` in `data/models.json`), written in our own words,
-with a link to each model's page. Credit them wherever the digest appears.
+**Their API.** It is made for automated use. On the free plan it returns, for
+each model, the Intelligence Index, the six capability indexes, the cost of an
+index task, the time to the first answer token, and token prices. It does not
+return time per task or the AA-Omniscience results, so the `pace`, `unsure`
+and `recall` levels cannot be refreshed this way. They come from the published
+pages, and `manualAsOf` in `data/models.json` records when they were last read.
+
+In an unattended run:
+
+1. Ask the API, through the script:
+
+   ```sh
+   npm run levels -- --fetch --write --date YYYY-MM-DD
+   ```
+
+   There is no key to find. The cloud environment adds it to the request after
+   it leaves the session, so do not look for one, print one or pass one. With
+   `automatedRefresh` set to `false` in `data/models.json`, `--write` writes
+   nothing and the command only reports.
+2. If the script says the host could not be reached or the request was
+   refused, do not retry and do not try another route to that host. If the
+   session has the "Artificial Analysis" connector, use it instead: call its
+   free model-list tool for every page (it was named `aa_language_models_free`
+   when this was written; the connector's help tool lists the current names).
+   A session usually saves results that large to files. Pass each saved file
+   to the script. If a result arrives inline instead, write it to a file
+   outside the repository exactly as returned.
+
+   ```sh
+   npm run levels -- --file /tmp/aa-1.json --file /tmp/aa-2.json --write --date YYYY-MM-DD
+   ```
+
+3. If neither route works, leave `data/models.json` alone, and say in the
+   changelog summary that the model digest was not refreshed, with its `asOf`
+   date. Say which route failed, and how, in the pull request.
+4. Read the report. If it says no model records were found, the list has
+   changed shape: change nothing in the digest and say so in the pull request.
+   If it says one model was not found and names a near match that is plainly
+   the same model, set `aaName` on that model in `data/models.json` to the
+   name the list uses, without the effort suffix in brackets, and run again.
+5. If `automatedRefresh` is `false`, stop here. Keep what the report says out
+   of the pull request and the changelog. Mention only in your closing message
+   that levels would change, and how many. The owner switches
+   `automatedRefresh` on.
+6. If `automatedRefresh` is `true`, the levels are now written. Carry on to
+   step 4, "Refresh the model digest".
+7. Delete any saved files. Never commit the raw list.
+
+Whichever way the data is read: their figures never go into the data files,
+the changelog or a pull request. The digest holds levels (see `scales` in
+`data/models.json`), written in our own words, with a link to each model's
+page. A level name, a rank ("first on the engineering index") or a plain
+comparison ("about a tenth of the cost") is fine; a table of their numbers is
+not. Keep their credit and the no-endorsement line wherever the digest appears.
 
 ## 2. Decide what changes
 
@@ -125,15 +173,28 @@ says what was checked and what, if anything, changed. `items` may be empty.
 
 ## 4. Refresh the model digest (only when step 1 allows it)
 
-- Set `asOf` to today and `indexVersion` to the version they state.
-- Re-derive each model's levels with the rules in `scales.*.rule`. If the
-  leader changes, capability levels are relative to the new leader.
-- Add models that have entered the top of their leaderboard; drop ones that
-  have been superseded by a newer version of the same model.
-- Rewrite `use`, `avoid` and `tip` lines whose basis changed. Each line gives
-  its reason and cites the page it rests on.
+`npm run levels -- ... --write` has already set the `capability`, `cost` and
+`wait` levels, `asOf` and `indexVersion`. The rest is judgment:
+
+- For every level that changed, and every rank the report shows differently
+  from what a line claims, rewrite that model's `use`, `avoid` and `tip`
+  lines. Each line gives its reason and cites what it rests on.
+- Lines that rest on the API cite the source `aa-api`. Add it to
+  `data/sources.json` the first time, with today's date as `accessed`, and
+  update that date on each refresh:
+
+  ```json
+  { "id": "aa-api", "cite": "Artificial Analysis API", "title": "Artificial Analysis data API: free model list", "author": "Artificial Analysis", "publisher": "Artificial Analysis", "accessed": "YYYY-MM-DD", "url": "https://artificialanalysis.ai/data-api/docs", "kind": "benchmark" }
+  ```
+
+- If the report lists a model near the top that the digest lacks, add it with
+  the three levels the API gives and `unread` for `pace`, `unsure` and
+  `recall`. If a model has been replaced by a newer version of itself, drop
+  the old one.
+- Leave `pace`, `unsure`, `recall` and `manualAsOf` alone. Only a re-read of
+  their pages, asked for by the owner in an interactive session, changes them.
 - Update `picks` if a different model now fits a job better.
-- Add a `model` item to the changelog saying what changed.
+- Add a `model` item to the changelog saying what changed, in words.
 
 ## 5. Check
 

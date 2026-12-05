@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // A minimal static server for looking at dist/ locally: npm run serve
-// (then open http://localhost:4173). Not for production; Cloudflare Pages serves the real site.
+// (then open http://localhost:4173). Not for production; Cloudflare serves the real site.
 
 import { createServer } from 'node:http';
 import { readFile, stat } from 'node:fs/promises';

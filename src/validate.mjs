@@ -203,12 +203,26 @@ export function validate(data) {
   if (!isText(m.attribution?.name) || !httpsUrl(m.attribution?.url)) err('models.json', 'attribution needs a name and an https url');
   checkProse('models.json note', m.note);
   const scales = m.scales ?? {};
+  if (!isFullDate(m.manualAsOf)) err('models.json', 'manualAsOf must be YYYY-MM-DD');
+  if (typeof m.automatedRefresh !== 'boolean') err('models.json', 'automatedRefresh must be true or false');
   for (const [key, scale] of Object.entries(scales)) {
     const where = `models.json scales.${key}`;
     if (!isText(scale.label) || !isText(scale.basis)) err(where, 'needs a label and a basis');
     if (!isText(scale.rule)) err(where, 'needs a rule saying how levels are assigned');
     checkSources(where, [scale.source]);
     if (!scale.levels || !Object.keys(scale.levels).length) err(where, 'has no levels');
+    if (!['api', 'manual'].includes(scale.refresh)) err(where, 'refresh must be "api" or "manual"');
+    if (scale.refresh === 'api') {
+      const steps = Array.isArray(scale.bands?.steps) ? scale.bands.steps : [];
+      if (!steps.length) err(where, 'is refreshed through the API, so it needs bands.steps');
+      steps.forEach((step, i) => {
+        if (!Object.hasOwn(scale.levels ?? {}, step.level)) err(where, `bands step ${i} names a level that is not in levels`);
+        const bounded = typeof step.atLeast === 'number' || typeof step.below === 'number';
+        if (!bounded && i !== steps.length - 1) err(where, `bands step ${i} has no bound; only the last step may be open`);
+      });
+      const last = steps.at(-1);
+      if (last && (typeof last.atLeast === 'number' || typeof last.below === 'number')) err(where, 'the last bands step must be open, to catch every remaining value');
+    }
   }
   (m.picks ?? []).forEach((p, i) => {
     const where = `models.json picks[${i}]`;
@@ -228,6 +242,7 @@ export function validate(data) {
     if (!isDate(model.released)) err(where, `released "${model.released}" is not a date`);
     if (!LICENSES.includes(model.license)) err(where, `license must be one of ${LICENSES.join(', ')}`);
     checkSources(`${where} page`, [model.page]);
+    if (model.aaName !== undefined && !isText(model.aaName)) err(where, 'aaName, when given, is the name Artificial Analysis lists the model under');
     for (const [key, level] of Object.entries(model.levels ?? {})) {
       if (!scales[key]) err(where, `level "${key}" has no matching scale`);
       else if (!Object.hasOwn(scales[key].levels, level)) err(where, `"${level}" is not a level of ${key}`);

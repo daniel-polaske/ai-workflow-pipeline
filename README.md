@@ -1,4 +1,4 @@
-# AI Workflow Timeline
+# AI Workflow Pipeline
 
 A daily reading of which AI engineering workflows are **dead**, **dying**,
 **alive** and **being born**, with a digest of what each leading model is and
@@ -12,7 +12,7 @@ next, and people keep using them for months afterward. This site keeps track.
 
 The whole site is built from six JSON files by one script with no
 dependencies. A change to the data is a pull request; merging it publishes the
-site on Cloudflare Pages.
+site on Cloudflare Workers.
 
 ## Run it
 
@@ -24,6 +24,7 @@ npm run build     # write the site to dist/
 npm run serve     # build, then serve dist/ at http://localhost:4173
 npm run format    # rewrite data/*.json in the house layout
 npm run preview   # the whole site as one self-contained file: dist/preview.html
+npm run levels -- --fetch   # report the model levels Artificial Analysis's API gives today
 ```
 
 ## What is where
@@ -38,41 +39,59 @@ data/               the content: everything the site says
   site.json         title, address, maintainer, the automerge switch
 src/                templates, validator, colors, stylesheet, the strip graphic
 build.mjs           data -> dist/
+scripts/aa-levels.mjs     model levels from Artificial Analysis's free model list
+wrangler.jsonc      tells Cloudflare to serve dist/ as static assets
 docs/UPDATE_PLAYBOOK.md   the procedure for the daily reading
 test/               the rules, tested
 .github/workflows/  tests on every pull request; optional auto-merge
 ```
 
-## Publish on Cloudflare Pages
+## Publish on Cloudflare Workers
 
-Connect the repository once. After that, every merge to `main` publishes, and
-every pull request gets a preview deployment to look at before merging.
+The site is a Worker with static assets and no Worker script:
+[`wrangler.jsonc`](wrangler.jsonc) tells Cloudflare to serve `dist/`. Connect
+the repository once with Workers Builds. After that, every merge to `main`
+publishes. With preview builds on, every other branch gets a preview address
+to look at before merging.
 
-1. Cloudflare dashboard: **Workers & Pages**, then **Create application**, then
-   the Pages option, **Import an existing Git repository**.
-2. Choose **GitHub**, authorize it for this repository, and select it.
-3. Under **Set up builds and deployments**:
+1. Cloudflare dashboard: **Workers & Pages**, then **Create application**,
+   then **GitHub**. Authorize GitHub if asked, and pick this repository.
+2. Configure the project:
 
    | Setting | Value |
    | --- | --- |
-   | Project name | `ai-workflow-timeline` (this becomes the `pages.dev` hostname; keep `name` in `wrangler.toml` the same) |
-   | Production branch | `main` |
-   | Framework preset | None |
+   | Worker name | `ai-workflow-pipeline`. It must match `name` in `wrangler.jsonc`, or the build fails. |
+   | Git branch | `main` |
    | Build command | `npm run build` |
-   | Build output directory | `dist` |
+   | Deploy command | `npx wrangler deploy` (the default) |
+   | Preview command | `npx wrangler preview` (the default) |
+   | Root directory | leave empty |
 
-4. **Save and Deploy**.
-5. When it is live, put the site's address in `data/site.json` as `url` (no
-   trailing slash). That switches on canonical links, absolute feed links and
-   a sitemap.
+3. **Save and Deploy**. The site is then live on the Worker's `workers.dev`
+   address. Add your own domain in the Worker's settings if you want one.
+4. For a preview of every pull request: the Worker's **Settings**, then
+   **Build**, then **Branch control**, and check **Enable Preview Builds** if
+   it is not already on. Cloudflare then comments on each pull request with
+   the preview's address.
+5. Put the site's address in `data/site.json` as `url` (no trailing slash).
+   That switches on canonical links, absolute feed links and a sitemap.
 
-The build image reads `.node-version` (22). `dist/_headers` sets a strict
-content security policy and long cache lifetimes for the hashed assets.
+Things worth knowing:
 
-Cloudflare's documentation now points new Git-connected sites toward Workers
-Builds. Pages still works and is what this repository is set up for; because
-the build is just `npm run build` into `dist/`, moving later is a matter of
-swapping `wrangler.toml` for a static-assets Worker configuration.
+- The build image reads `.node-version` (22), the same file the tests on
+  GitHub use.
+- Wrangler is not a dependency of this repository: `npx` fetches the current
+  release at deploy time. To pin it, add it to `devDependencies` and commit the
+  lockfile.
+- `dist/_headers` sets a strict content security policy and long cache
+  lifetimes for the hashed assets. Workers reads that file the same way Pages
+  did. `dist/404.html` is served for unknown addresses.
+- The content security policy allows scripts and styles from this site only.
+  If you put the site on your own domain and switch on something that injects
+  a script there, such as Web Analytics, add its host to the policy in
+  `build.mjs`.
+- Cloudflare recommends Workers with static assets over Pages for new
+  projects, which is why this is not a Pages project.
 
 ### Protect `main`
 
@@ -87,7 +106,8 @@ A scheduled Claude task runs once a day. It follows
 [`docs/UPDATE_PLAYBOOK.md`](docs/UPDATE_PLAYBOOK.md): read the watchlist,
 decide what the day's reading changes, edit `data/`, run the tests, and open a
 pull request named `Daily reading: YYYY-MM-DD` from a `daily/` branch. You
-review it (the Pages preview shows exactly what would be published) and merge.
+review it (the preview address Cloudflare builds for the branch shows exactly
+what would be published) and merge.
 
 If you would rather not merge by hand every day, set `updates.automerge` to
 `true` in `data/site.json` and turn on "Allow auto-merge" in the repository
@@ -99,9 +119,14 @@ statement is right, so nobody reads the day's changes before they are public.
 To run the update yourself, or to recreate the scheduled task, give an agent
 this:
 
-> Clone `OWNER/REPO` with push access and follow `docs/UPDATE_PLAYBOOK.md`
+> In `daniel-polaske/ai-workflow-pipeline`, follow `docs/UPDATE_PLAYBOOK.md`
 > from start to finish for today's date in America/Chicago. Open the pull
 > request it describes. Do not merge it and do not push to `main`.
+
+The task needs two things from its Claude cloud environment: push access to
+this repository through the Claude GitHub App, and the Artificial Analysis key
+described below. Without the key it still does the workflow reading and says
+the model digest was not refreshed.
 
 ## The rules the build enforces
 
@@ -120,23 +145,92 @@ this:
 
 ## The model digest and Artificial Analysis
 
-The digest is a reading of the measurements
-[Artificial Analysis](https://artificialanalysis.ai/) publishes. Three things
-follow from their terms, and the site is built around them:
+The digest is based on data from
+[Artificial Analysis](https://artificialanalysis.ai/). It never repeats their
+figures. It gives levels ("Top tier", "Usually abstains"), assigned by the
+rules in `data/models.json` under `scales`; it credits them and says it is not
+endorsed by them wherever it appears; and it links to each model's page for
+the numbers.
 
-- **Their figures stay on their site.** The digest gives levels ("Top tier",
-  "Usually abstains"), assigned by the rules in `data/models.json` under
-  `scales`, and links to each model's page for the numbers.
-- **They are credited** wherever the digest appears.
-- **No unattended scraping.** Their website terms bar automated agents from
-  scraping it. The daily run therefore refreshes the digest only through their
-  [API or MCP server](https://artificialanalysis.ai/data-api/docs), which is
-  made for automated use and requires attribution. Until one of those is
-  connected, the digest is refreshed when a person asks for it, and its page
-  says when it was last read.
+### Where each level comes from
 
-If you want their figures themselves on the page, ask them: their terms route
-redistribution and external use through them.
+| Levels | Read from | Refreshed |
+| --- | --- | --- |
+| Capability, Cost, First answer | their API's free model list | by `npm run levels`, in the daily run |
+| Time per task, When unsure, Recall | their published pages; the free plan's API does not carry these | when you ask for a re-read; `manualAsOf` records the date |
+
+Their website terms bar automated scraping, so the unattended daily run never
+fetches their pages. It calls their API, which is made for automated use.
+
+### Set up the API (once)
+
+1. Sign in at Artificial Analysis and create a free API key under
+   [API key management](https://artificialanalysis.ai/api-key-management-redirect).
+   Keys start with `aa_`.
+2. Give the key to the Claude cloud environment the daily task runs in, as a
+   **network secret**, not as an environment variable. On the new-session
+   screen at [claude.ai/code](https://claude.ai/code), open the environment
+   selector under the message box, hover over the environment under **Cloud**
+   and select its settings icon. From a running cloud session, the caret after
+   the session title has **Edit cloud environment**. In that dialog select
+   **Network secrets**, then **Add secret**:
+
+   | Field | Value |
+   | --- | --- |
+   | Secret type | Bearer (the default) |
+   | Allowed websites | `artificialanalysis.ai` |
+   | Custom headers | header name `x-api-key`, prefix cleared, the key as the value |
+
+   On a Team or Enterprise plan the form can be shorter: **Host**
+   `artificialanalysis.ai`, **Secret type** Token, **Header** `x-api-key`.
+
+   Claude's proxy then adds the key to requests for that host after they leave
+   the session, and lets the session reach the host. The key never appears
+   inside the session, in this repository or in a pull request.
+3. Check it from a session in that environment. This prints a report and
+   changes nothing:
+
+   ```sh
+   npm run levels -- --fetch
+   ```
+
+4. Read "Their terms" below, then set `automatedRefresh` to `true` in
+   `data/models.json` when you want the daily run to write the levels it
+   derives. Until then it only reports.
+
+Anywhere else (your own machine, a CI job), pass the key in the environment:
+`AA_API_KEY=aa_... npm run levels -- --fetch`. Never commit it.
+
+### The MCP server, as well or instead
+
+Artificial Analysis also runs an MCP server at
+`https://mcp.artificialanalysis.ai/mcp`. In Claude: **Customize**, then
+**Connectors**, then **Add custom connector**; paste the address, sign in and
+pick your organization. It is the better way to ask questions in a chat
+("which of these is cheapest for bulk extraction?").
+
+For the daily job the API is the better fit: a script reads the whole list and
+does the arithmetic, so hundreds of records never pass through the model, and
+the same command works in a test. The playbook falls back to the connector when
+the API cannot be reached: it saves the tool's results to files and passes them
+to the same script with `--file`.
+
+### Their terms
+
+Read them yourself; this is a summary, not legal advice.
+
+- The free plan allows 100 API requests in each 24-hour window. A run uses one
+  per page of the list.
+- Credit is required whenever their API data is displayed or shared. The site
+  does that on every page that shows the digest.
+- Their plans page describes the free key as for internal use, with no
+  redistribution, and sends requests for redistribution rights to their team.
+  This site publishes levels derived from their data, never the data itself.
+  Whether that sits inside the free plan is their call to make, which is why
+  `automatedRefresh` ships switched off. Ask them, or take a paid plan, if you
+  want it in writing.
+- If you want their figures themselves on the page, that is redistribution:
+  ask them first.
 
 ## Editing by hand
 
@@ -155,6 +249,6 @@ Then `npm run format && npm test`.
 - Code: MIT (see `LICENSE`).
 - Typeface: [Archivo](https://github.com/Omnibus-Type/Archivo), SIL Open Font
   License (see `static/fonts/OFL.txt`).
-- Model measurements: Artificial Analysis.
+- Model digest: based on data from [Artificial Analysis](https://artificialanalysis.ai/).
 - Everything else: the authors listed in [`data/sources.json`](data/sources.json), who
   did the work this site only reads.
