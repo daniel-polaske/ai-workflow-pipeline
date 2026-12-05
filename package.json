@@ -1,0 +1,19 @@
+{
+  "name": "ai-workflow-timeline",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A daily reading of which AI workflows are dead, dying, alive and being born, with a model digest. A static site for Cloudflare Pages, built from JSON with no dependencies.",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "validate": "node build.mjs --check",
+    "test": "node --test test/*.test.mjs",
+    "format": "node scripts/format-data.mjs",
+    "preview": "node build.mjs --single-file dist/preview.html",
+    "serve": "node build.mjs && node scripts/serve.mjs"
+  },
+  "license": "MIT"
+}

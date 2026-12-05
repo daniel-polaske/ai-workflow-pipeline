@@ -1,0 +1,112 @@
+// The built site: every page is there, every link resolves, every statement is cited.
+
+import assert from 'node:assert/strict';
+import path from 'node:path';
+import { test } from 'node:test';
+import { fileURLToPath } from 'node:url';
+
+import { checkLinks, render } from '../build.mjs';
+import { loadData } from '../src/load.mjs';
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const site = await render({ root, siteUrl: '' });
+const data = await loadData(root);
+const page = (file) => String(site.files.get(file));
+
+test('the site builds without errors', () => {
+  assert.deepEqual(site.errors, []);
+  for (const file of ['index.html', 'models/index.html', 'log/index.html', 'sources/index.html', '404.html', 'feed.xml', '_headers', 'robots.txt', 'favicon.svg']) {
+    assert.ok(site.files.has(file), `${file} is missing`);
+  }
+});
+
+test('every workflow appears once on the timeline, with a cited verdict', () => {
+  const html = page('index.html');
+  for (const w of data.workflows.workflows) {
+    const starts = html.split(`<article class="wf" id="${w.id}"`).length - 1;
+    assert.equal(starts, 1, `${w.id} should appear exactly once`);
+    const article = html.slice(html.indexOf(`<article class="wf" id="${w.id}"`)).split('</article>')[0];
+    assert.match(article, /class="wf-verdict">[\s\S]*?class="cite"/, `${w.id} has no cited verdict`);
+    const cites = article.split('class="cite"').length - 1;
+    assert.ok(cites >= 1 + w.evidence.length, `${w.id}: every evidence item should carry a citation`);
+  }
+});
+
+test('the timeline runs from dead to being born', () => {
+  const html = page('index.html');
+  const at = ['dead', 'dying', 'alive', 'born'].map((s) => html.indexOf(`<section class="stage" id="${s}"`));
+  assert.ok(at.every((i) => i > 0));
+  assert.deepEqual([...at].sort((a, b) => a - b), at);
+  const ids = [...html.matchAll(/<article class="wf" id="([^"]+)"/g)].map((m) => m[1]);
+  const positions = ids.map((id) => data.workflows.workflows.find((w) => w.id === id).pos);
+  assert.deepEqual([...positions].sort((a, b) => a - b), positions, 'entries should be in position order');
+});
+
+test('every model appears with what to use it for and what not to', () => {
+  const html = page('models/index.html');
+  for (const m of data.models.models) {
+    const article = html.slice(html.indexOf(`id="m-${m.id}"`)).split('</article>')[0];
+    assert.ok(article.includes('Use it for') && article.includes('Not for'), m.id);
+    assert.ok(article.split('class="cite"').length - 1 >= m.use.length + m.avoid.length, `${m.id}: uncited advice`);
+  }
+  assert.ok(html.includes(data.models.attribution.url), 'the digest must credit its source');
+});
+
+test('pages carry no inline styles or scripts, so the content security policy can stay strict', () => {
+  for (const [file, content] of site.files) {
+    if (!file.endsWith('.html')) continue;
+    assert.doesNotMatch(String(content), /\sstyle="/, `${file} has an inline style`);
+    assert.doesNotMatch(String(content), /<script(?![^>]*\ssrc=)/, `${file} has an inline script`);
+    assert.doesNotMatch(String(content), /\son[a-z]+="/, `${file} has an inline event handler`);
+  }
+  assert.match(page('_headers'), /Content-Security-Policy: default-src 'none'/);
+});
+
+test('external links are https and internal links resolve', () => {
+  for (const [file, content] of site.files) {
+    if (!file.endsWith('.html')) continue;
+    for (const match of String(content).matchAll(/href="(http[^"]*)"/g)) {
+      assert.ok(match[1].startsWith('https://'), `${file} links to ${match[1]}`);
+    }
+  }
+  assert.deepEqual(checkLinks(site.files), []);
+});
+
+test('the link checker notices a dead link and a missing anchor', () => {
+  const files = new Map([
+    ['index.html', '<a href="missing/">x</a> <a href="#nowhere">y</a> <a href="other.html#there">z</a> <p id="here"></p>'],
+    ['other.html', '<p id="there"></p> <a href="./#here">back</a> <a href="https://example.com/">out</a>'],
+  ]);
+  const problems = checkLinks(files);
+  assert.equal(problems.length, 2);
+  assert.match(problems[0], /missing\//);
+  assert.match(problems[1], /#nowhere/);
+});
+
+test('the feed lists every reading', () => {
+  const xml = page('feed.xml');
+  assert.ok(xml.startsWith('<?xml version="1.0" encoding="utf-8"?>'));
+  assert.equal(xml.split('<entry>').length - 1, Math.min(30, data.changelog.entries.length));
+  assert.doesNotMatch(xml, /&(?!amp;|lt;|gt;|quot;|#39;)/, 'unescaped ampersand in the feed');
+  assert.ok(xml.includes(`<updated>${data.changelog.entries[0].date}T12:00:00Z</updated>`));
+});
+
+test('with a site address, pages get canonical links and a sitemap', async () => {
+  const withUrl = await render({ root, siteUrl: 'https://example.pages.dev/' });
+  assert.deepEqual(withUrl.errors, []);
+  assert.match(String(withUrl.files.get('models/index.html')), /<link rel="canonical" href="https:\/\/example\.pages\.dev\/models\/">/);
+  assert.match(String(withUrl.files.get('sitemap.xml')), /<loc>https:\/\/example\.pages\.dev\/log\/<\/loc>/);
+  assert.match(String(withUrl.files.get('feed.xml')), /<link rel="self" href="https:\/\/example\.pages\.dev\/feed\.xml"\/>/);
+});
+
+test('the single-file preview is self-contained', async () => {
+  const single = await render({ root, single: true, siteUrl: '' });
+  assert.deepEqual(single.errors, []);
+  assert.equal(single.files.size, 1);
+  const html = String(single.files.get('index.html'));
+  assert.ok(html.includes('data:font/woff2;base64,'));
+  assert.doesNotMatch(html, /<link rel="stylesheet"/);
+  for (const id of ['page-home', 'page-models', 'page-log', 'page-sources']) assert.ok(html.includes(`id="${id}"`), id);
+  const ids = new Set([...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]));
+  for (const match of html.matchAll(/href="#([^"]+)"/g)) assert.ok(ids.has(match[1]), `preview link #${match[1]} goes nowhere`);
+});

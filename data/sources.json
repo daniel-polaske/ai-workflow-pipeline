@@ -1,0 +1,821 @@
+{
+  "kinds": {
+    "essay": "Practitioner essay",
+    "guide": "Practitioner guide",
+    "docs": "Vendor documentation",
+    "vendor": "Vendor article",
+    "radar": "Industry assessment",
+    "research": "Research or benchmark study",
+    "press": "Interview or reporting",
+    "thread": "Community thread",
+    "benchmark": "Independent benchmark",
+    "project": "Project documentation"
+  },
+  "sources": [
+    {
+      "id": "zmiev-bitter-factory",
+      "cite": "Zmiev",
+      "title": "The Bitter Lesson Ate Your AI Factory",
+      "author": "Stanislav Zmiev",
+      "publisher": "zmievsa.org",
+      "date": "2026-10-26",
+      "url": "https://zmievsa.org/posts/the-bitter-lesson-ate-your-ai-factory/",
+      "kind": "essay",
+      "note": "The essay that prompted this page. One practitioner's view, limited by its author to frontier models; he has since added a note that the take got old faster than he expected."
+    },
+    {
+      "id": "hn-bitter-factory",
+      "cite": "Hacker News thread",
+      "title": "The bitter lesson ate your AI factory (discussion)",
+      "author": "Hacker News commenters",
+      "publisher": "Hacker News",
+      "date": "2026-12-02",
+      "url": "https://news.ycombinator.com/item?id=50727922",
+      "kind": "thread",
+      "note": "Anecdotal. Used only to show where practitioners push back, never to settle a call."
+    },
+    {
+      "id": "willison-inflection-points",
+      "cite": "Willison",
+      "title": "Three LLM inflection points in twelve months",
+      "author": "Simon Willison",
+      "publisher": "simonwillison.net",
+      "date": "2026-11-24",
+      "url": "https://simonwillison.net/2026/Nov/24/llm-inflection-points/",
+      "kind": "essay",
+      "note": "Independent developer who documents his own daily use and discloses sponsors."
+    },
+    {
+      "id": "willison-lennys-podcast",
+      "cite": "Willison",
+      "title": "Lenny's Podcast: Coding is solved, now what do we do?",
+      "author": "Simon Willison",
+      "publisher": "simonwillison.net",
+      "date": "2026-11-29",
+      "url": "https://simonwillison.net/2026/Nov/29/lennys-podcast/",
+      "kind": "essay"
+    },
+    {
+      "id": "willison-2026-so-far",
+      "cite": "Willison",
+      "title": "2026 in LLMs so far",
+      "author": "Simon Willison",
+      "publisher": "simonwillison.net",
+      "date": "2026-09-27",
+      "url": "https://simonwillison.net/2026/Sep/27/2026-in-llms-so-far/",
+      "kind": "essay"
+    },
+    {
+      "id": "willison-aep-anti-patterns",
+      "cite": "Willison, Agentic Engineering Patterns: Anti-patterns",
+      "title": "Agentic Engineering Patterns: Anti-patterns: things to avoid",
+      "author": "Simon Willison",
+      "publisher": "simonwillison.net",
+      "date": "2026-03-04",
+      "url": "https://simonwillison.net/guides/agentic-engineering-patterns/anti-patterns/",
+      "kind": "guide",
+      "note": "A chapter of his running guide; the date is its last update."
+    },
+    {
+      "id": "willison-aep-red-green-tdd",
+      "cite": "Willison, Agentic Engineering Patterns: Red/green TDD",
+      "title": "Agentic Engineering Patterns: Red/green TDD",
+      "author": "Simon Willison",
+      "publisher": "simonwillison.net",
+      "date": "2026-02-23",
+      "url": "https://simonwillison.net/guides/agentic-engineering-patterns/red-green-tdd/",
+      "kind": "guide",
+      "note": "A chapter of his running guide; the date is its last update."
+    },
+    {
+      "id": "willison-aep-subagents",
+      "cite": "Willison, Agentic Engineering Patterns: Subagents",
+      "title": "Agentic Engineering Patterns: Subagents",
+      "author": "Simon Willison",
+      "publisher": "simonwillison.net",
+      "date": "2026-03-17",
+      "url": "https://simonwillison.net/guides/agentic-engineering-patterns/subagents/",
+      "kind": "guide",
+      "note": "A chapter of his running guide; the date is its last update."
+    },
+    {
+      "id": "willison-code-illustrations",
+      "cite": "Willison",
+      "title": "Code-driven AI illustrations are more useful than images from dedicated image models",
+      "author": "Simon Willison",
+      "publisher": "simonwillison.net",
+      "date": "2026-11-28",
+      "url": "https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/",
+      "kind": "essay"
+    },
+    {
+      "id": "willison-gpt-5-6",
+      "cite": "Willison",
+      "title": "The new GPT-5.6 family: Luna, Terra, Sol",
+      "author": "Simon Willison",
+      "publisher": "simonwillison.net",
+      "date": "2026-07-09",
+      "url": "https://simonwillison.net/2026/Jul/9/gpt-5-6/",
+      "kind": "essay"
+    },
+    {
+      "id": "miessler-bitter-lesson-engineering",
+      "cite": "Miessler",
+      "title": "Bitter Lesson Engineering",
+      "author": "Daniel Miessler",
+      "publisher": "danielmiessler.com",
+      "date": "2026-02-22",
+      "url": "https://danielmiessler.com/blog/bitter-lesson-engineering",
+      "kind": "essay",
+      "note": "Independent practitioner who builds and publishes his own personal AI system."
+    },
+    {
+      "id": "miessler-intent-engineering",
+      "cite": "Miessler",
+      "title": "From Prompt Engineering to Intent Engineering",
+      "author": "Daniel Miessler",
+      "publisher": "danielmiessler.com",
+      "date": "2026-07-11",
+      "url": "https://danielmiessler.com/blog/intent-engineering",
+      "kind": "essay"
+    },
+    {
+      "id": "miessler-good-bad-harness",
+      "cite": "Miessler",
+      "title": "Good and Bad Harness Engineering",
+      "author": "Daniel Miessler",
+      "publisher": "danielmiessler.com",
+      "date": "2026-04-14",
+      "url": "https://danielmiessler.com/blog/good-and-bad-harness-engineering",
+      "kind": "essay"
+    },
+    {
+      "id": "miessler-interface-friction",
+      "cite": "Miessler",
+      "title": "Interface Friction Is AI's Most Underrated Problem",
+      "author": "Daniel Miessler",
+      "publisher": "danielmiessler.com",
+      "date": "2026-11-26",
+      "url": "https://danielmiessler.com/blog/ai-interface-friction",
+      "kind": "essay"
+    },
+    {
+      "id": "miessler-lifeos",
+      "cite": "Miessler, LifeOS",
+      "title": "LifeOS: release notes for v7.0.0, the Bitter Pill Release",
+      "author": "Daniel Miessler",
+      "publisher": "GitHub",
+      "accessed": "2026-12-04",
+      "url": "https://github.com/danielmiessler/LifeOS",
+      "kind": "project",
+      "note": "The public repository for his personal AI harness. The release notes are undated."
+    },
+    {
+      "id": "miessler-ideas",
+      "cite": "Miessler, Ideas",
+      "title": "Ideas: original concepts, with dates and references",
+      "author": "Daniel Miessler",
+      "publisher": "danielmiessler.com",
+      "accessed": "2026-12-04",
+      "url": "https://danielmiessler.com/ideas",
+      "kind": "essay",
+      "note": "His own index of ideas, each with a month and a link to the post it comes from."
+    },
+    {
+      "id": "tw-radar-themes",
+      "cite": "Thoughtworks Radar: themes",
+      "title": "Technology Radar Vol. 35: themes for this volume",
+      "author": "Thoughtworks Technology Advisory Board",
+      "publisher": "Thoughtworks",
+      "date": "2026-11-04",
+      "url": "https://www.thoughtworks.com/radar",
+      "kind": "radar",
+      "note": "Twice-yearly assessment drawn from a consultancy's client work. Rings run Adopt, Trial, Assess, Caution."
+    },
+    {
+      "id": "tw-agent-sandboxing",
+      "cite": "Thoughtworks Radar: Agent sandboxing",
+      "title": "Technology Radar Vol. 35: Agent sandboxing (Adopt)",
+      "author": "Thoughtworks Technology Advisory Board",
+      "publisher": "Thoughtworks",
+      "date": "2026-11-04",
+      "url": "https://www.thoughtworks.com/en-us/radar/techniques/agent-sandboxing",
+      "kind": "radar"
+    },
+    {
+      "id": "tw-mutation-testing",
+      "cite": "Thoughtworks Radar: Mutation testing",
+      "title": "Technology Radar Vol. 35: Mutation testing (Adopt)",
+      "author": "Thoughtworks Technology Advisory Board",
+      "publisher": "Thoughtworks",
+      "date": "2026-11-04",
+      "url": "https://www.thoughtworks.com/en-us/radar/techniques/mutation-testing",
+      "kind": "radar"
+    },
+    {
+      "id": "tw-progressive-context-disclosure",
+      "cite": "Thoughtworks Radar: Progressive context disclosure",
+      "title": "Technology Radar Vol. 35: Progressive context disclosure (Adopt)",
+      "author": "Thoughtworks Technology Advisory Board",
+      "publisher": "Thoughtworks",
+      "date": "2026-11-04",
+      "url": "https://www.thoughtworks.com/en-us/radar/techniques/progressive-context-disclosure",
+      "kind": "radar"
+    },
+    {
+      "id": "tw-threat-modeling",
+      "cite": "Thoughtworks Radar: Threat modeling",
+      "title": "Technology Radar Vol. 35: Threat modeling (Adopt)",
+      "author": "Thoughtworks Technology Advisory Board",
+      "publisher": "Thoughtworks",
+      "date": "2026-11-04",
+      "url": "https://www.thoughtworks.com/en-us/radar/techniques/threat-modeling",
+      "kind": "radar"
+    },
+    {
+      "id": "tw-toxic-flow-analysis",
+      "cite": "Thoughtworks Radar: Toxic flow analysis for AI",
+      "title": "Technology Radar Vol. 35: Toxic flow analysis for AI (Trial)",
+      "author": "Thoughtworks Technology Advisory Board",
+      "publisher": "Thoughtworks",
+      "date": "2026-11-04",
+      "url": "https://www.thoughtworks.com/en-us/radar/techniques/toxic-flow-analysis-for-ai",
+      "kind": "radar"
+    },
+    {
+      "id": "tw-grilling",
+      "cite": "Thoughtworks Radar: Grilling",
+      "title": "Technology Radar Vol. 35: Grilling (Trial)",
+      "author": "Thoughtworks Technology Advisory Board",
+      "publisher": "Thoughtworks",
+      "date": "2026-11-04",
+      "url": "https://www.thoughtworks.com/en-us/radar/techniques/grilling",
+      "kind": "radar"
+    },
+    {
+      "id": "tw-interactive-visual-plans",
+      "cite": "Thoughtworks Radar: Interactive visual plans with agents",
+      "title": "Technology Radar Vol. 35: Interactive visual plans with agents (Trial)",
+      "author": "Thoughtworks Technology Advisory Board",
+      "publisher": "Thoughtworks",
+      "date": "2026-11-04",
+      "url": "https://www.thoughtworks.com/en-us/radar/techniques/interactive-visual-plans-with-agents",
+      "kind": "radar"
+    },
+    {
+      "id": "tw-managed-agents-runtime",
+      "cite": "Thoughtworks Radar: Managed agents runtime",
+      "title": "Technology Radar Vol. 35: Managed agents runtime (Trial)",
+      "author": "Thoughtworks Technology Advisory Board",
+      "publisher": "Thoughtworks",
+      "date": "2026-11-04",
+      "url": "https://www.thoughtworks.com/en-us/radar/techniques/managed-agents-runtime",
+      "kind": "radar"
+    },
+    {
+      "id": "tw-risk-tiered-human-oversight",
+      "cite": "Thoughtworks Radar: Risk-tiered human oversight",
+      "title": "Technology Radar Vol. 35: Risk-tiered human oversight (Trial)",
+      "author": "Thoughtworks Technology Advisory Board",
+      "publisher": "Thoughtworks",
+      "date": "2026-11-04",
+      "url": "https://www.thoughtworks.com/en-us/radar/techniques/risk-tiered-human-oversight",
+      "kind": "radar"
+    },
+    {
+      "id": "tw-self-improving-harness",
+      "cite": "Thoughtworks Radar: Self-improving harness",
+      "title": "Technology Radar Vol. 35: Self-improving harness (Trial)",
+      "author": "Thoughtworks Technology Advisory Board",
+      "publisher": "Thoughtworks",
+      "date": "2026-11-04",
+      "url": "https://www.thoughtworks.com/en-us/radar/techniques/self-improving-harness",
+      "kind": "radar"
+    },
+    {
+      "id": "tw-small-language-models",
+      "cite": "Thoughtworks Radar: Small language models",
+      "title": "Technology Radar Vol. 35: Small language models (Trial)",
+      "author": "Thoughtworks Technology Advisory Board",
+      "publisher": "Thoughtworks",
+      "date": "2026-11-04",
+      "url": "https://www.thoughtworks.com/en-us/radar/techniques/small-language-models",
+      "kind": "radar"
+    },
+    {
+      "id": "tw-subagents",
+      "cite": "Thoughtworks Radar: Subagents for better context management",
+      "title": "Technology Radar Vol. 35: Subagents for better context management (Trial)",
+      "author": "Thoughtworks Technology Advisory Board",
+      "publisher": "Thoughtworks",
+      "date": "2026-11-04",
+      "url": "https://www.thoughtworks.com/en-us/radar/techniques/subagents-for-better-context-management",
+      "kind": "radar"
+    },
+    {
+      "id": "tw-unattended-overnight-builds",
+      "cite": "Thoughtworks Radar: Unattended overnight agentic builds",
+      "title": "Technology Radar Vol. 35: Unattended overnight agentic builds (Trial)",
+      "author": "Thoughtworks Technology Advisory Board",
+      "publisher": "Thoughtworks",
+      "date": "2026-11-04",
+      "url": "https://www.thoughtworks.com/en-us/radar/techniques/unattended-overnight-agentic-builds",
+      "kind": "radar"
+    },
+    {
+      "id": "tw-agent-plugin-marketplace",
+      "cite": "Thoughtworks Radar: Agent plugin marketplace",
+      "title": "Technology Radar Vol. 35: Agent plugin marketplace (Trial)",
+      "author": "Thoughtworks Technology Advisory Board",
+      "publisher": "Thoughtworks",
+      "date": "2026-11-04",
+      "url": "https://www.thoughtworks.com/en-us/radar/techniques/agent-plugin-marketplace",
+      "kind": "radar"
+    },
+    {
+      "id": "tw-feedback-flywheel",
+      "cite": "Thoughtworks Radar: Feedback flywheel",
+      "title": "Technology Radar Vol. 35: Feedback flywheel (Trial)",
+      "author": "Thoughtworks Technology Advisory Board",
+      "publisher": "Thoughtworks",
+      "date": "2026-11-04",
+      "url": "https://www.thoughtworks.com/en-us/radar/techniques/feedback-flywheel",
+      "kind": "radar"
+    },
+    {
+      "id": "tw-harness-quality-evaluation",
+      "cite": "Thoughtworks Radar: Harness quality evaluation",
+      "title": "Technology Radar Vol. 35: Harness quality evaluation (Assess)",
+      "author": "Thoughtworks Technology Advisory Board",
+      "publisher": "Thoughtworks",
+      "date": "2026-11-04",
+      "url": "https://www.thoughtworks.com/en-us/radar/techniques/harness-quality-evaluation",
+      "kind": "radar"
+    },
+    {
+      "id": "tw-local-coding-models",
+      "cite": "Thoughtworks Radar: Local coding models",
+      "title": "Technology Radar Vol. 35: Local coding models (Assess)",
+      "author": "Thoughtworks Technology Advisory Board",
+      "publisher": "Thoughtworks",
+      "date": "2026-11-04",
+      "url": "https://www.thoughtworks.com/en-us/radar/techniques/local-coding-models",
+      "kind": "radar"
+    },
+    {
+      "id": "tw-programmatic-tool-calling",
+      "cite": "Thoughtworks Radar: Programmatic tool calling",
+      "title": "Technology Radar Vol. 35: Programmatic tool calling (Assess)",
+      "author": "Thoughtworks Technology Advisory Board",
+      "publisher": "Thoughtworks",
+      "date": "2026-11-04",
+      "url": "https://www.thoughtworks.com/en-us/radar/techniques/programmatic-tool-calling",
+      "kind": "radar"
+    },
+    {
+      "id": "tw-tests-as-data",
+      "cite": "Thoughtworks Radar: Tests as data over tests as code",
+      "title": "Technology Radar Vol. 35: Tests as data over tests as code (Assess)",
+      "author": "Thoughtworks Technology Advisory Board",
+      "publisher": "Thoughtworks",
+      "date": "2026-11-04",
+      "url": "https://www.thoughtworks.com/en-us/radar/techniques/tests-as-data-over-tests-as-code",
+      "kind": "radar"
+    },
+    {
+      "id": "tw-agent-instruction-bloat",
+      "cite": "Thoughtworks Radar: Agent instruction bloat",
+      "title": "Technology Radar Vol. 35: Agent instruction bloat (Caution)",
+      "author": "Thoughtworks Technology Advisory Board",
+      "publisher": "Thoughtworks",
+      "date": "2026-11-04",
+      "url": "https://www.thoughtworks.com/en-us/radar/techniques/agent-instruction-bloat",
+      "kind": "radar"
+    },
+    {
+      "id": "tw-agent-skill-cognitive-surrender",
+      "cite": "Thoughtworks Radar: Agent skill cognitive surrender",
+      "title": "Technology Radar Vol. 35: Agent skill cognitive surrender (Caution)",
+      "author": "Thoughtworks Technology Advisory Board",
+      "publisher": "Thoughtworks",
+      "date": "2026-11-04",
+      "url": "https://www.thoughtworks.com/en-us/radar/techniques/agent-skill-cognitive-surrender",
+      "kind": "radar"
+    },
+    {
+      "id": "tw-blanket-frontier-model-usage",
+      "cite": "Thoughtworks Radar: Blanket frontier model usage",
+      "title": "Technology Radar Vol. 35: Blanket frontier model usage (Caution)",
+      "author": "Thoughtworks Technology Advisory Board",
+      "publisher": "Thoughtworks",
+      "date": "2026-11-04",
+      "url": "https://www.thoughtworks.com/en-us/radar/techniques/blanket-frontier-model-usage",
+      "kind": "radar"
+    },
+    {
+      "id": "tw-coding-throughput",
+      "cite": "Thoughtworks Radar: Coding throughput as a measure of productivity",
+      "title": "Technology Radar Vol. 35: Coding throughput as a measure of productivity (Caution)",
+      "author": "Thoughtworks Technology Advisory Board",
+      "publisher": "Thoughtworks",
+      "date": "2026-11-04",
+      "url": "https://www.thoughtworks.com/en-us/radar/techniques/coding-throughput-as-a-measure-of-productivity",
+      "kind": "radar"
+    },
+    {
+      "id": "tw-human-in-the-loop-theater",
+      "cite": "Thoughtworks Radar: Human-in-the-loop theater",
+      "title": "Technology Radar Vol. 35: Human-in-the-loop theater (Caution)",
+      "author": "Thoughtworks Technology Advisory Board",
+      "publisher": "Thoughtworks",
+      "date": "2026-11-04",
+      "url": "https://www.thoughtworks.com/en-us/radar/techniques/human-in-the-loop-theater",
+      "kind": "radar"
+    },
+    {
+      "id": "tw-naive-context-compression",
+      "cite": "Thoughtworks Radar: Naive context compression",
+      "title": "Technology Radar Vol. 35: Naive context compression (Caution)",
+      "author": "Thoughtworks Technology Advisory Board",
+      "publisher": "Thoughtworks",
+      "date": "2026-11-04",
+      "url": "https://www.thoughtworks.com/en-us/radar/techniques/naive-context-compression",
+      "kind": "radar"
+    },
+    {
+      "id": "fowler-tests-as-data",
+      "cite": "Vaccari, martinfowler.com",
+      "title": "Tests as data",
+      "author": "Matteo Vaccari",
+      "publisher": "martinfowler.com",
+      "date": "2026-11-11",
+      "url": "https://martinfowler.com/articles/tests-as-data.html",
+      "kind": "essay",
+      "note": "Edited practitioner writing; this piece draws on interviews with 26 developers."
+    },
+    {
+      "id": "fowler-sdd-tools",
+      "cite": "Böckeler, martinfowler.com",
+      "title": "Understanding Spec-Driven-Development: Kiro, spec-kit, and Tessl",
+      "author": "Birgitta Böckeler",
+      "publisher": "martinfowler.com",
+      "date": "2025-10-15",
+      "url": "https://martinfowler.com/articles/exploring-gen-ai/sdd-3-tools.html",
+      "kind": "essay",
+      "note": "Hands-on comparison. More than a year old: the tools have moved since."
+    },
+    {
+      "id": "anthropic-fold-subagents",
+      "cite": "Anthropic",
+      "title": "Building agents: When to fold subagents into your main agent loop",
+      "author": "Diane Sarkis",
+      "publisher": "Anthropic",
+      "date": "2026-10-22",
+      "url": "https://claude.com/resources/articles/building-agents-when-to-fold-subagents-into-your-main-agent-loop",
+      "kind": "vendor",
+      "note": "A model vendor describing its own models. Authoritative on how they behave, not neutral on what to buy."
+    },
+    {
+      "id": "anthropic-cc-best-practices",
+      "cite": "Claude Code docs: Best practices",
+      "title": "Best practices for Claude Code",
+      "author": "Anthropic",
+      "publisher": "Claude Code Docs",
+      "accessed": "2026-12-04",
+      "url": "https://code.claude.com/docs/en/best-practices",
+      "kind": "docs",
+      "note": "Primary documentation, including a list of older advice the vendor now says to drop."
+    },
+    {
+      "id": "anthropic-cc-skills",
+      "cite": "Claude Code docs: Skills",
+      "title": "Extend Claude with skills",
+      "author": "Anthropic",
+      "publisher": "Claude Code Docs",
+      "accessed": "2026-12-04",
+      "url": "https://code.claude.com/docs/en/skills",
+      "kind": "docs"
+    },
+    {
+      "id": "anthropic-prompting-best-practices",
+      "cite": "Claude docs: Prompting best practices",
+      "title": "Prompting best practices",
+      "author": "Anthropic",
+      "publisher": "Claude Platform Docs",
+      "accessed": "2026-12-04",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+      "kind": "docs"
+    },
+    {
+      "id": "anthropic-reducing-cost",
+      "cite": "Martin, Anthropic",
+      "title": "Reducing cost and improving performance with Claude Platform",
+      "author": "Lance Martin",
+      "publisher": "Anthropic",
+      "date": "2026-09-08",
+      "url": "https://claude.com/resources/articles/reducing-cost-and-improving-performance-with-claude-platform",
+      "kind": "vendor"
+    },
+    {
+      "id": "luu-agentic-testing",
+      "cite": "Luu",
+      "title": "How well do agents use test/verification techniques?",
+      "author": "Dan Luu",
+      "publisher": "danluu.com",
+      "date": "2026-09",
+      "url": "https://danluu.com/agentic-testing/",
+      "kind": "research",
+      "note": "Independent experiment: 26 prompt conditions on one implementation task. Checked here through its search excerpt and through two writers who cite it (Zmiev and Vaccari), because the page would not load in our reader."
+    },
+    {
+      "id": "freehand",
+      "cite": "Zeng et al., Freehand",
+      "title": "Freehand: The Bitter Lesson Comes to Agent Harnesses",
+      "author": "Zezi Zeng and colleagues",
+      "publisher": "Microsoft Research project page (arXiv 2612.02442)",
+      "date": "2026-12-01",
+      "url": "https://microsoft.github.io/FreeHand/",
+      "kind": "research",
+      "note": "Preprint, not peer reviewed. Authors are at Microsoft Research and three universities."
+    },
+    {
+      "id": "google-crsi",
+      "cite": "Yu et al., Google",
+      "title": "Self-Improvement Memory Enables Continual Recursive Self-Improvement",
+      "author": "Xin Yu and colleagues",
+      "publisher": "arXiv 2611.18856",
+      "date": "2026-11",
+      "url": "https://arxiv.org/pdf/2611.18856",
+      "kind": "research",
+      "note": "Preprint, not peer reviewed. Authors are at Google and Penn State."
+    },
+    {
+      "id": "deepswe",
+      "cite": "DeepSWE, Datacurve",
+      "title": "DeepSWE: Measuring frontier coding agents on original, long-horizon engineering tasks",
+      "author": "Wenqi Huang and colleagues",
+      "publisher": "Datacurve",
+      "date": "2026-05-26",
+      "url": "https://deepswe.datacurve.ai/blog/deepswe",
+      "kind": "research",
+      "note": "A benchmark maker's own write-up. The harness comparison is a ten-task pilot."
+    },
+    {
+      "id": "huntley-shiftmag",
+      "cite": "Huntley, in ShiftMag",
+      "title": "Geoffrey Huntley on Ralph loop, curiosity and the cost of defense",
+      "author": "Mia Biberovic",
+      "publisher": "ShiftMag",
+      "date": "2026-12-03",
+      "url": "https://shiftmag.dev/geoffrey-huntley-ralph-ai-defense-verification-13682/",
+      "kind": "press",
+      "note": "Interview with the creator of the Ralph loop, who credits the idea to Krzysztof Cieślak of GitHub Next."
+    },
+    {
+      "id": "huntley-agency",
+      "cite": "Huntley",
+      "title": "nobody should type code by hand anymore. here's what's left.",
+      "author": "Geoffrey Huntley",
+      "publisher": "ghuntley.com",
+      "date": "2026-10-13",
+      "url": "https://ghuntley.com/agency/",
+      "kind": "essay",
+      "note": "Partly behind a paywall; only the open part was read."
+    },
+    {
+      "id": "shapiro-five-levels",
+      "cite": "Shapiro",
+      "title": "The Five Levels: from Spicy Autocomplete to the Dark Factory",
+      "author": "Dan Shapiro",
+      "publisher": "danshapiro.com",
+      "date": "2026-01-23",
+      "url": "https://www.danshapiro.com/blog/2026/01/the-five-levels-from-spicy-autocomplete-to-the-software-factory/",
+      "kind": "essay",
+      "note": "The post that named the Dark Factory."
+    },
+    {
+      "id": "breunig-context-state",
+      "cite": "Breunig",
+      "title": "The State of Context Engineering",
+      "author": "Drew Breunig",
+      "publisher": "dbreunig.com",
+      "date": "2026-10-24",
+      "url": "https://www.dbreunig.com/2026/10/24/the-state-of-context-engineering.html",
+      "kind": "essay",
+      "note": "Practitioner; cofounder of Cmpnd, a startup working on compound AI and DSPy, and editor of a handbook on context engineering."
+    },
+    {
+      "id": "orosz-loop-engineering",
+      "cite": "Orosz, The Pragmatic Engineer",
+      "title": "What is \"loop engineering?\"",
+      "author": "Gergely Orosz",
+      "publisher": "The Pragmatic Engineer",
+      "date": "2026-07-14",
+      "url": "https://newsletter.pragmaticengineer.com/p/what-is-loop-engineering",
+      "kind": "press",
+      "note": "Partly behind a paywall; only the open part was read. Draws on about 210 replies to a call for examples."
+    },
+    {
+      "id": "openai-gpt-5-6",
+      "cite": "OpenAI",
+      "title": "GPT-5.6: Frontier intelligence that scales with your ambition",
+      "author": "OpenAI",
+      "publisher": "OpenAI",
+      "date": "2026-07-09",
+      "url": "https://openai.com/index/gpt-5-6/",
+      "kind": "vendor",
+      "note": "A vendor's launch post reporting its own benchmark results."
+    },
+    {
+      "id": "aa-leaderboard",
+      "cite": "Artificial Analysis leaderboard",
+      "title": "LLM leaderboard: intelligence, cost per task, time per task",
+      "author": "Artificial Analysis",
+      "publisher": "Artificial Analysis",
+      "accessed": "2026-12-04",
+      "url": "https://artificialanalysis.ai/leaderboards/models",
+      "kind": "benchmark",
+      "note": "Independent benchmarker that runs its own measurements and publishes its method. Figures change as models are re-run, so the digest gives levels, not numbers."
+    },
+    {
+      "id": "aa-home",
+      "cite": "Artificial Analysis home page",
+      "title": "Capability index comparison and changelog",
+      "author": "Artificial Analysis",
+      "publisher": "Artificial Analysis",
+      "accessed": "2026-12-04",
+      "url": "https://artificialanalysis.ai/",
+      "kind": "benchmark"
+    },
+    {
+      "id": "aa-methodology",
+      "cite": "Artificial Analysis methodology",
+      "title": "Intelligence Index methodology (v5.0.2)",
+      "author": "Artificial Analysis",
+      "publisher": "Artificial Analysis",
+      "accessed": "2026-12-04",
+      "url": "https://artificialanalysis.ai/methodology/intelligence-benchmarking",
+      "kind": "benchmark"
+    },
+    {
+      "id": "aa-omniscience",
+      "cite": "Artificial Analysis: AA-Omniscience",
+      "title": "AA-Omniscience: knowledge accuracy and hallucination",
+      "author": "Artificial Analysis",
+      "publisher": "Artificial Analysis",
+      "accessed": "2026-12-04",
+      "url": "https://artificialanalysis.ai/evaluations/omniscience",
+      "kind": "benchmark"
+    },
+    {
+      "id": "aa-coding-agents",
+      "cite": "Artificial Analysis: Coding Agent Index",
+      "title": "Coding Agent Index",
+      "author": "Artificial Analysis",
+      "publisher": "Artificial Analysis",
+      "accessed": "2026-12-04",
+      "url": "https://artificialanalysis.ai/agents/coding-agents",
+      "kind": "benchmark"
+    },
+    {
+      "id": "aa-claude-fable-5-2",
+      "cite": "Artificial Analysis: Claude Fable 5.2",
+      "title": "Claude Fable 5.2: model page",
+      "author": "Artificial Analysis",
+      "publisher": "Artificial Analysis",
+      "accessed": "2026-12-04",
+      "url": "https://artificialanalysis.ai/models/claude-fable-5-2",
+      "kind": "benchmark"
+    },
+    {
+      "id": "aa-gpt-6-2-astra",
+      "cite": "Artificial Analysis: GPT-6.2 Astra",
+      "title": "GPT-6.2 Astra: model page",
+      "author": "Artificial Analysis",
+      "publisher": "Artificial Analysis",
+      "accessed": "2026-12-04",
+      "url": "https://artificialanalysis.ai/models/gpt-6-2-astra",
+      "kind": "benchmark"
+    },
+    {
+      "id": "aa-gemini-4-neon",
+      "cite": "Artificial Analysis: Gemini 4 Neon",
+      "title": "Gemini 4 Neon: model page",
+      "author": "Artificial Analysis",
+      "publisher": "Artificial Analysis",
+      "accessed": "2026-12-04",
+      "url": "https://artificialanalysis.ai/models/gemini-4-neon",
+      "kind": "benchmark"
+    },
+    {
+      "id": "aa-gemini-4-carbon",
+      "cite": "Artificial Analysis: Gemini 4 Carbon",
+      "title": "Gemini 4 Carbon: model page",
+      "author": "Artificial Analysis",
+      "publisher": "Artificial Analysis",
+      "accessed": "2026-12-04",
+      "url": "https://artificialanalysis.ai/models/gemini-4-carbon",
+      "kind": "benchmark"
+    },
+    {
+      "id": "aa-claude-opus-5-5",
+      "cite": "Artificial Analysis: Claude Opus 5.5",
+      "title": "Claude Opus 5.5: model page",
+      "author": "Artificial Analysis",
+      "publisher": "Artificial Analysis",
+      "accessed": "2026-12-04",
+      "url": "https://artificialanalysis.ai/models/claude-opus-5-5",
+      "kind": "benchmark"
+    },
+    {
+      "id": "aa-gpt-6-2-sol",
+      "cite": "Artificial Analysis: GPT-6.2 Sol",
+      "title": "GPT-6.2 Sol: model page",
+      "author": "Artificial Analysis",
+      "publisher": "Artificial Analysis",
+      "accessed": "2026-12-04",
+      "url": "https://artificialanalysis.ai/models/gpt-6-2-sol",
+      "kind": "benchmark"
+    },
+    {
+      "id": "aa-claude-sonnet-5-5",
+      "cite": "Artificial Analysis: Claude Sonnet 5.5",
+      "title": "Claude Sonnet 5.5: model page",
+      "author": "Artificial Analysis",
+      "publisher": "Artificial Analysis",
+      "accessed": "2026-12-04",
+      "url": "https://artificialanalysis.ai/models/claude-sonnet-5-5",
+      "kind": "benchmark"
+    },
+    {
+      "id": "aa-gemini-4-hydrogen",
+      "cite": "Artificial Analysis: Gemini 4 Hydrogen",
+      "title": "Gemini 4 Hydrogen: model page",
+      "author": "Artificial Analysis",
+      "publisher": "Artificial Analysis",
+      "accessed": "2026-12-04",
+      "url": "https://artificialanalysis.ai/models/gemini-4-hydrogen",
+      "kind": "benchmark"
+    },
+    {
+      "id": "aa-gpt-6-1-terra",
+      "cite": "Artificial Analysis: GPT-6.1 Terra",
+      "title": "GPT-6.1 Terra: model page",
+      "author": "Artificial Analysis",
+      "publisher": "Artificial Analysis",
+      "accessed": "2026-12-04",
+      "url": "https://artificialanalysis.ai/models/gpt-6-1-terra",
+      "kind": "benchmark"
+    },
+    {
+      "id": "aa-claude-haiku-5-5",
+      "cite": "Artificial Analysis: Claude Haiku 5.5",
+      "title": "Claude Haiku 5.5: model page",
+      "author": "Artificial Analysis",
+      "publisher": "Artificial Analysis",
+      "accessed": "2026-12-04",
+      "url": "https://artificialanalysis.ai/models/claude-haiku-5-5",
+      "kind": "benchmark"
+    },
+    {
+      "id": "aa-muse-ember",
+      "cite": "Artificial Analysis: Muse Ember",
+      "title": "Muse Ember: model page",
+      "author": "Artificial Analysis",
+      "publisher": "Artificial Analysis",
+      "accessed": "2026-12-04",
+      "url": "https://artificialanalysis.ai/models/muse-ember",
+      "kind": "benchmark"
+    },
+    {
+      "id": "aa-kimi-k3-1-pro",
+      "cite": "Artificial Analysis: Kimi K3.1 Pro",
+      "title": "Kimi K3.1 Pro: model page",
+      "author": "Artificial Analysis",
+      "publisher": "Artificial Analysis",
+      "accessed": "2026-12-04",
+      "url": "https://artificialanalysis.ai/models/kimi-k3-1-pro",
+      "kind": "benchmark"
+    },
+    {
+      "id": "aa-deepseek-v4-1-flash",
+      "cite": "Artificial Analysis: DeepSeek V4.1 Flash",
+      "title": "DeepSeek V4.1 Flash: model page",
+      "author": "Artificial Analysis",
+      "publisher": "Artificial Analysis",
+      "accessed": "2026-12-04",
+      "url": "https://artificialanalysis.ai/models/deepseek-v4-1-flash-1017",
+      "kind": "benchmark"
+    },
+    {
+      "id": "aa-qwen4-35b-a3b",
+      "cite": "Artificial Analysis: Qwen4 35B A3B",
+      "title": "Qwen4 35B A3B: model page",
+      "author": "Artificial Analysis",
+      "publisher": "Artificial Analysis",
+      "accessed": "2026-12-04",
+      "url": "https://artificialanalysis.ai/models/qwen4-35b-a3b",
+      "kind": "benchmark"
+    }
+  ]
+}

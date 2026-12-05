@@ -1,0 +1,148 @@
+// The data files must satisfy every rule, and the rules must catch what they claim to catch.
+
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import path from 'node:path';
+import { test } from 'node:test';
+import { fileURLToPath } from 'node:url';
+
+import { stringify } from '../scripts/format-data.mjs';
+import { DATA_FILES, loadData } from '../src/load.mjs';
+import { MAX_QUOTED_WORDS, MAX_STATEMENT_WORDS, siteOf, validate } from '../src/validate.mjs';
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const fresh = async () => structuredClone(await loadData(root));
+const workflow = (data, id) => data.workflows.workflows.find((w) => w.id === id);
+const errorsOf = (data) => validate(data).errors;
+const expectError = (data, pattern) => {
+  const errors = errorsOf(data);
+  assert.ok(errors.some((e) => pattern.test(e)), `expected an error matching ${pattern}, got:\n${errors.join('\n') || '(none)'}`);
+};
+
+test('the data files pass every rule', async () => {
+  const { errors, warnings } = validate(await fresh());
+  assert.deepEqual(errors, []);
+  assert.deepEqual(warnings, [], 'every source in sources.json should be cited somewhere');
+});
+
+test('the data files are in the house layout', async () => {
+  for (const name of DATA_FILES) {
+    const text = await readFile(path.join(root, 'data', `${name}.json`), 'utf8');
+    assert.equal(text, `${stringify(JSON.parse(text))}\n`, `data/${name}.json is not formatted; run npm run format`);
+  }
+});
+
+test('a statement without a source is refused', async () => {
+  const data = await fresh();
+  data.workflows.workflows[0].evidence[0].sources = [];
+  expectError(data, /evidence\[0\]: has no source/);
+});
+
+test('a citation of an unknown source is refused', async () => {
+  const data = await fresh();
+  data.workflows.workflows[0].verdictSources = ['no-such-source'];
+  expectError(data, /cites unknown source "no-such-source"/);
+});
+
+test('a position outside its stage is refused', async () => {
+  const data = await fresh();
+  const w = data.workflows.workflows.find((x) => x.stage === 'dead');
+  w.pos = 60;
+  w.history.at(-1).pos = 60;
+  expectError(data, /pos 60 falls in "alive", not "dead"/);
+});
+
+test('a move without a history entry is refused', async () => {
+  const data = await fresh();
+  const w = data.workflows.workflows.find((x) => x.stage === 'dying');
+  w.pos += 1;
+  expectError(data, /differ from the latest history entry/);
+});
+
+test('a move must appear in the daily log', async () => {
+  const data = await fresh();
+  const w = data.workflows.workflows[0];
+  w.history.unshift({ date: '2026-01-01', stage: w.stage, pos: w.pos, note: 'Earlier.' });
+  expectError(data, /placed or moved on 2026-01-01 but the log has no entry/);
+});
+
+test('a contested call must show the other side', async () => {
+  const data = await fresh();
+  const w = data.workflows.workflows.find((x) => x.confidence === 'contested');
+  w.evidence = w.evidence.filter((e) => e.stance !== 'against');
+  expectError(data, /marked contested but shows no evidence against/);
+});
+
+test('a settled call needs two independent sites and no evidence against', async () => {
+  const data = await fresh();
+  const w = data.workflows.workflows.find((x) => x.confidence === 'settled');
+  const first = w.evidence.find((e) => e.stance === 'for');
+  w.evidence = [first];
+  expectError(data, /fewer than two independent sites/);
+
+  const again = await fresh();
+  const settled = again.workflows.workflows.find((x) => x.confidence === 'settled');
+  settled.evidence.push({ stance: 'against', text: 'Someone disagrees.', sources: settled.verdictSources });
+  expectError(again, /marked settled but lists evidence against/);
+});
+
+test('a call cannot rest on a community thread alone', async () => {
+  const data = await fresh();
+  const thread = data.sources.sources.find((s) => s.kind === 'thread');
+  data.workflows.workflows[0].verdictSources = [thread.id];
+  expectError(data, /rests only on community threads/);
+});
+
+test('long quotations and long statements are refused', async () => {
+  const quoted = Array.from({ length: MAX_QUOTED_WORDS + 1 }, (_, i) => `word${i}`).join(' ');
+  const data = await fresh();
+  data.workflows.workflows[0].evidence[0].text = `The author wrote "${quoted}".`;
+  expectError(data, /quotes \d+ words in a row/);
+
+  const long = await fresh();
+  long.workflows.workflows[0].verdict = Array.from({ length: MAX_STATEMENT_WORDS + 1 }, () => 'word').join(' ');
+  expectError(long, /keep statements to/);
+});
+
+test('a workflow id cannot collide with an id the page uses', async () => {
+  const data = await fresh();
+  data.workflows.workflows[0].id = 'dead';
+  expectError(data, /id is reserved/);
+});
+
+test('model levels must come from their scale', async () => {
+  const data = await fresh();
+  data.models.models[0].levels.cost = 'astronomical';
+  expectError(data, /"astronomical" is not a level of cost/);
+});
+
+test('the log runs newest first, one entry a day', async () => {
+  const data = await fresh();
+  data.changelog.entries.push({ ...structuredClone(data.changelog.entries[0]), date: '2027-01-01' });
+  expectError(data, /entries must run newest first/);
+});
+
+test('sources need https addresses and a date', async () => {
+  const data = await fresh();
+  data.sources.sources[0].url = 'http://example.com/';
+  delete data.sources.sources[1].date;
+  delete data.sources.sources[1].accessed;
+  expectError(data, /url must be an https:\/\/ address/);
+  expectError(data, /needs a date/);
+});
+
+test('siteOf groups subdomains under one publisher', () => {
+  assert.equal(siteOf('https://code.claude.com/docs/en/skills'), 'claude.com');
+  assert.equal(siteOf('https://platform.claude.com/docs'), 'claude.com');
+  assert.equal(siteOf('https://www.thoughtworks.com/radar'), 'thoughtworks.com');
+  assert.equal(siteOf('https://zmievsa.org/posts/x/'), 'zmievsa.org');
+  assert.equal(siteOf('not a url'), '');
+});
+
+test('every workflow has a first placement that matches where it sits now', async () => {
+  const data = await fresh();
+  for (const w of data.workflows.workflows) {
+    assert.ok(workflow(data, w.id).history.length >= 1, w.id);
+    assert.equal(w.history.at(-1).stage, w.stage, w.id);
+  }
+});

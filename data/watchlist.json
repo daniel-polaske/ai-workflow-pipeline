@@ -1,0 +1,65 @@
+{
+  "note": "Where the daily update looks. Add or remove freely; the update playbook reads this file. Keep it to sources that show their work.",
+  "sources": [
+    {
+      "name": "Simon Willison",
+      "url": "https://simonwillison.net/",
+      "why": "Daily working notes from an independent developer; discloses sponsors."
+    },
+    {
+      "name": "Daniel Miessler",
+      "url": "https://danielmiessler.com/blog",
+      "why": "Builds and publishes his own personal AI harness; early on harness trends."
+    },
+    {
+      "name": "Thoughtworks Technology Radar",
+      "url": "https://www.thoughtworks.com/radar",
+      "why": "Twice-yearly ring assessments drawn from client work."
+    },
+    { "name": "martinfowler.com", "url": "https://martinfowler.com/", "why": "Edited practitioner articles on AI-assisted delivery." },
+    {
+      "name": "Claude Code docs: best practices",
+      "url": "https://code.claude.com/docs/en/best-practices",
+      "why": "A vendor's own list of advice it now says to drop."
+    },
+    {
+      "name": "Claude Platform docs: prompting",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+      "why": "Per-model prompting changes at each release."
+    },
+    {
+      "name": "Anthropic resources",
+      "url": "https://claude.com/resources/articles/building-agents-when-to-fold-subagents-into-your-main-agent-loop",
+      "why": "Agent-building guidance; check for newer articles in the same series."
+    },
+    { "name": "OpenAI", "url": "https://openai.com/index/gpt-5-6/", "why": "Launch posts and model guidance; check for newer releases." },
+    {
+      "name": "Dan Luu",
+      "url": "https://danluu.com/agentic-testing/",
+      "why": "Careful independent experiments; watch for reruns on newer models."
+    },
+    {
+      "name": "Drew Breunig",
+      "url": "https://www.dbreunig.com/2026/10/24/the-state-of-context-engineering.html",
+      "why": "Context and harness engineering; check the site for newer posts."
+    },
+    { "name": "Geoffrey Huntley", "url": "https://ghuntley.com/agency/", "why": "Creator of the Ralph loop; check the site for newer posts." },
+    {
+      "name": "The Pragmatic Engineer",
+      "url": "https://newsletter.pragmaticengineer.com/p/what-is-loop-engineering",
+      "why": "Reporting drawn from what engineers say they do in practice."
+    },
+    { "name": "Stanislav Zmiev", "url": "https://zmievsa.org/", "why": "Author of the essay this page started from." },
+    { "name": "Hacker News", "url": "https://news.ycombinator.com/", "why": "For pushback only. Never moves an entry on its own." },
+    {
+      "name": "arXiv (agent harness research)",
+      "url": "https://arxiv.org/abs/2612.02442",
+      "why": "Search for new harness and agent-evaluation preprints; label them as not peer reviewed."
+    },
+    {
+      "name": "Artificial Analysis",
+      "url": "https://artificialanalysis.ai/",
+      "why": "Independent model measurements. Its site terms bar automated scraping, so an unattended run reads it only through its API or MCP server: see docs/UPDATE_PLAYBOOK.md."
+    }
+  ]
+}

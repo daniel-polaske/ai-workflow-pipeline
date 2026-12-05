@@ -1,0 +1,10 @@
+{
+  "title": "AI Workflow Timeline",
+  "tagline": "Which AI workflows are dead, dying, alive and being born",
+  "description": "A daily reading of which AI engineering workflows frontier models have made unnecessary, which still earn their keep and which are arriving, with every call cited. Plus a digest of what each leading model is and is not good for.",
+  "url": "",
+  "language": "en",
+  "maintainer": { "name": "Daniel Polaske", "url": "https://github.com/daniel-polaske" },
+  "repository": { "url": "", "public": false },
+  "updates": { "automerge": false }
+}

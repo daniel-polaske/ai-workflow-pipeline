@@ -1,0 +1,982 @@
+/* AI Workflow Timeline
+ *
+ * One family, Archivo, used across its weight and width axes. The lifecycle is
+ * carried three ways at once: a color gradient (gray, amber, green, violet), a
+ * glyph (empty ring, half disc, full disc, dotted ring) and the type itself,
+ * which is thin and narrow for the dead and heavy and wide for the living.
+ * Stage colors and per-entry settings are generated at build time and
+ * appended below this file.
+ */
+
+@font-face {
+  font-family: "Archivo";
+  src: url("__FONT_URL__") format("woff2");
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light dark;
+  --page: #f5f6f8;
+  --ink: #171a20;
+  --ink-2: #4b5362;
+  --ink-3: #687080;
+  --rule: #d5d9e0;
+  --measure: 42rem;
+  --wide: 64rem;
+  --pad: 1.25rem;
+  --rail: 0.4rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #15181d;
+    --ink: #e9ebef;
+    --ink-2: #a9b0bc;
+    --ink-3: #8b93a1;
+    --rule: #2e343e;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-top: 4rem;
+}
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font-family: "Archivo", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 1.0625rem;
+  font-stretch: 100%;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+a {
+  color: inherit;
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: var(--ink-3);
+  text-underline-offset: 0.16em;
+}
+
+a:hover {
+  text-decoration-color: currentColor;
+}
+
+:focus-visible {
+  outline: 2px solid var(--born);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  line-height: 1.15;
+  margin: 0;
+  text-wrap: balance;
+}
+
+p {
+  margin: 0.6rem 0 0;
+}
+
+strong,
+.lead {
+  font-weight: 700;
+}
+
+.skip {
+  position: absolute;
+  left: var(--pad);
+  top: -4rem;
+  background: var(--ink);
+  color: var(--page);
+  padding: 0.5rem 0.8rem;
+  text-decoration: none;
+  z-index: 20;
+}
+
+.skip:focus {
+  top: 0.5rem;
+}
+
+/* ---- frame ------------------------------------------------------------- */
+
+.site-head,
+.page,
+.site-foot {
+  max-width: var(--wide);
+  margin-inline: auto;
+  padding-inline: var(--pad);
+}
+
+.site-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 1.6rem;
+  padding-top: 1rem;
+  padding-bottom: 0.85rem;
+}
+
+.wordmark {
+  font-weight: 760;
+  font-stretch: 108%;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+}
+
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.1rem 1.1rem;
+  font-size: 0.9rem;
+}
+
+.site-nav a {
+  color: var(--ink-2);
+  text-decoration: none;
+  padding: 0.2rem 0;
+}
+
+.site-nav a:hover {
+  color: var(--ink);
+}
+
+.site-nav a[aria-current="page"] {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-decoration-color: currentColor;
+  text-underline-offset: 0.32em;
+}
+
+.page {
+  padding-bottom: 3rem;
+}
+
+.page > * {
+  max-width: var(--measure);
+}
+
+.page > .hero,
+.page > .strip,
+.page > .tl-wrap,
+.page > .levels-table {
+  max-width: none;
+}
+
+.page + .page {
+  border-top: 1px solid var(--rule);
+  margin-top: 1rem;
+  padding-top: 2rem;
+}
+
+.site-foot {
+  border-top: 1px solid var(--rule);
+  padding-top: 1.4rem;
+  padding-bottom: 2.5rem;
+  color: var(--ink-2);
+  font-size: 0.875rem;
+}
+
+.site-foot p {
+  max-width: var(--measure);
+}
+
+.foot-links {
+  display: flex;
+  gap: 1.1rem;
+}
+
+/* ---- hero -------------------------------------------------------------- */
+
+.hero {
+  padding-top: 1.4rem;
+}
+
+.headline {
+  font-size: clamp(2.15rem, 8.4vw, 4.6rem);
+  line-height: 1.03;
+  font-weight: 540;
+  font-stretch: 90%;
+  letter-spacing: -0.015em;
+  max-width: 17ch;
+  text-wrap: balance;
+}
+
+.hw {
+  white-space: nowrap;
+  text-decoration-line: underline;
+  text-decoration-thickness: 0.085em;
+  text-underline-offset: 0.13em;
+  text-decoration-skip-ink: none;
+}
+
+.hw-dead {
+  font-weight: 250;
+  font-stretch: 72%;
+  text-decoration-color: var(--dead);
+}
+
+.hw-dying {
+  font-weight: 380;
+  font-stretch: 86%;
+  text-decoration-color: var(--dying);
+}
+
+.hw-alive {
+  font-weight: 800;
+  font-stretch: 112%;
+  text-decoration-color: var(--alive);
+}
+
+.hw-born {
+  font-weight: 470;
+  font-stretch: 98%;
+  text-decoration-color: var(--born);
+}
+
+.lede {
+  font-size: 1.15rem;
+  line-height: 1.45;
+  color: var(--ink-2);
+  max-width: var(--measure);
+  margin-top: 1.1rem;
+}
+
+.page-head {
+  padding-top: 1.4rem;
+}
+
+.page-head h1 {
+  font-size: clamp(2rem, 7vw, 3.2rem);
+  font-weight: 700;
+  font-stretch: 104%;
+  letter-spacing: -0.015em;
+}
+
+.byline {
+  font-size: 0.9rem;
+  color: var(--ink-2);
+}
+
+/* ---- the overview strip ------------------------------------------------ */
+
+.strip {
+  margin-top: 2.2rem;
+}
+
+.strip-frame {
+  position: relative;
+}
+
+.strip-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  font-family: inherit;
+}
+
+.strip-wide {
+  display: none;
+}
+
+@media (min-width: 46rem) {
+  .strip-wide {
+    display: block;
+  }
+
+  .strip-narrow {
+    display: none;
+  }
+}
+
+.strip-tick line {
+  stroke: var(--page);
+}
+
+.strip-dot {
+  fill: var(--ink);
+  stroke: var(--page);
+  stroke-width: 2;
+}
+
+.strip-tick.is-on line {
+  stroke: var(--ink);
+}
+
+.strip-tick.is-on .strip-dot {
+  fill: var(--page);
+  stroke: var(--ink);
+}
+
+.strip-bound {
+  stroke: var(--rule);
+  stroke-width: 1;
+}
+
+.strip-base {
+  stroke: var(--ink-3);
+  stroke-width: 1;
+}
+
+.strip-stage {
+  text-decoration: none;
+}
+
+.strip-stage-name {
+  fill: var(--ink);
+  font-weight: 680;
+}
+
+.strip-stage-note {
+  fill: var(--ink-2);
+}
+
+.strip-stage:hover .strip-stage-name,
+.strip-stage:focus-visible .strip-stage-name {
+  text-decoration: underline;
+}
+
+.strip-tip {
+  position: absolute;
+  top: 0;
+  transform: translate(-50%, -110%);
+  background: var(--ink);
+  color: var(--page);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.2;
+  padding: 0.35rem 0.6rem;
+  border-radius: 4px;
+  width: max-content;
+  max-width: min(100%, 20rem);
+  text-align: center;
+  text-decoration: none;
+  z-index: 3;
+}
+
+.strip-note {
+  font-size: 0.875rem;
+  color: var(--ink-2);
+  max-width: var(--measure);
+}
+
+/* ---- today's reading --------------------------------------------------- */
+
+.reading {
+  margin-top: 2.6rem;
+}
+
+.reading h2,
+.digest h2,
+.levels-table h2,
+.models > h2,
+.method h2,
+.watch h2,
+.cited h2 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  font-stretch: 104%;
+  letter-spacing: -0.01em;
+}
+
+.changes {
+  list-style: none;
+  padding: 0;
+  margin: 0.9rem 0 0;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.chg-entry {
+  white-space: nowrap;
+  font-size: 0.9em;
+  color: var(--ink-2);
+}
+
+.more {
+  font-size: 0.95rem;
+  margin-top: 0.9rem;
+}
+
+.more a {
+  font-weight: 600;
+}
+
+/* ---- citations --------------------------------------------------------- */
+
+.cite {
+  font-size: 0.82em;
+  font-stretch: 92%;
+  color: var(--ink-2);
+}
+
+.cite a {
+  text-decoration-color: var(--rule);
+}
+
+.cite a:hover {
+  color: var(--ink);
+  text-decoration-color: currentColor;
+}
+
+/* ---- the timeline ------------------------------------------------------ */
+
+.tl-wrap {
+  margin-top: 2.6rem;
+}
+
+.stagenav {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  justify-content: space-between;
+  gap: 0.4rem;
+  background: var(--page);
+  border-bottom: 1px solid var(--rule);
+  padding: 0.6rem 0 0.55rem;
+  font-size: 0.875rem;
+  max-width: var(--measure);
+}
+
+.stagenav a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-weight: 650;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.stagenav a:hover span:first-of-type {
+  text-decoration: underline;
+}
+
+.stagenav .n {
+  font-weight: 400;
+  color: var(--ink-2);
+}
+
+.glyph {
+  flex: none;
+  display: block;
+}
+
+[data-stage="dead"] > .glyph,
+.glyph-dead {
+  color: var(--dead);
+}
+
+[data-stage="dying"] > .glyph,
+.glyph-dying {
+  color: var(--dying);
+}
+
+[data-stage="alive"] > .glyph,
+.glyph-alive {
+  color: var(--alive);
+}
+
+[data-stage="born"] > .glyph,
+.glyph-born {
+  color: var(--born);
+}
+
+.timeline {
+  max-width: var(--measure);
+}
+
+.stage-head,
+.wf {
+  position: relative;
+  padding-left: 1.9rem;
+}
+
+.stage-head::before,
+.wf::before {
+  content: "";
+  position: absolute;
+  left: var(--rail);
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: linear-gradient(var(--c0), var(--c1));
+}
+
+.stage-head {
+  padding-top: 2.4rem;
+  padding-bottom: 0.8rem;
+}
+
+.stage:first-child .stage-head {
+  padding-top: 1.6rem;
+}
+
+.stage-head h2 {
+  font-size: 2.1rem;
+  letter-spacing: -0.015em;
+}
+
+.stage[data-stage="dead"] .stage-head h2 {
+  font-weight: 260;
+  font-stretch: 74%;
+}
+
+.stage[data-stage="dying"] .stage-head h2 {
+  font-weight: 390;
+  font-stretch: 88%;
+}
+
+.stage[data-stage="alive"] .stage-head h2 {
+  font-weight: 790;
+  font-stretch: 112%;
+}
+
+.stage[data-stage="born"] .stage-head h2 {
+  font-weight: 480;
+  font-stretch: 98%;
+}
+
+.stage-head p {
+  margin-top: 0.25rem;
+  font-size: 0.95rem;
+  color: var(--ink-2);
+}
+
+.wf {
+  padding-top: 0.9rem;
+  padding-bottom: 1.3rem;
+}
+
+.wf-node {
+  position: absolute;
+  left: calc(var(--rail) + 1.5px);
+  top: 1.05rem;
+  transform: translateX(-50%);
+  width: 20px;
+  height: 20px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--page);
+  color: var(--c0);
+}
+
+.wf-node .glyph {
+  color: inherit;
+}
+
+.wf-name {
+  font-size: 1.32rem;
+  line-height: 1.18;
+  font-weight: var(--wg, 500);
+  font-stretch: var(--wd, 100%);
+  letter-spacing: -0.005em;
+}
+
+.wf-name a {
+  text-decoration: none;
+}
+
+.wf-name a:hover {
+  text-decoration: underline;
+}
+
+.wf-also {
+  margin-top: 0.2rem;
+  font-size: 0.95rem;
+  color: var(--ink-2);
+}
+
+.wf-moved {
+  margin-top: 0.3rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.wf-verdict,
+.wf-do,
+.wf-except {
+  margin-top: 0.5rem;
+}
+
+.wf-do,
+.wf-except {
+  font-size: 0.975rem;
+}
+
+.wf:target .wf-name {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-decoration-color: var(--c0);
+  text-underline-offset: 0.2em;
+}
+
+details > summary {
+  cursor: pointer;
+  width: fit-content;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--ink-2);
+  padding: 0.3rem 0;
+}
+
+details > summary:hover {
+  color: var(--ink);
+}
+
+.wf-more {
+  margin-top: 0.4rem;
+}
+
+.evidence {
+  list-style: none;
+  padding: 0;
+  margin: 0.4rem 0 0;
+  display: grid;
+  gap: 0.6rem;
+  font-size: 0.95rem;
+}
+
+.ev {
+  padding-left: 0.8rem;
+  border-left: 2px solid var(--rule);
+}
+
+.ev-against {
+  border-left-style: dashed;
+  border-left-color: var(--ink-3);
+}
+
+.wf-more h4,
+.model h4 {
+  font-size: 0.875rem;
+  font-weight: 700;
+  margin-top: 1rem;
+}
+
+.dated {
+  list-style: none;
+  padding: 0;
+  margin: 0.35rem 0 0;
+  display: grid;
+  gap: 0.35rem;
+  font-size: 0.9rem;
+}
+
+.dated time {
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+  margin-right: 0.35rem;
+  white-space: nowrap;
+}
+
+.scope {
+  margin-top: 1.6rem;
+  font-size: 0.9rem;
+  color: var(--ink-2);
+}
+
+.toggle-all {
+  font: inherit;
+  font-weight: 600;
+  color: var(--ink);
+  background: none;
+  border: 1px solid var(--ink-3);
+  border-radius: 4px;
+  padding: 0.25rem 0.6rem;
+  margin-left: 0.4rem;
+  cursor: pointer;
+}
+
+.toggle-all:hover {
+  border-color: var(--ink);
+}
+
+@media (min-width: 64rem) {
+  .tl-wrap {
+    display: grid;
+    grid-template-columns: minmax(0, var(--measure)) minmax(11rem, 1fr);
+    column-gap: 4rem;
+  }
+
+  .stagenav {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: start;
+    top: 1.5rem;
+    flex-direction: column;
+    gap: 0.7rem;
+    border-bottom: 0;
+    padding: 1.6rem 0 0;
+    font-size: 1rem;
+  }
+
+  .timeline {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  html {
+    scroll-padding-top: 1rem;
+  }
+}
+
+/* ---- model digest ------------------------------------------------------ */
+
+.digest {
+  margin-top: 3rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--rule);
+}
+
+.page-models .digest {
+  border-top: 0;
+  padding-top: 0;
+  margin-top: 2.2rem;
+}
+
+.picks {
+  margin: 1rem 0 0;
+  display: grid;
+  gap: 0.95rem;
+}
+
+.pick dt {
+  font-size: 0.95rem;
+  color: var(--ink-2);
+}
+
+.pick dd {
+  margin: 0.05rem 0 0;
+}
+
+.levels-table {
+  margin-top: 2.8rem;
+}
+
+.table-wrap {
+  overflow-x: auto;
+  margin-top: 0.8rem;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  min-width: 46rem;
+  font-size: 0.875rem;
+}
+
+th,
+td {
+  text-align: left;
+  vertical-align: top;
+  white-space: nowrap;
+  padding: 0.5rem 1rem 0.5rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+thead th {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+
+tbody th {
+  font-weight: 650;
+}
+
+tbody th a {
+  text-decoration-color: var(--rule);
+}
+
+/* Keep the model's name in view while the levels scroll sideways. */
+thead th:first-child,
+tbody th {
+  position: sticky;
+  left: 0;
+  background: var(--page);
+}
+
+.rules {
+  margin-top: 0.8rem;
+  max-width: var(--measure);
+}
+
+.rules dl,
+.defs {
+  margin: 0.6rem 0 0;
+  display: grid;
+  gap: 0.7rem;
+}
+
+.rules dt,
+.defs dt {
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.rules dd,
+.defs dd {
+  margin: 0.1rem 0 0;
+  font-size: 0.95rem;
+}
+
+.models {
+  margin-top: 2.8rem;
+}
+
+.model {
+  padding: 1.5rem 0 0.4rem;
+  margin-top: 1.4rem;
+  border-top: 1px solid var(--rule);
+}
+
+.model h3 {
+  font-size: 1.4rem;
+  font-weight: 720;
+  font-stretch: 104%;
+}
+
+.model-meta {
+  margin-top: 0.25rem;
+  font-size: 0.875rem;
+  color: var(--ink-2);
+}
+
+.levels {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.55rem 1.2rem;
+  margin: 0.9rem 0 0;
+}
+
+@media (min-width: 34rem) {
+  .levels {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.levels dt {
+  font-size: 0.8125rem;
+  color: var(--ink-2);
+}
+
+.levels dd {
+  margin: 0;
+  font-weight: 650;
+  font-size: 0.95rem;
+}
+
+.uses {
+  margin: 0.35rem 0 0;
+  padding-left: 1.1rem;
+  display: grid;
+  gap: 0.4rem;
+  font-size: 0.975rem;
+}
+
+.tip {
+  font-size: 0.975rem;
+  margin-top: 0.9rem;
+}
+
+/* ---- log, sources, method ---------------------------------------------- */
+
+.page-log .reading + .reading {
+  border-top: 1px solid var(--rule);
+  padding-top: 2rem;
+}
+
+.method h2,
+.watch h2,
+.cited h2 {
+  margin-top: 2.4rem;
+}
+
+.rules-list {
+  margin: 0.6rem 0 0;
+  padding-left: 1.3rem;
+  display: grid;
+  gap: 0.45rem;
+}
+
+.watchlist,
+.sourcelist {
+  list-style: none;
+  padding: 0;
+  margin: 0.7rem 0 0;
+  display: grid;
+  gap: 0.7rem;
+  font-size: 0.95rem;
+}
+
+.watchlist a,
+.sourcelist a {
+  font-weight: 600;
+}
+
+.cited h3 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin-top: 1.8rem;
+}
+
+.src-note {
+  color: var(--ink-2);
+}
+
+.src-count {
+  color: var(--ink-3);
+  font-size: 0.875em;
+  white-space: nowrap;
+}
+
+@media (min-width: 46rem) {
+  :root {
+    --pad: 2rem;
+  }
+
+  .hero,
+  .page-head {
+    padding-top: 2.6rem;
+  }
+
+  .wf-name {
+    font-size: 1.45rem;
+  }
+}
+
+@media print {
+  .stagenav,
+  .site-nav,
+  .toggle-all,
+  .skip {
+    display: none;
+  }
+
+  details > :not(summary) {
+    display: block;
+  }
+}

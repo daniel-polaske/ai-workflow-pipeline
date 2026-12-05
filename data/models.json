@@ -1,0 +1,352 @@
+{
+  "asOf": "2026-12-04",
+  "indexVersion": "Intelligence Index v5.0.2",
+  "basisSources": ["aa-methodology", "aa-home"],
+  "attribution": { "name": "Artificial Analysis", "url": "https://artificialanalysis.ai/" },
+  "note": "A reading of Artificial Analysis's published measurements, each model at its highest reasoning effort. Their numbers stay on their site: follow the links for the figures. Benchmarks are not your workload, so test on your own tasks before committing.",
+  "automatedRefresh": false,
+  "scales": {
+    "capability": {
+      "label": "Capability",
+      "basis": "Intelligence Index score as a share of the leader's",
+      "rule": "Top tier: 92% of the leader's score or more. Strong: 80% or more. Capable: 65% or more. Light: 45% or more. Basic: below that.",
+      "source": "aa-leaderboard",
+      "levels": { "top": "Top tier", "strong": "Strong", "capable": "Capable", "light": "Light", "basic": "Basic" }
+    },
+    "cost": {
+      "label": "Cost per task",
+      "basis": "What it cost Artificial Analysis to run one index task",
+      "rule": "Lowest: under $0.50 a task. Low: under $2. Moderate: under $5. High: under $15. Highest: $15 or more.",
+      "source": "aa-leaderboard",
+      "levels": { "lowest": "Lowest", "low": "Low", "moderate": "Moderate", "high": "High", "highest": "Highest" }
+    },
+    "pace": {
+      "label": "Time per task",
+      "basis": "Minutes to finish one index task",
+      "rule": "Fast: under 8 minutes a task. Moderate: under 16. Slow: under 30. Very slow: 30 or more.",
+      "source": "aa-leaderboard",
+      "levels": { "fast": "Fast", "moderate": "Moderate", "slow": "Slow", "very-slow": "Very slow" }
+    },
+    "wait": {
+      "label": "First answer",
+      "basis": "Wait before the first answer token at full effort",
+      "rule": "Seconds: under 30 seconds. Tens of seconds: under two minutes. Minutes: two minutes or more.",
+      "source": "aa-leaderboard",
+      "levels": { "seconds": "Seconds", "tens-of-seconds": "Tens of seconds", "minutes": "Minutes" }
+    },
+    "unsure": {
+      "label": "When unsure",
+      "basis": "Of the questions it cannot answer correctly, the share it does not answer wrongly",
+      "rule": "Usually abstains: holds back on 75% or more. Often abstains: 60% or more. Often guesses: 45% or more. Usually guesses: below that.",
+      "source": "aa-omniscience",
+      "levels": {
+        "usually-abstains": "Usually abstains",
+        "often-abstains": "Often abstains",
+        "often-guesses": "Often guesses",
+        "usually-guesses": "Usually guesses"
+      }
+    },
+    "recall": {
+      "label": "Recall",
+      "basis": "Share of knowledge questions answered correctly",
+      "rule": "Broadest: the highest on the benchmark. Broad: 55% or more correct. Moderate: 45% or more. Narrow: below that.",
+      "source": "aa-omniscience",
+      "levels": { "broadest": "Broadest", "broad": "Broad", "moderate": "Moderate", "narrow": "Narrow" }
+    }
+  },
+  "picks": [
+    {
+      "job": "The hardest long-horizon engineering",
+      "reach": "Claude Fable 5.2. On a budget, GPT-6.2 Astra.",
+      "why": "Fable ranks first on the Intelligence Index and on the engineering index; Astra sits a few points behind at a fraction of the per-task cost.",
+      "sources": ["aa-leaderboard", "aa-home"]
+    },
+    {
+      "job": "Everyday agentic work at volume",
+      "reach": "GPT-6.2 Sol.",
+      "why": "Strong-tier scores at a per-task cost close to the budget models.",
+      "sources": ["aa-leaderboard"]
+    },
+    {
+      "job": "Finance, accounting and legal analysis",
+      "reach": "Gemini 4 Neon.",
+      "why": "First on both of those capability indexes.",
+      "sources": ["aa-home"]
+    },
+    {
+      "job": "Answers where wrong is worse than \"I don't know\"",
+      "reach": "Gemini 4 Hydrogen, Carbon or Neon.",
+      "why": "All three usually hold back when unsure; the top Claude and GPT models more often answer anyway.",
+      "sources": ["aa-gemini-4-hydrogen", "aa-gemini-4-carbon", "aa-gemini-4-neon", "aa-claude-fable-5-2", "aa-gpt-6-2-astra"]
+    },
+    {
+      "job": "Fast interactive features",
+      "reach": "Muse Ember.",
+      "why": "The quickest per task and the shortest wait of the models profiled, at the lowest cost.",
+      "sources": ["aa-leaderboard"]
+    },
+    {
+      "job": "Bulk jobs and simple subagents",
+      "reach": "Muse Ember, Claude Haiku 5.5 or GPT-6.1 Terra.",
+      "why": "The three cheapest proprietary models per task here; give them narrow work and a check.",
+      "sources": ["aa-leaderboard"]
+    },
+    {
+      "job": "Self-hosted or offline",
+      "reach": "Qwen4 35B A3B for a workstation, DeepSeek V4.1 Flash or Kimi K3.1 Pro for a server.",
+      "why": "All three publish weights. Check the license: Apache 2.0, MIT and a restricted one of Kimi's own, in that order.",
+      "sources": ["aa-qwen4-35b-a3b", "aa-deepseek-v4-1-flash", "aa-kimi-k3-1-pro"]
+    }
+  ],
+  "models": [
+    {
+      "id": "claude-fable-5-2",
+      "name": "Claude Fable 5.2",
+      "maker": "Anthropic",
+      "released": "2026-11-09",
+      "license": "proprietary",
+      "page": "aa-claude-fable-5-2",
+      "levels": { "capability": "top", "cost": "highest", "pace": "very-slow", "wait": "minutes", "unsure": "usually-guesses", "recall": "broadest" },
+      "use": [
+        { "text": "The hardest long-horizon work, where a wrong turn costs more than the tokens: it ranks first on the Intelligence Index.", "sources": ["aa-leaderboard"] },
+        { "text": "Engineering above all: it ranks first on four of the six capability indexes, engineering among them, along with strategy, healthcare and economics.", "sources": ["aa-home"] }
+      ],
+      "avoid": [
+        { "text": "Bulk, background or fan-out work: the most expensive model per task on the leaderboard by a wide margin, and the slowest profiled here.", "sources": ["aa-leaderboard"] },
+        { "text": "Unverified facts: it has the broadest recall measured, but when it does not know, it answers wrongly more often than it holds back.", "sources": ["aa-claude-fable-5-2", "aa-omniscience"] }
+      ],
+      "tip": { "text": "At high effort it scores within three points of its maximum in roughly a third of the time.", "sources": ["aa-claude-fable-5-2"] }
+    },
+    {
+      "id": "gpt-6-2-astra",
+      "name": "GPT-6.2 Astra",
+      "maker": "OpenAI",
+      "released": "2026-11-17",
+      "license": "proprietary",
+      "page": "aa-gpt-6-2-astra",
+      "levels": { "capability": "top", "cost": "moderate", "pace": "slow", "wait": "minutes", "unsure": "usually-guesses", "recall": "broad" },
+      "use": [
+        { "text": "Top-tier work on a budget: within a few points of the leader at a fraction of the per-task cost.", "sources": ["aa-leaderboard"] },
+        { "text": "A steady generalist: third or fourth on all six capability indexes.", "sources": ["aa-home"] }
+      ],
+      "avoid": [
+        { "text": "Unverified facts: like Fable, it answers wrongly more often than it holds back when it does not know.", "sources": ["aa-gpt-6-2-astra"] },
+        { "text": "Interactive use at full effort: minutes pass before the first answer token.", "sources": ["aa-gpt-6-2-astra"] }
+      ],
+      "tip": { "text": "Its second-highest effort setting matches its maximum score in a little over half the time.", "sources": ["aa-gpt-6-2-astra"] }
+    },
+    {
+      "id": "gemini-4-neon",
+      "name": "Gemini 4 Neon",
+      "maker": "Google",
+      "released": "2026-11-18",
+      "license": "proprietary",
+      "page": "aa-gemini-4-neon",
+      "levels": { "capability": "top", "cost": "high", "pace": "slow", "wait": "tens-of-seconds", "unsure": "usually-abstains", "recall": "broad" },
+      "use": [
+        { "text": "Finance, accounting and legal analysis: first on both of those capability indexes and second on the other four.", "sources": ["aa-home"] },
+        { "text": "Answers you need to trust: top-tier scores, and it mostly holds back when it does not know.", "sources": ["aa-gemini-4-neon"] }
+      ],
+      "avoid": [
+        { "text": "Cost-sensitive volume: Artificial Analysis rates it on the expensive side and notably slow.", "sources": ["aa-gemini-4-neon"] },
+        { "text": "Token-frugal pipelines: among the most verbose models Artificial Analysis has measured.", "sources": ["aa-gemini-4-neon"] }
+      ],
+      "tip": { "text": "It starts answering sooner at full effort than its top-tier rivals.", "sources": ["aa-leaderboard"] }
+    },
+    {
+      "id": "gemini-4-carbon",
+      "name": "Gemini 4 Carbon",
+      "maker": "Google",
+      "released": "2026-10-28",
+      "license": "proprietary",
+      "page": "aa-gemini-4-carbon",
+      "levels": { "capability": "top", "cost": "high", "pace": "very-slow", "wait": "tens-of-seconds", "unsure": "usually-abstains", "recall": "broad" },
+      "use": [
+        { "text": "Fact-sensitive work: one of the lowest hallucination rates on the benchmark, with top-tier scores.", "sources": ["aa-omniscience", "aa-gemini-4-carbon"] },
+        { "text": "Finance and legal analysis: third on both indexes.", "sources": ["aa-home"] }
+      ],
+      "avoid": [
+        { "text": "Anything time-bound: among the slowest per task here, and lowering the effort saves only a little time.", "sources": ["aa-gemini-4-carbon"] },
+        { "text": "Cost-sensitive volume: its per-task cost is in the flagship range.", "sources": ["aa-leaderboard"] }
+      ]
+    },
+    {
+      "id": "claude-opus-5-5",
+      "name": "Claude Opus 5.5",
+      "maker": "Anthropic",
+      "released": "2026-09-22",
+      "license": "proprietary",
+      "page": "aa-claude-opus-5-5",
+      "levels": { "capability": "strong", "cost": "high", "pace": "slow", "wait": "minutes", "unsure": "often-guesses", "recall": "broad" },
+      "use": [
+        { "text": "A strong general default, one step below the top tier.", "sources": ["aa-leaderboard"] },
+        { "text": "Healthcare and medical analysis: third on that index, its best showing.", "sources": ["aa-home"] }
+      ],
+      "avoid": [
+        { "text": "Value-sensitive work: GPT-6.2 Sol scores within two points at about a tenth of the per-task cost.", "sources": ["aa-leaderboard"] },
+        { "text": "Medium or low effort on hard tasks: its score falls steeply below its top two settings.", "sources": ["aa-claude-opus-5-5"] },
+        { "text": "Interactive use at maximum effort: the longest wait for a first answer token of the models profiled.", "sources": ["aa-leaderboard"] }
+      ]
+    },
+    {
+      "id": "gpt-6-2-sol",
+      "name": "GPT-6.2 Sol",
+      "maker": "OpenAI",
+      "released": "2026-11-17",
+      "license": "proprietary",
+      "page": "aa-gpt-6-2-sol",
+      "levels": { "capability": "strong", "cost": "low", "pace": "moderate", "wait": "minutes", "unsure": "usually-guesses", "recall": "broad" },
+      "use": [
+        { "text": "Everyday agentic work at volume, including subagents and scheduled runs that still need real capability: strong scores at a per-task cost close to the budget models.", "sources": ["aa-leaderboard"] }
+      ],
+      "avoid": [
+        { "text": "Unverified facts: when it does not know, it answers wrongly more often than it holds back.", "sources": ["aa-gpt-6-2-sol"] },
+        { "text": "The specialist domains: sixth to eighth across the capability indexes, behind every top-tier model.", "sources": ["aa-home"] }
+      ],
+      "tip": { "text": "At high effort it gives up only a couple of points and finishes in about half the time.", "sources": ["aa-gpt-6-2-sol"] }
+    },
+    {
+      "id": "claude-sonnet-5-5",
+      "name": "Claude Sonnet 5.5",
+      "maker": "Anthropic",
+      "released": "2026-09-28",
+      "license": "proprietary",
+      "page": "aa-claude-sonnet-5-5",
+      "levels": { "capability": "strong", "cost": "high", "pace": "very-slow", "wait": "minutes", "unsure": "often-guesses", "recall": "moderate" },
+      "use": [
+        { "text": "Claude-based pipelines that need lower token prices than Opus: its list price is half.", "sources": ["aa-claude-sonnet-5-5", "aa-claude-opus-5-5"] }
+      ],
+      "avoid": [
+        { "text": "Maximum effort: there it costs about as much per task as Opus 5.5 while scoring lower and taking longer.", "sources": ["aa-leaderboard"] },
+        { "text": "Lower effort on hard tasks: its score falls with every step down, steeply below the top two settings.", "sources": ["aa-claude-sonnet-5-5"] }
+      ]
+    },
+    {
+      "id": "gemini-4-hydrogen",
+      "name": "Gemini 4 Hydrogen",
+      "maker": "Google",
+      "released": "2026-11-12",
+      "license": "proprietary",
+      "page": "aa-gemini-4-hydrogen",
+      "levels": {
+        "capability": "strong",
+        "cost": "moderate",
+        "pace": "moderate",
+        "wait": "tens-of-seconds",
+        "unsure": "usually-abstains",
+        "recall": "moderate"
+      },
+      "use": [
+        { "text": "Questions where a wrong answer is worse than none: of the models profiled, it most reliably holds back when it does not know.", "sources": ["aa-gemini-4-hydrogen"] },
+        { "text": "Mid-priced general work: strong scores, moderate per-task cost and short waits.", "sources": ["aa-leaderboard"] }
+      ],
+      "avoid": [
+        { "text": "Low effort on hard tasks: its score halves between the top setting and the lowest.", "sources": ["aa-gemini-4-hydrogen"] },
+        { "text": "Token-frugal pipelines: near the top of the verbosity ranking.", "sources": ["aa-gemini-4-hydrogen"] }
+      ]
+    },
+    {
+      "id": "gpt-6-1-terra",
+      "name": "GPT-6.1 Terra",
+      "maker": "OpenAI",
+      "released": "2026-10-26",
+      "license": "proprietary",
+      "page": "aa-gpt-6-1-terra",
+      "levels": { "capability": "capable", "cost": "low", "pace": "slow", "wait": "minutes", "unsure": "often-abstains", "recall": "moderate" },
+      "use": [
+        { "text": "Cost-bounded work that needs more than a light model: the lowest per-task cost here among models in the capable tier or above.", "sources": ["aa-leaderboard"] }
+      ],
+      "avoid": [
+        { "text": "Finance, strategy, legal and healthcare analysis: last of the fifteen models compared on those four indexes.", "sources": ["aa-home"] },
+        { "text": "Interactive use at maximum effort: minutes pass before the first answer token.", "sources": ["aa-gpt-6-1-terra"] }
+      ]
+    },
+    {
+      "id": "claude-haiku-5-5",
+      "name": "Claude Haiku 5.5",
+      "maker": "Anthropic",
+      "released": "2026-10-07",
+      "license": "proprietary",
+      "page": "aa-claude-haiku-5-5",
+      "levels": { "capability": "light", "cost": "lowest", "pace": "moderate", "wait": "minutes", "unsure": "often-abstains", "recall": "narrow" },
+      "use": [
+        { "text": "High-volume simple work (extraction, classification, routing, summaries): the second-lowest per-task cost of the models profiled here.", "sources": ["aa-leaderboard"] }
+      ],
+      "avoid": [
+        { "text": "Unsupervised long-horizon work: its scores sit well below the strong tier.", "sources": ["aa-leaderboard"] },
+        { "text": "Knowledge-heavy questions without retrieval: narrow recall.", "sources": ["aa-claude-haiku-5-5"] },
+        { "text": "Latency-sensitive features at full effort: slower per task than is typical for its price, with a long wait for the first token.", "sources": ["aa-claude-haiku-5-5"] }
+      ]
+    },
+    {
+      "id": "muse-ember",
+      "name": "Muse Ember",
+      "maker": "Meta",
+      "released": "2026-11-09",
+      "license": "proprietary",
+      "page": "aa-muse-ember",
+      "levels": { "capability": "light", "cost": "lowest", "pace": "fast", "wait": "seconds", "unsure": "usually-abstains", "recall": "narrow" },
+      "use": [
+        { "text": "Interactive and latency-sensitive features: the quickest per task and the shortest wait of the models profiled, at the lowest per-task cost.", "sources": ["aa-leaderboard"] },
+        { "text": "Bulk jobs where it should say so when it does not know: it usually holds back.", "sources": ["aa-muse-ember"] }
+      ],
+      "avoid": [
+        { "text": "Hard multi-step work: light-tier scores.", "sources": ["aa-leaderboard"] },
+        { "text": "Anything that leans on recall: the narrowest knowledge of the proprietary models here.", "sources": ["aa-muse-ember"] }
+      ]
+    },
+    {
+      "id": "kimi-k3-1-pro",
+      "name": "Kimi K3.1 Pro",
+      "maker": "Kimi",
+      "released": "2026-10-23",
+      "license": "open",
+      "licenseNote": "Open weights under Kimi's own license, which allows commercial use with restrictions",
+      "page": "aa-kimi-k3-1-pro",
+      "levels": { "capability": "capable", "cost": "moderate", "pace": "very-slow", "wait": "minutes", "unsure": "often-abstains", "recall": "moderate" },
+      "use": [
+        { "text": "Open-weights deployments that need the most capability: the highest score of the open-weights models profiled here.", "sources": ["aa-leaderboard"] }
+      ],
+      "avoid": [
+        { "text": "Workstation use: it has 2.8 trillion parameters in total.", "sources": ["aa-kimi-k3-1-pro"] },
+        { "text": "Commercial use without reading the license: it ships under its own license, with restrictions.", "sources": ["aa-kimi-k3-1-pro"] },
+        { "text": "Time-bound work: among the slowest per task here.", "sources": ["aa-leaderboard"] }
+      ]
+    },
+    {
+      "id": "deepseek-v4-1-flash",
+      "name": "DeepSeek V4.1 Flash",
+      "maker": "DeepSeek",
+      "released": "2026-10-17",
+      "license": "open",
+      "licenseNote": "Open weights, MIT license",
+      "page": "aa-deepseek-v4-1-flash",
+      "levels": { "capability": "light", "cost": "low", "pace": "moderate", "wait": "tens-of-seconds", "unsure": "usually-guesses", "recall": "narrow" },
+      "use": [
+        { "text": "Permissively licensed self-hosting: MIT-licensed weights and a low per-task cost.", "sources": ["aa-deepseek-v4-1-flash", "aa-leaderboard"] }
+      ],
+      "avoid": [
+        { "text": "Unverified facts: of the models profiled, it is the likeliest to answer wrongly when it does not know.", "sources": ["aa-deepseek-v4-1-flash"] },
+        { "text": "Hard multi-step work: light-tier scores.", "sources": ["aa-leaderboard"] }
+      ]
+    },
+    {
+      "id": "qwen4-35b-a3b",
+      "name": "Qwen4 35B A3B",
+      "maker": "Alibaba",
+      "released": "2026-12",
+      "license": "open",
+      "licenseNote": "Open weights, Apache 2.0",
+      "page": "aa-qwen4-35b-a3b",
+      "levels": { "capability": "basic", "cost": "low", "pace": "moderate", "wait": "seconds", "unsure": "usually-abstains", "recall": "narrow" },
+      "use": [
+        { "text": "Local and offline use: Apache-licensed, with only three billion active parameters per token.", "sources": ["aa-qwen4-35b-a3b"] },
+        { "text": "Lighter coding chores (indexing a codebase, summarizing logs, reviewing diffs) and an offline fallback.", "sources": ["tw-local-coding-models"] }
+      ],
+      "avoid": [
+        { "text": "Anything you would hand a frontier model: its score is less than half the strong tier's.", "sources": ["aa-leaderboard"] },
+        { "text": "Dropping your scaffolding: small models are where presets and guidance still pay.", "sources": ["freehand"] }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+# Optional. Merges the daily update without a person, when all of these hold:
+#   - updates.automerge is true in data/site.json ON THE MAIN BRANCH
+#     (a pull request cannot switch this on for itself);
+#   - the pull request comes from a daily/ branch of this repository;
+#   - it changes files under data/ only;
+#   - the data validates and the site builds.
+# It is off by default: the site is meant to be published when a person merges.
+# To use it, also turn on "Allow auto-merge" in the repository settings.
+
+name: automerge daily reading
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  automerge:
+    if: >-
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      startsWith(github.head_ref, 'daily/')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .node-version
+      - name: Is automerge switched on in main?
+        id: flag
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          on=$(git show "$BASE_SHA:data/site.json" | node -e 'let s="";process.stdin.on("data",(d)=>s+=d).on("end",()=>console.log(JSON.parse(s).updates?.automerge === true))')
+          echo "on=$on" >> "$GITHUB_OUTPUT"
+      - name: Only data files changed
+        if: steps.flag.outputs.on == 'true'
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          outside=$(git diff --name-only "$BASE_SHA...$HEAD_SHA" | grep -v '^data/' || true)
+          if [ -n "$outside" ]; then
+            echo "Not merging: files outside data/ changed:"
+            echo "$outside"
+            exit 1
+          fi
+      - name: Validate and build
+        if: steps.flag.outputs.on == 'true'
+        run: |
+          node scripts/format-data.mjs --check
+          npm test
+          npm run build
+      - name: Merge
+        if: steps.flag.outputs.on == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_URL: ${{ github.event.pull_request.html_url }}
+        run: gh pr merge "$PR_URL" --squash --auto || gh pr merge "$PR_URL" --squash

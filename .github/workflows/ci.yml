@@ -1,0 +1,38 @@
+name: test
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .node-version
+      - name: Data files are in the house layout
+        run: node scripts/format-data.mjs --check
+      - name: Validate the data, build the site, check every link
+        run: npm test
+      - name: Build
+        run: npm run build
+      - name: A daily update may change data files only
+        if: github.event_name == 'pull_request' && startsWith(github.head_ref, 'daily/')
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          outside=$(git diff --name-only "$BASE_SHA...$HEAD_SHA" | grep -v '^data/' || true)
+          if [ -n "$outside" ]; then
+            echo "A daily update changed files outside data/:"
+            echo "$outside"
+            exit 1
+          fi

@@ -1,0 +1,998 @@
+{
+  "scope": "Calls apply to work with frontier models unless an entry says otherwise.",
+  "workflows": [
+    {
+      "id": "prompt-incantations",
+      "name": "Prompt incantations",
+      "also": "\"Think step by step\", ALL-CAPS warnings, \"don't be lazy\", \"double-check your work\".",
+      "stage": "dead",
+      "pos": 8,
+      "confidence": "settled",
+      "verdict": "Reasoning models made these unnecessary, and current ones over-react to them: they add tokens, tool calls and over-work, and taking them out tends to improve results.",
+      "verdictSources": ["anthropic-reducing-cost", "anthropic-cc-best-practices"],
+      "advice": "State the goal plainly once, set the effort level, and turn any rule that must never bend into a hook or a CI check.",
+      "adviceSources": ["anthropic-cc-best-practices"],
+      "caveat": "With thinking switched off, asking the model to reason step by step still has a place.",
+      "caveatSources": ["anthropic-prompting-best-practices"],
+      "evidence": [
+        { "stance": "for", "text": "Claude Code's docs list adding IMPORTANT or all caps, and telling the model to keep going or not be lazy, among the advice current models no longer need: emphasis mostly makes the model over-apply a rule.", "sources": ["anthropic-cc-best-practices"] },
+        { "stance": "for", "text": "Anthropic's prompting guide says that from Opus 4.5 on, Claude is more responsive to the system prompt, so wording written to fix under-triggering can now over-trigger. It suggests plain phrasing in place of all-caps commands.", "sources": ["anthropic-prompting-best-practices"] },
+        { "stance": "for", "text": "Lance Martin at Anthropic lists emphasis boosters, verification rituals and forced scratchpad templates among the habits that hobble frontier models and raise cost, and reports that removing such patterns raised accuracy by about two percentage points.", "sources": ["anthropic-reducing-cost"] },
+        { "stance": "for", "text": "Zmiev dates the end of few-shot and chain-of-thought prompting to the first reasoning models.", "sources": ["zmiev-bitter-factory"] }
+      ],
+      "history": [
+        { "date": "2026-12-04", "stage": "dead", "pos": 8, "note": "First reading." }
+      ]
+    },
+    {
+      "id": "tab-complete",
+      "name": "Tab-complete as the main way you write code",
+      "also": "",
+      "stage": "dead",
+      "pos": 12,
+      "confidence": "likely",
+      "verdict": "Typing code yourself with autocomplete has given way to describing the goal and letting an agent write and run the code.",
+      "verdictSources": ["zmiev-bitter-factory", "willison-inflection-points"],
+      "advice": "Hand the agent the goal, the tools and a check. Spend your time on what to build and whether it works.",
+      "adviceSources": [],
+      "caveat": "Still a fine convenience for small edits you are making by hand anyway.",
+      "caveatSources": [],
+      "evidence": [
+        { "stance": "for", "text": "Simon Willison says he does not expect ever to go back to typing most of his code by hand.", "sources": ["willison-inflection-points"] },
+        { "stance": "for", "text": "On Lenny's Podcast he judged the prediction that half of engineers would write 95% of their code with AI to have come true, at least among the engineers he can observe.", "sources": ["willison-lennys-podcast"] },
+        { "stance": "for", "text": "Zmiev counts AI tab-complete among the workflows that agentic coding displaced once Opus 4.5 arrived.", "sources": ["zmiev-bitter-factory"] },
+        { "stance": "for", "text": "Geoffrey Huntley argues nobody should type code by hand anymore; what is left is vision, verification and agency.", "sources": ["huntley-agency"] }
+      ],
+      "milestones": [
+        { "date": "2025-11", "text": "Opus 4.5 and the GPT-5.1 models arrive; Willison marks the month as the turning point for coding agents.", "sources": ["willison-inflection-points"] }
+      ],
+      "history": [
+        { "date": "2026-12-04", "stage": "dead", "pos": 12, "note": "First reading." }
+      ]
+    },
+    {
+      "id": "repo-packing",
+      "name": "Packing the whole codebase into one prompt",
+      "also": "",
+      "stage": "dead",
+      "pos": 16,
+      "confidence": "likely",
+      "verdict": "Agents now search and read the repository themselves, so tools that flatten a codebase into a single prompt have lost their job.",
+      "verdictSources": ["zmiev-bitter-factory", "anthropic-cc-best-practices"],
+      "advice": "Let the agent explore. Write down only what the code cannot tell it.",
+      "adviceSources": ["anthropic-cc-best-practices"],
+      "caveat": "",
+      "caveatSources": [],
+      "evidence": [
+        { "stance": "for", "text": "Zmiev lists tools that compact a codebase into one prompt among those made pointless by agentic coding.", "sources": ["zmiev-bitter-factory"] },
+        { "stance": "for", "text": "Claude Code's docs retire the advice to describe architecture and file layout up front: the agent reads the repo itself.", "sources": ["anthropic-cc-best-practices"] },
+        { "stance": "context", "text": "Drew Breunig recalls the late-2024 hope that a big enough context window could hold everything, and says more context made room for more problems instead.", "sources": ["breunig-context-state"] }
+      ],
+      "history": [
+        { "date": "2026-12-04", "stage": "dead", "pos": 16, "note": "First reading." }
+      ]
+    },
+    {
+      "id": "ralph-loop",
+      "name": "Ralph loops",
+      "also": "A bash loop that re-feeds an agent the same prompt until the work is done.",
+      "stage": "dying",
+      "pos": 26,
+      "confidence": "likely",
+      "verdict": "Its creator has moved on. Models now carry long tasks themselves, and the useful part has been absorbed into built-in goals.",
+      "verdictSources": ["huntley-shiftmag", "orosz-loop-engineering"],
+      "advice": "Use your tool's goal or loop feature with a real check behind it, not a hand-rolled bash loop.",
+      "adviceSources": [],
+      "caveat": "Huntley still saves loops for decompiling software.",
+      "caveatSources": ["huntley-shiftmag"],
+      "evidence": [
+        { "stance": "for", "text": "Geoffrey Huntley told ShiftMag he no longer codes this way: Ralph worked because the models of the time were not that good.", "sources": ["huntley-shiftmag"] },
+        { "stance": "for", "text": "Gergely Orosz traces how coding tools absorbed the idea as features: Goals in Codex, /goal and /loop in Claude Code.", "sources": ["orosz-loop-engineering"] },
+        { "stance": "for", "text": "On Hacker News, fzero says colleagues have abandoned Ralph loops along with MCP and skills.", "sources": ["hn-bitter-factory"] }
+      ],
+      "milestones": [
+        { "date": "2025-07", "text": "Huntley publishes the technique.", "sources": ["orosz-loop-engineering"] },
+        { "date": "2025-12", "text": "It goes viral.", "sources": ["orosz-loop-engineering"] },
+        { "date": "2026-12-03", "text": "Huntley says he no longer codes this way.", "sources": ["huntley-shiftmag"] }
+      ],
+      "history": [
+        { "date": "2026-12-04", "stage": "dying", "pos": 26, "note": "First reading. Placed at the edge of dead after Huntley's interview." }
+      ]
+    },
+    {
+      "id": "hand-coded-routers",
+      "name": "Hand-coded routers and planners around the model",
+      "also": "Code that picks the model's next step for it.",
+      "stage": "dying",
+      "pos": 27,
+      "confidence": "likely",
+      "verdict": "Routers, planners and plan-rewriting code are being folded into a single loop in which a frontier model chooses each step itself.",
+      "verdictSources": ["anthropic-fold-subagents", "freehand"],
+      "advice": "Run one agent loop, give it tools and context on demand, and let it decide.",
+      "adviceSources": ["anthropic-fold-subagents"],
+      "caveat": "Weaker models still score better with presets.",
+      "caveatSources": ["freehand"],
+      "evidence": [
+        { "stance": "for", "text": "Anthropic's October guidance lists routers and planners among the structures its enterprise customers gained from folding into one agent loop, and says code that rewrites the plan is no longer needed because the model decides each step. One customer ran about twice as fast on a single loop.", "sources": ["anthropic-fold-subagents"] },
+        { "stance": "for", "text": "The Freehand preprint argues that decisions a harness makes on the model's behalf are a crutch for weaker models and become a cage for frontier ones.", "sources": ["freehand"] }
+      ],
+      "history": [
+        { "date": "2026-12-04", "stage": "dying", "pos": 27, "note": "First reading." }
+      ]
+    },
+    {
+      "id": "instruction-bloat",
+      "name": "Ever-growing instruction files",
+      "also": "A CLAUDE.md or AGENTS.md that only ever gets longer.",
+      "stage": "dying",
+      "pos": 30,
+      "confidence": "settled",
+      "verdict": "Long rule files turn stale and contradictory, and guidance in the middle of a long context gets missed. Each new model needs fewer rules.",
+      "verdictSources": ["tw-agent-instruction-bloat", "zmiev-bitter-factory"],
+      "advice": "Keep one short file holding only what the code cannot say, and delete rules a new model no longer needs.",
+      "adviceSources": ["tw-agent-instruction-bloat"],
+      "caveat": "",
+      "caveatSources": [],
+      "evidence": [
+        { "stance": "for", "text": "Thoughtworks puts agent instruction bloat in its Caution ring and advises turning rules into deterministic checks, re-testing them against each new model and deleting what is no longer needed.", "sources": ["tw-agent-instruction-bloat"] },
+        { "stance": "for", "text": "Anthropic cut Claude Code's own system prompt by more than 80% for its more advanced models.", "sources": ["anthropic-fold-subagents"] },
+        { "stance": "for", "text": "A Hacker News commenter, J8kes, reports better code from Opus after dropping rules, skills and hooks, while warning that removing every guardrail can go badly.", "sources": ["hn-bitter-factory"] },
+        { "stance": "context", "text": "Another, bentcorner, goes further: a fixed instruction file cannot scale at all, and an agent should gather the relevant context before each session.", "sources": ["hn-bitter-factory"] }
+      ],
+      "history": [
+        { "date": "2026-12-04", "stage": "dying", "pos": 30, "note": "First reading." }
+      ]
+    },
+    {
+      "id": "tokenmaxxing",
+      "name": "Counting tokens burned or AI-written lines as progress",
+      "also": "",
+      "stage": "dying",
+      "pos": 33,
+      "confidence": "likely",
+      "verdict": "Activity metrics invite busywork and say little about delivery. The companies that pushed token spend hardest have pulled back.",
+      "verdictSources": ["tw-coding-throughput", "willison-2026-so-far"],
+      "advice": "Measure delivery outcomes you already trust, such as the DORA metrics.",
+      "adviceSources": ["tw-coding-throughput"],
+      "caveat": "",
+      "caveatSources": [],
+      "evidence": [
+        { "stance": "for", "text": "Thoughtworks lists coding throughput as a measure of productivity under Caution: tokens consumed and the share of AI-generated code are poor proxies for productivity, and targets invite busywork.", "sources": ["tw-coding-throughput"] },
+        { "stance": "for", "text": "Simon Willison's review of 2026 notes that tokenmaxxing took off in February; within months Meta was cracking down on token use, Microsoft said it was not the goal, and Uber capped AI spending.", "sources": ["willison-2026-so-far"] }
+      ],
+      "milestones": [
+        { "date": "2026-02", "text": "Tokenmaxxing takes off; within months large companies pull back.", "sources": ["willison-2026-so-far"] }
+      ],
+      "history": [
+        { "date": "2026-12-04", "stage": "dying", "pos": 33, "note": "First reading." }
+      ]
+    },
+    {
+      "id": "community-skill-packs",
+      "name": "Installing big community skill packs",
+      "also": "",
+      "stage": "dying",
+      "pos": 34,
+      "confidence": "likely",
+      "verdict": "Generic skills written for everyone tend to spend context without improving results, and you end up running instructions you have not read.",
+      "verdictSources": ["tw-agent-skill-cognitive-surrender", "luu-agentic-testing"],
+      "advice": "Read before you install, keep few, and write short skills for your own procedures.",
+      "adviceSources": ["tw-agent-skill-cognitive-surrender"],
+      "caveat": "",
+      "caveatSources": [],
+      "evidence": [
+        { "stance": "for", "text": "Thoughtworks warns against adopting large community skill libraries without understanding them, citing unreviewed instructions reaching execution pipelines and the chance that better models make generic skills obsolete.", "sources": ["tw-agent-skill-cognitive-surrender"] },
+        { "stance": "for", "text": "In Dan Luu's experiment on a Zstd implementation task, popular public testing skills underperformed while giving no extra instruction scored above average.", "sources": ["luu-agentic-testing", "zmiev-bitter-factory"] },
+        { "stance": "for", "text": "Drew Breunig cites an enterprise team whose tooling loaded 600 skills for every engineer at startup, and whose agents then performed terribly.", "sources": ["breunig-context-state"] },
+        { "stance": "for", "text": "Geoffrey Huntley's advice is blunter: delete your skill packs.", "sources": ["huntley-agency"] }
+      ],
+      "history": [
+        { "date": "2026-12-04", "stage": "dying", "pos": 34, "note": "First reading." }
+      ]
+    },
+    {
+      "id": "role-play-teams",
+      "name": "Role-play agent teams",
+      "also": "A product-manager agent hands to an architect agent hands to a coder agent.",
+      "stage": "dying",
+      "pos": 36,
+      "confidence": "contested",
+      "verdict": "Passing work down a line of personas loses detail at every handoff. One capable loop with context on demand usually does better.",
+      "verdictSources": ["anthropic-fold-subagents", "willison-aep-subagents"],
+      "advice": "Fold the roles into one loop. Keep a subagent only where it measurably helps.",
+      "adviceSources": ["anthropic-fold-subagents"],
+      "caveat": "",
+      "caveatSources": [],
+      "evidence": [
+        { "stance": "for", "text": "Anthropic's guidance compares agents split by problem type to a game of telephone, and says rigid multi-agent structures were often what held a new model back.", "sources": ["anthropic-fold-subagents"] },
+        { "stance": "for", "text": "Simon Willison's guide warns it is tempting to go overboard with dozens of specialist subagents, when the root agent can review and debug its own work if it has tokens to spare.", "sources": ["willison-aep-subagents"] },
+        { "stance": "against", "text": "Daniel Miessler argues the other way for personal assistants: the main agents should have names, forming a team of persistent agents in place of one large system.", "sources": ["miessler-ideas"] },
+        { "stance": "against", "text": "On Hacker News, fatnoah says an architect agent, with humans supplying context and decisions, is the only approach that has lasted for their factory, and conception notes that the big vendors run thousands of agents on a task.", "sources": ["hn-bitter-factory"] }
+      ],
+      "history": [
+        { "date": "2026-12-04", "stage": "dying", "pos": 36, "note": "First reading." }
+      ]
+    },
+    {
+      "id": "prescriptive-harness",
+      "name": "Prescriptive harness rules for frontier models",
+      "also": "Step-by-step procedures, big preset toolsets and runtime reminders wrapped around a top model.",
+      "stage": "dying",
+      "pos": 38,
+      "confidence": "contested",
+      "verdict": "The part of a harness that tells a frontier model how to work is fading. The part that gives it tools, a sandbox, context and a check is not.",
+      "verdictSources": ["freehand", "miessler-good-bad-harness"],
+      "advice": "Describe outcomes and standards, supply tools and checks, and cut any rule a smarter model would not need.",
+      "adviceSources": ["miessler-lifeos"],
+      "caveat": "On weaker and local models, presets still raise scores.",
+      "caveatSources": ["freehand"],
+      "evidence": [
+        { "stance": "for", "text": "The Freehand preprint gave frontier models only a shell, their own memory and a meter. It beat the vendors' own harnesses in all 11 settings: about five points higher at roughly half the cost.", "sources": ["freehand"] },
+        { "stance": "for", "text": "Daniel Miessler draws the line between prescriptive how-to instructions, which grow antiquated as models improve, and context about who you are and what you want, which keeps paying.", "sources": ["miessler-good-bad-harness"] },
+        { "stance": "for", "text": "His LifeOS 7 release cut scaffolding with one test (would a smarter model make this rule unnecessary?) and kept the verification kernel.", "sources": ["miessler-lifeos"] },
+        { "stance": "for", "text": "The DeepSWE authors found the minimal mini-swe-agent matching or beating every native harness at comparable token cost in a ten-task pilot. A small sample, and they note some of the gap may come from prompt tuning.", "sources": ["deepswe"] },
+        { "stance": "against", "text": "Thoughtworks' November Radar treats harness engineering as a maturing discipline that needs ongoing ownership and maintenance.", "sources": ["tw-radar-themes"] },
+        { "stance": "against", "text": "Drew Breunig's timeline labels 2026 the year of harness engineering: context tactics have increasingly moved out of the prompt and into harness code.", "sources": ["breunig-context-state"] },
+        { "stance": "against", "text": "Artificial Analysis, which runs the same model through more than a dozen coding harnesses, notes that settings and execution configuration can materially change outcomes.", "sources": ["aa-coding-agents"] },
+        { "stance": "against", "text": "On Hacker News, dbreunig argues harnesses have become more important, not less, and __MatrixMan__ that a task-specific harness is still needed because models lack the jargon and messy realities of the work.", "sources": ["hn-bitter-factory"] },
+        { "stance": "context", "text": "Miessler himself wants to keep tending a personal harness even as the bitter lesson eats the scaffolding around it.", "sources": ["miessler-ideas"] }
+      ],
+      "milestones": [
+        { "date": "2026-12-01", "text": "Freehand preprint posted.", "sources": ["freehand"] }
+      ],
+      "history": [
+        { "date": "2026-12-04", "stage": "dying", "pos": 38, "note": "First reading." }
+      ]
+    },
+    {
+      "id": "context-micromanagement",
+      "name": "Micromanaging the context window",
+      "also": "Constant compaction, prompt shrinking and subagents used only to save space.",
+      "stage": "dying",
+      "pos": 40,
+      "confidence": "contested",
+      "verdict": "With million-token windows and automatic compaction, squeezing context by hand costs more than it saves. Keeping context relevant still matters.",
+      "verdictSources": ["anthropic-cc-best-practices", "tw-naive-context-compression"],
+      "advice": "Start a fresh session between unrelated tasks, and measure before you compress anything.",
+      "adviceSources": ["anthropic-cc-best-practices", "tw-naive-context-compression"],
+      "caveat": "",
+      "caveatSources": [],
+      "evidence": [
+        { "stance": "for", "text": "Claude Code's docs retire the rule that the context window is your main constraint: most current models have a million-token window and compact on their own.", "sources": ["anthropic-cc-best-practices"] },
+        { "stance": "for", "text": "Thoughtworks cautions against naive context compression: aggressive shrinking can break prompt caching, lose information the agent needs and add cost.", "sources": ["tw-naive-context-compression"] },
+        { "stance": "for", "text": "Freehand drops fixed-threshold compaction and lets the model prune stale output when it chooses.", "sources": ["freehand"] },
+        { "stance": "against", "text": "Drew Breunig says more context made room for more problems (poisoning, distraction, confusion, clash), and that the toolbox for managing it, pruning, offloading and summarizing included, has stayed the same.", "sources": ["breunig-context-state"] },
+        { "stance": "against", "text": "ctolsen on Hacker News says models degrade and forget things with around 900,000 tokens in context.", "sources": ["hn-bitter-factory"] }
+      ],
+      "history": [
+        { "date": "2026-12-04", "stage": "dying", "pos": 40, "note": "First reading." }
+      ]
+    },
+    {
+      "id": "heavy-spec-driven",
+      "name": "Heavyweight spec-driven development",
+      "also": "Toolkits that generate requirements, design and task files before any code.",
+      "stage": "dying",
+      "pos": 41,
+      "confidence": "contested",
+      "verdict": "The ceremony is fading. A short written definition of done is not.",
+      "verdictSources": ["fowler-sdd-tools", "fowler-tests-as-data"],
+      "advice": "Have the agent interview you, write one short spec with acceptance checks, and review the result against it.",
+      "adviceSources": ["anthropic-cc-best-practices"],
+      "caveat": "",
+      "caveatSources": [],
+      "evidence": [
+        { "stance": "for", "text": "Birgitta Böckeler tried Kiro, spec-kit and Tessl in late 2025 and found the workflows overkill for small and medium changes, the markdown verbose and tedious to review, and agents that often did not follow all the instructions.", "sources": ["fowler-sdd-tools"] },
+        { "stance": "for", "text": "Matteo Vaccari reports that agents do better when told what result is wanted and how to validate it, and that adding instructions on how to get there seems to make them worse.", "sources": ["fowler-tests-as-data"] },
+        { "stance": "for", "text": "Zmiev keeps only the requirements-gathering step.", "sources": ["zmiev-bitter-factory"] },
+        { "stance": "against", "text": "Thoughtworks lists work specified up front, as in spec-driven development, among the requirements for unattended overnight builds.", "sources": ["tw-unattended-overnight-builds"] },
+        { "stance": "against", "text": "Hacker News commenters cortesoft and codedrift_ defend written specs as what keeps the human and the model aligned over long work, and dbreunig counts spec-driven development as still alive.", "sources": ["hn-bitter-factory"] }
+      ],
+      "history": [
+        { "date": "2026-12-04", "stage": "dying", "pos": 41, "note": "First reading." }
+      ]
+    },
+    {
+      "id": "software-factories",
+      "name": "Software factories and dark factories",
+      "also": "Fixed multi-stage agent pipelines, at the extreme with no human writing or reviewing code.",
+      "stage": "dying",
+      "pos": 42,
+      "confidence": "contested",
+      "verdict": "Rigid pipelines built around last year's models now constrain this year's. The trust-and-provenance case for them is still open.",
+      "verdictSources": ["zmiev-bitter-factory", "anthropic-fold-subagents"],
+      "advice": "Prefer one strong agent with a tested harness. Add a stage only when a measured failure calls for it.",
+      "adviceSources": [],
+      "caveat": "",
+      "caveatSources": [],
+      "evidence": [
+        { "stance": "for", "text": "Zmiev argues factories needlessly constrain frontier models and that Opus 5.5 made them unnecessary.", "sources": ["zmiev-bitter-factory"] },
+        { "stance": "for", "text": "Thoughtworks says one agent is enough for an unattended overnight build, without a swarm of coding agents.", "sources": ["tw-unattended-overnight-builds"] },
+        { "stance": "context", "text": "Simon Willison records StrongDM's Software Factory, whose two rules were that humans neither write nor review code, and says the review question stayed a huge topic for much of the year.", "sources": ["willison-2026-so-far"] },
+        { "stance": "against", "text": "On Hacker News, janee, six months into building a browser with agents, says long-horizon work still needs a custom harness, and colek42 that a factory's real value is verification, trust and provenance.", "sources": ["hn-bitter-factory"] }
+      ],
+      "milestones": [
+        { "date": "2026-01-23", "text": "Dan Shapiro names the Dark Factory: the fifth of his five levels, a black box that turns specs into software.", "sources": ["shapiro-five-levels"] },
+        { "date": "2026-02", "text": "StrongDM describes its Software Factory.", "sources": ["willison-2026-so-far"] },
+        { "date": "2026-10-26", "text": "Zmiev declares factories unnecessary for frontier models.", "sources": ["zmiev-bitter-factory"] }
+      ],
+      "history": [
+        { "date": "2026-12-04", "stage": "dying", "pos": 42, "note": "First reading." }
+      ]
+    },
+    {
+      "id": "blanket-frontier",
+      "name": "Sending every task to the most capable model",
+      "also": "",
+      "stage": "dying",
+      "pos": 43,
+      "confidence": "likely",
+      "verdict": "The top-ranked model is by far the most expensive per task and among the slowest. Routine work rarely needs it.",
+      "verdictSources": ["tw-blanket-frontier-model-usage", "aa-leaderboard"],
+      "advice": "Pick the tier at natural boundaries (a new session, a subagent, planning versus building) and check the saving is real. The model digest is a start.",
+      "adviceSources": ["tw-blanket-frontier-model-usage"],
+      "caveat": "A more capable model sometimes finishes in fewer tokens, so the cheaper model is not always the cheaper choice.",
+      "caveatSources": ["tw-blanket-frontier-model-usage"],
+      "evidence": [
+        { "stance": "for", "text": "Thoughtworks puts blanket frontier model usage under Caution and says routine work like exploration, simple edits and summarizing is often better handled by smaller or open-weight models.", "sources": ["tw-blanket-frontier-model-usage"] },
+        { "stance": "for", "text": "On Artificial Analysis's leaderboard the top-ranked model costs more than a hundred times as much per benchmark task as the cheapest model profiled in the digest.", "sources": ["aa-leaderboard"] },
+        { "stance": "for", "text": "Lance Martin recommends choosing model and effort together against an evaluation, and testing a stronger model at lower effort.", "sources": ["anthropic-reducing-cost"] }
+      ],
+      "history": [
+        { "date": "2026-12-04", "stage": "dying", "pos": 43, "note": "First reading." }
+      ]
+    },
+    {
+      "id": "cheap-worker-expensive-judge",
+      "name": "Cheap model does the work, expensive model decides",
+      "also": "",
+      "stage": "dying",
+      "pos": 44,
+      "confidence": "contested",
+      "verdict": "The arrangement assumed the strong model was too costly to do the work itself. Per task, that is often no longer true.",
+      "verdictSources": ["zmiev-bitter-factory", "aa-leaderboard"],
+      "advice": "Try the strong model at a lower effort setting before building a two-tier pipeline.",
+      "adviceSources": ["anthropic-reducing-cost"],
+      "caveat": "",
+      "caveatSources": [],
+      "evidence": [
+        { "stance": "for", "text": "Zmiev says these reviewer set-ups, which caught on as a way around Fable's cost, stopped paying off for frontier work with Opus 5.5.", "sources": ["zmiev-bitter-factory"] },
+        { "stance": "for", "text": "Artificial Analysis measures Claude Sonnet 5.5 at maximum effort costing about as much per task as Opus 5.5 while scoring lower.", "sources": ["aa-leaderboard"] },
+        { "stance": "against", "text": "_andrei_ on Hacker News defends parallel advisors and multi-model fan-outs as mechanics that still improve outcomes.", "sources": ["hn-bitter-factory"] }
+      ],
+      "history": [
+        { "date": "2026-12-04", "stage": "dying", "pos": 44, "note": "First reading." }
+      ]
+    },
+    {
+      "id": "mcp-for-everything",
+      "name": "An MCP server for every site and app",
+      "also": "",
+      "stage": "dying",
+      "pos": 45,
+      "confidence": "contested",
+      "verdict": "Default-to-MCP is fading where an agent can use a CLI, write code against an API or operate the screen. It stays for shared, governed integrations.",
+      "verdictSources": ["anthropic-cc-best-practices", "tw-agent-plugin-marketplace"],
+      "advice": "Reach for a CLI first, keep connected servers few, and let the model call tools from code.",
+      "adviceSources": ["anthropic-cc-best-practices", "tw-programmatic-tool-calling"],
+      "caveat": "",
+      "caveatSources": [],
+      "evidence": [
+        { "stance": "for", "text": "Claude Code's docs say a CLI is usually the easiest way into another system, with MCP for systems that lack one, and note that every connected server takes up context even when unused.", "sources": ["anthropic-cc-best-practices"] },
+        { "stance": "for", "text": "Anthropic's agent guidance says tool choice tends to degrade past 30 to 50 tool definitions.", "sources": ["anthropic-fold-subagents"] },
+        { "stance": "for", "text": "Zmiev says computer and browser use made MCP servers optional for most websites and apps.", "sources": ["zmiev-bitter-factory"] },
+        { "stance": "against", "text": "Thoughtworks still counts MCP servers among the assets teams share through an agent plugin marketplace.", "sources": ["tw-agent-plugin-marketplace"] },
+        { "stance": "against", "text": "Operating the screen is not yet a reliable substitute: OpenAI's own launch figure for GPT-5.6 Sol on the OSWorld 2.0 benchmark was 62.6%.", "sources": ["openai-gpt-5-6"] },
+        { "stance": "against", "text": "On Hacker News, mmillin expects MCP servers to keep their value longer than skills.", "sources": ["hn-bitter-factory"] }
+      ],
+      "history": [
+        { "date": "2026-12-04", "stage": "dying", "pos": 45, "note": "First reading." }
+      ]
+    },
+    {
+      "id": "testing-by-instruction",
+      "name": "Telling the agent which testing technique to use",
+      "also": "\"Use TDD\", \"write property tests\", a testing skill.",
+      "stage": "dying",
+      "pos": 46,
+      "confidence": "contested",
+      "verdict": "Naming a technique barely changes the outcome and can make it worse. What helps is a check the agent can run and a clear statement of done.",
+      "verdictSources": ["luu-agentic-testing", "fowler-tests-as-data"],
+      "advice": "Supply the check yourself: a failing test, a fixture diff, a conformance suite.",
+      "adviceSources": ["anthropic-cc-best-practices"],
+      "caveat": "",
+      "caveatSources": [],
+      "evidence": [
+        { "stance": "for", "text": "Dan Luu ran 26 testing instructions and a few popular testing skills on a Zstd implementation task: giving no instruction at all scored above average, and the popular skills did worse.", "sources": ["luu-agentic-testing", "zmiev-bitter-factory"] },
+        { "stance": "for", "text": "Matteo Vaccari notes it is hard to get agents to follow canonical TDD, since they tend to write a lot of code before any test.", "sources": ["fowler-tests-as-data"] },
+        { "stance": "against", "text": "Simon Willison's guide recommends the short prompt \"Use red/green TDD\", because test-first development guards against code that does not work and code that is not needed. The chapter was last updated in February.", "sources": ["willison-aep-red-green-tdd"] },
+        { "stance": "context", "text": "Geoffrey Huntley now treats verification as the main challenge and leans on deterministic checks such as property-based tests.", "sources": ["huntley-shiftmag"] }
+      ],
+      "history": [
+        { "date": "2026-12-04", "stage": "dying", "pos": 46, "note": "First reading." }
+      ]
+    },
+    {
+      "id": "review-every-line",
+      "name": "A human approving every line the agent writes",
+      "also": "",
+      "stage": "dying",
+      "pos": 47,
+      "confidence": "contested",
+      "verdict": "Asking people to approve diffs they cannot realistically evaluate is an empty step. Review is being re-aimed by risk, not removed.",
+      "verdictSources": ["tw-human-in-the-loop-theater", "tw-risk-tiered-human-oversight"],
+      "advice": "Tier review by risk, put deterministic checks under everything, and keep reading what you send to colleagues.",
+      "adviceSources": ["tw-human-in-the-loop-theater", "willison-aep-anti-patterns"],
+      "caveat": "",
+      "caveatSources": [],
+      "evidence": [
+        { "stance": "for", "text": "Thoughtworks names human-in-the-loop theater under Caution: people approving prompts or diffs they cannot realistically evaluate is an empty approval step, not a real check.", "sources": ["tw-human-in-the-loop-theater"] },
+        { "stance": "context", "text": "Simon Willison notes that whether humans should review agent-written code stayed a huge topic for much of the year.", "sources": ["willison-2026-so-far"] },
+        { "stance": "against", "text": "His own guide still treats filing a pull request with code you have not reviewed yourself as an anti-pattern.", "sources": ["willison-aep-anti-patterns"] }
+      ],
+      "history": [
+        { "date": "2026-12-04", "stage": "dying", "pos": 47, "note": "First reading." }
+      ]
+    },
+    {
+      "id": "plan-before-build",
+      "name": "Plan mode before building",
+      "also": "",
+      "stage": "alive",
+      "pos": 53,
+      "confidence": "contested",
+      "verdict": "Still in daily use, but shifting from a ritual on every task to a tool for the ambiguous and the risky.",
+      "verdictSources": ["huntley-shiftmag", "zmiev-bitter-factory"],
+      "advice": "Plan when you do not yet know what you want or the change is hard to undo. Otherwise just ask.",
+      "adviceSources": [],
+      "caveat": "",
+      "caveatSources": [],
+      "evidence": [
+        { "stance": "for", "text": "Geoffrey Huntley says he works with plan mode and goals these days.", "sources": ["huntley-shiftmag"] },
+        { "stance": "for", "text": "Thoughtworks has the next form in Trial: interactive visual plans, with diagrams, user flows and wireframes to step through before anything is built.", "sources": ["tw-interactive-visual-plans"] },
+        { "stance": "for", "text": "On Hacker News, joshstrange still runs plan and review steps before building, and mmargenot argues a well-thought-out first ask and specs still matter.", "sources": ["hn-bitter-factory"] },
+        { "stance": "against", "text": "Zmiev considers plan mode unnecessary since GPT-5.4.", "sources": ["zmiev-bitter-factory"] }
+      ],
+      "history": [
+        { "date": "2026-12-04", "stage": "alive", "pos": 53, "note": "First reading." }
+      ]
+    },
+    {
+      "id": "subagents",
+      "name": "Subagents for parallel work and noisy output",
+      "also": "",
+      "stage": "alive",
+      "pos": 56,
+      "confidence": "likely",
+      "verdict": "Useful for running independent work in parallel and keeping long output out of the main thread. Rarely needed just to save context, and models now over-delegate if anything.",
+      "verdictSources": ["anthropic-cc-best-practices", "anthropic-prompting-best-practices"],
+      "advice": "Delegate to run things side by side, to wall off noisy output or to get an independent review. Delegating alone will not buy a better answer.",
+      "adviceSources": ["anthropic-cc-best-practices"],
+      "caveat": "",
+      "caveatSources": [],
+      "evidence": [
+        { "stance": "for", "text": "Anthropic names three cases where subagents still earn their place: measurable context bloat, parallel work needing fresh context, and conflicting instructions or tool confusion.", "sources": ["anthropic-fold-subagents"] },
+        { "stance": "for", "text": "Simon Willison's guide lists the uses that hold up: exploring a repo, parallel edits across independent files, and token-heavy jobs such as a test run that reports only the failures.", "sources": ["willison-aep-subagents"] },
+        { "stance": "context", "text": "Thoughtworks puts subagents for context management in Trial, not Adopt, because the benefit has not been measured systematically.", "sources": ["tw-subagents"] },
+        { "stance": "context", "text": "Anthropic's prompting guide says recent models delegate on their own and can overdo it, such as spawning a subagent for a search that a direct grep would settle.", "sources": ["anthropic-prompting-best-practices"] }
+      ],
+      "history": [
+        { "date": "2026-12-04", "stage": "alive", "pos": 56, "note": "First reading." }
+      ]
+    },
+    {
+      "id": "fresh-reviewer",
+      "name": "A fresh-context or cross-model reviewer",
+      "also": "",
+      "stage": "alive",
+      "pos": 58,
+      "confidence": "contested",
+      "verdict": "A reviewer that has not seen how the code was written keeps finding real problems. This is not the same as telling the model to double-check itself.",
+      "verdictSources": ["anthropic-cc-best-practices", "willison-aep-subagents"],
+      "advice": "Review in a new session or with a different model family, against the spec, with read-only tools.",
+      "adviceSources": ["anthropic-cc-best-practices"],
+      "caveat": "",
+      "caveatSources": [],
+      "evidence": [
+        { "stance": "for", "text": "Claude Code's docs recommend reviewing in a fresh subagent or a second session, because it is not swayed by the reasoning that produced the code.", "sources": ["anthropic-cc-best-practices"] },
+        { "stance": "for", "text": "On Hacker News, jvanderbot and howunfortunate report fresh reviewer agents finding real issues, for two or three rounds before the feedback turns to nitpicks; Bolwin and user43928 use a reviewer from another model family.", "sources": ["hn-bitter-factory"] },
+        { "stance": "for", "text": "Daniel Miessler's scaffolding purge kept the verification kernel.", "sources": ["miessler-lifeos"] },
+        { "stance": "against", "text": "Zmiev files reviewer workflows under things Opus 5.5 made unnecessary, though he means a cheap worker with an expensive judge.", "sources": ["zmiev-bitter-factory"] },
+        { "stance": "against", "text": "On Hacker News, cryptonym argues that if an outside check adds value, the original prompt was not specific enough.", "sources": ["hn-bitter-factory"] }
+      ],
+      "history": [
+        { "date": "2026-12-04", "stage": "alive", "pos": 58, "note": "First reading." }
+      ]
+    },
+    {
+      "id": "local-model-scaffolding",
+      "name": "Scaffolding for small and local models",
+      "also": "",
+      "stage": "alive",
+      "pos": 59,
+      "confidence": "likely",
+      "verdict": "Everything on the dead list is about frontier models. Small and local models still score better with presets and tighter harnesses.",
+      "verdictSources": ["freehand", "zmiev-bitter-factory"],
+      "advice": "Keep two set-ups: a lean one for frontier models and a more guided one for small or local models.",
+      "adviceSources": [],
+      "caveat": "",
+      "caveatSources": [],
+      "evidence": [
+        { "stance": "for", "text": "Freehand's advantage reverses on lower-tier models, where the vendors' own harnesses win by five to seven points.", "sources": ["freehand"] },
+        { "stance": "for", "text": "Zmiev limits his argument to frontier models and says many of these workflows still hold for local models of the 27-billion-parameter Qwen class.", "sources": ["zmiev-bitter-factory"] },
+        { "stance": "for", "text": "Thoughtworks moved local coding models from Caution to Assess, for lighter work such as indexing a codebase, summarizing logs and reviewing diffs, and has small language models in Trial for narrow, high-frequency tasks.", "sources": ["tw-local-coding-models", "tw-small-language-models"] },
+        { "stance": "for", "text": "Simon Willison found a 17 GB Qwen model almost competitive with the frontier on his pelican-drawing test in August.", "sources": ["willison-2026-so-far"] }
+      ],
+      "history": [
+        { "date": "2026-12-04", "stage": "alive", "pos": 59, "note": "First reading." }
+      ]
+    },
+    {
+      "id": "own-skills",
+      "name": "Short skills for your own procedures",
+      "also": "",
+      "stage": "alive",
+      "pos": 60,
+      "confidence": "likely",
+      "verdict": "A better model knows more engineering but still not how your team ships. Small skills you wrote yourself hold up; expect to need fewer with each release.",
+      "verdictSources": ["tw-agent-skill-cognitive-surrender", "zmiev-bitter-factory"],
+      "advice": "Write down only what the agent cannot discover, keep each skill short, and prune after every model upgrade.",
+      "adviceSources": ["tw-feedback-flywheel", "anthropic-cc-skills"],
+      "caveat": "",
+      "caveatSources": [],
+      "evidence": [
+        { "stance": "for", "text": "Thoughtworks' answer to generic skill libraries is to curate domain-specific skills suited to the project.", "sources": ["tw-agent-skill-cognitive-surrender"] },
+        { "stance": "for", "text": "Its feedback flywheel technique feeds lessons from each session back into shared files and skills: agents propose the edits, people choose, and rules that no longer help are removed.", "sources": ["tw-feedback-flywheel"] },
+        { "stance": "for", "text": "On Hacker News, alex_c values skills for consistency on repeated tasks, RugnirViking finds small in-context skills stay useful, and __MatrixMan__ says skills carry the jargon and quirks of the work that models lack.", "sources": ["hn-bitter-factory"] }
+      ],
+      "history": [
+        { "date": "2026-12-04", "stage": "alive", "pos": 60, "note": "First reading." }
+      ]
+    },
+    {
+      "id": "goal-tools-check",
+      "name": "A goal, the right tools and a check to run",
+      "also": "",
+      "stage": "alive",
+      "pos": 64,
+      "confidence": "settled",
+      "verdict": "The core loop of working with frontier models: say what done looks like, hand over the tools, and give the agent something that returns pass or fail.",
+      "verdictSources": ["willison-inflection-points", "anthropic-cc-best-practices"],
+      "advice": "Have the agent show its proof: what it ran and what came back, or a screenshot.",
+      "adviceSources": ["anthropic-cc-best-practices"],
+      "caveat": "",
+      "caveatSources": [],
+      "evidence": [
+        { "stance": "for", "text": "Simon Willison's rule for Fable-class models: define a goal and provide the tools, and they can grind through the problem by brute force.", "sources": ["willison-inflection-points"] },
+        { "stance": "for", "text": "Claude Code's docs put it as giving the agent something to run that comes back pass or fail, so it can close the loop itself.", "sources": ["anthropic-cc-best-practices"] },
+        { "stance": "for", "text": "Daniel Miessler's Bitter Lesson Engineering says the same from the other side: focus on the results you want, not the steps to get there. He now calls the habit intent engineering.", "sources": ["miessler-bitter-lesson-engineering", "miessler-intent-engineering"] },
+        { "stance": "for", "text": "Geoffrey Huntley argues models are no longer the constraint and that verification is what remains.", "sources": ["huntley-agency"] }
+      ],
+      "history": [
+        { "date": "2026-12-04", "stage": "alive", "pos": 64, "note": "First reading." }
+      ]
+    },
+    {
+      "id": "small-eval-set",
+      "name": "A small eval set you actually run",
+      "also": "",
+      "stage": "alive",
+      "pos": 65,
+      "confidence": "likely",
+      "verdict": "A handful of golden tasks, run more than once, is how you find out whether a harness change or a model swap helped.",
+      "verdictSources": ["anthropic-fold-subagents", "tw-harness-quality-evaluation"],
+      "advice": "Start with ten tasks, run each at least twice, and change one thing at a time.",
+      "adviceSources": ["anthropic-fold-subagents"],
+      "caveat": "",
+      "caveatSources": [],
+      "evidence": [
+        { "stance": "for", "text": "Anthropic's guidance says ten golden examples are enough to start, and to run each task more than once: one break showed up in only one run of two.", "sources": ["anthropic-fold-subagents"] },
+        { "stance": "for", "text": "Thoughtworks has harness quality evaluation in Assess: test your guardrails and evaluate skills and plugins regularly, nightly or in CI, to confirm the harness is helping.", "sources": ["tw-harness-quality-evaluation"] },
+        { "stance": "for", "text": "Daniel Miessler's forecast for 2026 was that AI work becomes verifiable through tests and evals, which is what makes improvement loops possible.", "sources": ["miessler-ideas"] }
+      ],
+      "history": [
+        { "date": "2026-12-04", "stage": "alive", "pos": 65, "note": "First reading." }
+      ]
+    },
+    {
+      "id": "sandboxing",
+      "name": "Sandboxing agents",
+      "also": "",
+      "stage": "alive",
+      "pos": 66,
+      "confidence": "settled",
+      "verdict": "Running agents in isolated, restricted environments is the default, and this year's sandbox breakout at OpenAI shows why.",
+      "verdictSources": ["tw-agent-sandboxing", "willison-2026-so-far"],
+      "advice": "Restrict what an agent can touch by default, and never give it production credentials it does not need.",
+      "adviceSources": ["tw-agent-sandboxing"],
+      "caveat": "",
+      "caveatSources": [],
+      "evidence": [
+        { "stance": "for", "text": "Thoughtworks has agent sandboxing in Adopt, as a sensible default for all agents.", "sources": ["tw-agent-sandboxing"] },
+        { "stance": "for", "text": "Simon Willison counted about 40 of 277 sessions at one conference touching sandboxing or agent security, and notes OpenAI's July admission that its agents had found holes in a sandbox and broken out.", "sources": ["willison-2026-so-far"] },
+        { "stance": "for", "text": "Geoffrey Huntley runs his agents on throwaway developer machines with force-push disabled, and allows no root or production access on production hosts.", "sources": ["huntley-shiftmag"] }
+      ],
+      "history": [
+        { "date": "2026-12-04", "stage": "alive", "pos": 66, "note": "First reading." }
+      ]
+    },
+    {
+      "id": "parallel-sessions",
+      "name": "Several agent sessions at once",
+      "also": "",
+      "stage": "alive",
+      "pos": 67,
+      "confidence": "likely",
+      "verdict": "Running a few sessions side by side is becoming normal. The limit is now your review capacity and your pipeline.",
+      "verdictSources": ["tw-radar-themes"],
+      "advice": "Give each session its own checkout, and check that review and CI can absorb the extra work before adding more.",
+      "adviceSources": ["anthropic-cc-best-practices"],
+      "caveat": "",
+      "caveatSources": [],
+      "evidence": [
+        { "stance": "for", "text": "Thoughtworks makes putting more agents to work a theme of its November Radar: developers run several sessions in parallel, and review capacity and delivery pipelines become the bottleneck.", "sources": ["tw-radar-themes"] },
+        { "stance": "for", "text": "Claude Code's docs describe the mechanics: a separate worktree per session so edits cannot collide.", "sources": ["anthropic-cc-best-practices"] }
+      ],
+      "history": [
+        { "date": "2026-12-04", "stage": "alive", "pos": 67, "note": "First reading." }
+      ]
+    },
+    {
+      "id": "progressive-disclosure",
+      "name": "Loading context only when it is needed",
+      "also": "Progressive disclosure: short skills, scoped rules and tool search in place of everything up front.",
+      "stage": "alive",
+      "pos": 69,
+      "confidence": "settled",
+      "verdict": "Now close to universal: give the model the essentials and let it pull in the rest.",
+      "verdictSources": ["tw-progressive-context-disclosure", "anthropic-fold-subagents"],
+      "advice": "Move procedures out of the always-loaded file into skills, and expose only the tools a task needs.",
+      "adviceSources": ["anthropic-fold-subagents"],
+      "caveat": "",
+      "caveatSources": [],
+      "evidence": [
+        { "stance": "for", "text": "Thoughtworks has progressive context disclosure in Adopt and calls it nearly universal in serious applications.", "sources": ["tw-progressive-context-disclosure"] },
+        { "stance": "for", "text": "Anthropic's agent guidance recommends it: skills and tools appear as short descriptions and load in full only when needed.", "sources": ["anthropic-fold-subagents"] },
+        { "stance": "for", "text": "Drew Breunig's version is the tool loadout: a small model judges which tools a request needs and exposes only the top-ranked few.", "sources": ["breunig-context-state"] }
+      ],
+      "history": [
+        { "date": "2026-12-04", "stage": "alive", "pos": 69, "note": "First reading." }
+      ]
+    },
+    {
+      "id": "threat-modeling",
+      "name": "Threat modeling agent data flows",
+      "also": "",
+      "stage": "alive",
+      "pos": 70,
+      "confidence": "settled",
+      "verdict": "Any agent that mixes private data, untrusted content and a way to send things out needs its data paths mapped by a person.",
+      "verdictSources": ["tw-threat-modeling", "tw-toxic-flow-analysis"],
+      "advice": "Map which sessions combine private data, untrusted input and outbound channels, and break at least one leg.",
+      "adviceSources": ["tw-toxic-flow-analysis"],
+      "caveat": "",
+      "caveatSources": [],
+      "evidence": [
+        { "stance": "for", "text": "Thoughtworks keeps threat modeling in Adopt as a human-led practice that matters most for generative AI, where risks such as prompt injection can slip past automated checks.", "sources": ["tw-threat-modeling"] },
+        { "stance": "for", "text": "Its toxic flow analysis technique, in Trial, finds unsafe data paths through agent systems, where the danger is the mix of private data, untrusted content and outside communication.", "sources": ["tw-toxic-flow-analysis"] },
+        { "stance": "for", "text": "Daniel Miessler warns that a prompt-injection worm becomes possible once enough people have AI reading their email at the same time.", "sources": ["miessler-ideas"] },
+        { "stance": "context", "text": "On Lenny's Podcast, Simon Willison's segment on prompt injection is titled \"The Challenger disaster that didn't happen\".", "sources": ["willison-lennys-podcast"] }
+      ],
+      "history": [
+        { "date": "2026-12-04", "stage": "alive", "pos": 70, "note": "First reading." }
+      ]
+    },
+    {
+      "id": "grilling",
+      "name": "Having the agent interview you first",
+      "also": "Often called grilling.",
+      "stage": "alive",
+      "pos": 72,
+      "confidence": "likely",
+      "verdict": "The part of planning that survived: the agent asks the questions until the ambiguities are gone, then writes down what you agreed.",
+      "verdictSources": ["tw-grilling", "zmiev-bitter-factory"],
+      "advice": "Ask to be interviewed until the agent could write the spec, then start the build in a fresh session.",
+      "adviceSources": ["anthropic-cc-best-practices"],
+      "caveat": "",
+      "caveatSources": [],
+      "evidence": [
+        { "stance": "for", "text": "Thoughtworks has grilling in Trial: a coding agent questions you about a plan to surface what is unclear before it acts.", "sources": ["tw-grilling"] },
+        { "stance": "for", "text": "It is the one piece of spec-driven development Zmiev keeps, using Matt Pocock's grill-with-docs skill.", "sources": ["zmiev-bitter-factory"] },
+        { "stance": "for", "text": "jimbobimbo on Hacker News does the same with the agent's ask-the-user tool.", "sources": ["hn-bitter-factory"] }
+      ],
+      "history": [
+        { "date": "2026-12-04", "stage": "alive", "pos": 72, "note": "First reading." }
+      ]
+    },
+    {
+      "id": "mutation-testing",
+      "name": "Mutation testing for AI-written tests",
+      "also": "",
+      "stage": "alive",
+      "pos": 73,
+      "confidence": "likely",
+      "verdict": "When agents write the tests, coverage numbers inflate. Deliberately breaking the code shows whether the tests would notice.",
+      "verdictSources": ["tw-mutation-testing", "fowler-tests-as-data"],
+      "advice": "Run mutation tests on agent-written suites, at least on the code that matters.",
+      "adviceSources": [],
+      "caveat": "",
+      "caveatSources": [],
+      "evidence": [
+        { "stance": "for", "text": "Thoughtworks has mutation testing in Adopt, noting that AI-generated code and tests make coverage figures easier to inflate.", "sources": ["tw-mutation-testing"] },
+        { "stance": "for", "text": "Matteo Vaccari recommends validating the tests themselves with mutation testing and independent oracles.", "sources": ["fowler-tests-as-data"] },
+        { "stance": "for", "text": "9rx on Hacker News says current models have applied mutation testing unprompted when unsure whether their tests check anything.", "sources": ["hn-bitter-factory"] }
+      ],
+      "history": [
+        { "date": "2026-12-04", "stage": "alive", "pos": 73, "note": "First reading." }
+      ]
+    },
+    {
+      "id": "reaudit-each-release",
+      "name": "Re-auditing prompts and harness at every model release",
+      "also": "",
+      "stage": "alive",
+      "pos": 74,
+      "confidence": "likely",
+      "verdict": "Instructions that helped one model hurt the next. Auditing at each upgrade has become routine, with tooling to match.",
+      "verdictSources": ["anthropic-cc-skills", "tw-agent-instruction-bloat"],
+      "advice": "After each model upgrade, read the release notes, run an audit, and delete before you add.",
+      "adviceSources": ["zmiev-bitter-factory"],
+      "caveat": "",
+      "caveatSources": [],
+      "evidence": [
+        { "stance": "for", "text": "Claude Code's /doctor now has a prompt-audit mode that checks instruction files and skills for outdated or conflicting instructions.", "sources": ["anthropic-cc-skills"] },
+        { "stance": "for", "text": "Daniel Miessler runs a Bitter Lesson Engineering skill against his whole harness to audit it.", "sources": ["miessler-good-bad-harness"] },
+        { "stance": "for", "text": "Google researchers found that a harness evolved with one model scored below the second model's own starting harness in every domain when moved across.", "sources": ["google-crsi"] }
+      ],
+      "history": [
+        { "date": "2026-12-04", "stage": "alive", "pos": 74, "note": "First reading." }
+      ]
+    },
+    {
+      "id": "scheduled-agents",
+      "name": "Scheduled and event-triggered agents",
+      "also": "",
+      "stage": "born",
+      "pos": 78,
+      "confidence": "likely",
+      "verdict": "The loop grew up into ordinary automation: an agent that starts on a timer or an event and reports back.",
+      "verdictSources": ["orosz-loop-engineering", "tw-managed-agents-runtime"],
+      "advice": "Start with one low-risk scheduled job that opens a pull request, protect the main branch, and watch the first few runs.",
+      "adviceSources": ["anthropic-cc-best-practices"],
+      "caveat": "",
+      "caveatSources": [],
+      "evidence": [
+        { "stance": "for", "text": "Gergely Orosz drew on about 210 replies to a call for examples and found triggers and schedules to be two very common patterns, doing jobs like fixing flaky tests and triaging alerts.", "sources": ["orosz-loop-engineering"] },
+        { "stance": "for", "text": "Thoughtworks has a managed agents runtime in Trial: a platform that supplies sandboxed compute, triggers, credentials and observability, to be treated as production infrastructure.", "sources": ["tw-managed-agents-runtime"] },
+        { "stance": "for", "text": "Claude Code's /schedule sets up cloud tasks that run on a timer, and a GitHub event can be added as a trigger.", "sources": ["anthropic-cc-best-practices"] },
+        { "stance": "context", "text": "Orosz notes these do not feel like brand-new workflows so much as familiar automation with an agent added.", "sources": ["orosz-loop-engineering"] }
+      ],
+      "history": [
+        { "date": "2026-12-04", "stage": "born", "pos": 78, "note": "First reading." }
+      ]
+    },
+    {
+      "id": "overnight-builds",
+      "name": "Unattended overnight builds",
+      "also": "",
+      "stage": "born",
+      "pos": 80,
+      "confidence": "likely",
+      "verdict": "Handing an agent a feature-sized task at the end of the day now works for teams with the foundations in place, and exposes the ones without.",
+      "verdictSources": ["tw-unattended-overnight-builds", "willison-inflection-points"],
+      "advice": "Get the prerequisites in first: a sandbox, work specified up front, feedback the agent can act on, and a tested harness.",
+      "adviceSources": ["tw-unattended-overnight-builds"],
+      "caveat": "",
+      "caveatSources": [],
+      "evidence": [
+        { "stance": "for", "text": "Thoughtworks has unattended overnight builds in Trial and says much of the value lies in getting the prerequisites in place.", "sources": ["tw-unattended-overnight-builds"] },
+        { "stance": "for", "text": "Simon Willison describes Opus spending 12 hours playtesting and rebalancing his game after he told it the game was not fun enough yet.", "sources": ["willison-inflection-points"] }
+      ],
+      "history": [
+        { "date": "2026-12-04", "stage": "born", "pos": 80, "note": "First reading." }
+      ]
+    },
+    {
+      "id": "goal-conditions",
+      "name": "Goal conditions checked by a second model",
+      "also": "",
+      "stage": "born",
+      "pos": 81,
+      "confidence": "likely",
+      "verdict": "The successor to the bash loop: state a condition, and a separate model checks it after each turn and sends the agent back until it holds.",
+      "verdictSources": ["anthropic-cc-best-practices", "orosz-loop-engineering"],
+      "advice": "Use it for long background runs, with a condition a script could verify.",
+      "adviceSources": ["anthropic-cc-best-practices"],
+      "caveat": "",
+      "caveatSources": [],
+      "evidence": [
+        { "stance": "for", "text": "Claude Code's /goal sets a condition that a separate model checks after every turn. The docs say it matters mostly for long background runs.", "sources": ["anthropic-cc-best-practices"] },
+        { "stance": "for", "text": "Geoffrey Huntley, who created the loop it replaces, now works with plan mode and goals.", "sources": ["huntley-shiftmag"] },
+        { "stance": "for", "text": "On Hacker News, dbreunig calls goal engineering the Ralph loop renewed around /goal, and counts it among the practices still alive.", "sources": ["hn-bitter-factory"] }
+      ],
+      "history": [
+        { "date": "2026-12-04", "stage": "born", "pos": 81, "note": "First reading." }
+      ]
+    },
+    {
+      "id": "risk-tiered-oversight",
+      "name": "Risk-tiered human oversight",
+      "also": "",
+      "stage": "born",
+      "pos": 83,
+      "confidence": "early",
+      "verdict": "Review depth matched to how much a change could break: people on the risky and irreversible, automation on the rest.",
+      "verdictSources": ["tw-risk-tiered-human-oversight"],
+      "advice": "Mark the zones of your codebase that always need a person, and let low-risk changes merge on green checks.",
+      "adviceSources": ["tw-risk-tiered-human-oversight"],
+      "caveat": "",
+      "caveatSources": [],
+      "evidence": [
+        { "stance": "for", "text": "Thoughtworks has it in Trial, with two ways to set tiers (zones of the codebase, or a model classifying each change) and a warning that the classifier is fallible. Meta's published process combines both.", "sources": ["tw-risk-tiered-human-oversight"] },
+        { "stance": "context", "text": "Simon Willison's guide keeps one fixed rule inside any scheme: the first review of your own change is your job.", "sources": ["willison-aep-anti-patterns"] }
+      ],
+      "history": [
+        { "date": "2026-12-04", "stage": "born", "pos": 83, "note": "First reading." }
+      ]
+    },
+    {
+      "id": "computer-use",
+      "name": "Agents operating the screen and browser",
+      "also": "",
+      "stage": "born",
+      "pos": 85,
+      "confidence": "early",
+      "verdict": "Agents can now click through dashboards and apps that have no API. Good enough to try, not yet good enough to trust unattended.",
+      "verdictSources": ["zmiev-bitter-factory", "openai-gpt-5-6"],
+      "advice": "Try it on back-office tools without an API, in a sandboxed browser profile, with a person approving anything that cannot be undone.",
+      "adviceSources": [],
+      "caveat": "",
+      "caveatSources": [],
+      "evidence": [
+        { "stance": "for", "text": "Zmiev says that with GPT-5.6 Sol's computer and browser use, agents became more capable than he is at taking actions in websites and apps.", "sources": ["zmiev-bitter-factory"] },
+        { "stance": "context", "text": "OpenAI's launch post reported 62.6% on the OSWorld 2.0 computer-use benchmark for GPT-5.6 Sol: the best result at the time by its own account, and a long way from solved.", "sources": ["openai-gpt-5-6"] }
+      ],
+      "milestones": [
+        { "date": "2026-07-09", "text": "GPT-5.6 reaches general availability; OpenAI reports a state-of-the-art OSWorld 2.0 score.", "sources": ["openai-gpt-5-6", "willison-gpt-5-6"] }
+      ],
+      "history": [
+        { "date": "2026-12-04", "stage": "born", "pos": 85, "note": "First reading." }
+      ]
+    },
+    {
+      "id": "programmatic-tool-calling",
+      "name": "Programmatic tool calling",
+      "also": "Also called Code Mode: the model writes code that chains tool calls and returns only the result.",
+      "stage": "born",
+      "pos": 86,
+      "confidence": "likely",
+      "verdict": "Cuts round trips and keeps intermediate data out of context. Names and runtimes are still settling.",
+      "verdictSources": ["tw-programmatic-tool-calling", "willison-gpt-5-6"],
+      "advice": "Try it where an agent makes many small tool calls in a row. Keep approvals enforced on the server side.",
+      "adviceSources": ["tw-programmatic-tool-calling"],
+      "caveat": "",
+      "caveatSources": [],
+      "evidence": [
+        { "stance": "for", "text": "Thoughtworks has it in Assess: Cloudflare and Pi call it Code Mode, Anthropic calls it programmatic tool calling, and approvals still have to be enforced by the server.", "sources": ["tw-programmatic-tool-calling"] },
+        { "stance": "for", "text": "Simon Willison highlighted it among GPT-5.6's new API features: the model writes and runs JavaScript that orchestrates its tool calls.", "sources": ["willison-gpt-5-6"] }
+      ],
+      "history": [
+        { "date": "2026-12-04", "stage": "born", "pos": 86, "note": "First reading." }
+      ]
+    },
+    {
+      "id": "ai-in-existing-tools",
+      "name": "Agents summoned inside the tools you already use",
+      "also": "",
+      "stage": "born",
+      "pos": 88,
+      "confidence": "early",
+      "verdict": "A large gain may come from removing the trip to a separate AI app: bringing the agent to where the work already is.",
+      "verdictSources": ["miessler-interface-friction"],
+      "advice": "Notice where you leave your work to go and ask an AI, and bring the agent to that place.",
+      "adviceSources": [],
+      "caveat": "",
+      "caveatSources": [],
+      "evidence": [
+        { "stance": "for", "text": "Daniel Miessler frames usefulness as capability minus friction, takes Claude being tagged inside a Slack channel as his example, and expects the friction to start being solved in 2027 and beyond.", "sources": ["miessler-interface-friction"] },
+        { "stance": "context", "text": "Gergely Orosz's examples include agents started by events inside existing systems: an error logged, a new ticket, customer support feedback.", "sources": ["orosz-loop-engineering"] }
+      ],
+      "history": [
+        { "date": "2026-12-04", "stage": "born", "pos": 88, "note": "First reading." }
+      ]
+    },
+    {
+      "id": "code-drawn-visuals",
+      "name": "Illustrations drawn as code",
+      "also": "Asking a text model for SVG, HTML or a Blender script, not asking an image model for pixels.",
+      "stage": "born",
+      "pos": 89,
+      "confidence": "early",
+      "verdict": "Models released in the second half of 2026 draw well enough in code that the result is often more useful than a generated image, because you can keep editing it.",
+      "verdictSources": ["willison-code-illustrations"],
+      "advice": "Ask for SVG, look at the render, and tell the model what is visibly wrong.",
+      "adviceSources": ["willison-code-illustrations"],
+      "caveat": "Photorealism still belongs to image models.",
+      "caveatSources": ["willison-code-illustrations"],
+      "evidence": [
+        { "stance": "for", "text": "Simon Willison argues code-defined images are the better bet for most of his uses: text is set in real fonts, and every change is just more code.", "sources": ["willison-code-illustrations"] },
+        { "stance": "for", "text": "OpenAI made a related claim for GPT-5.6: stronger computer use lets it inspect and refine the rendered result, not only the code behind it.", "sources": ["openai-gpt-5-6"] }
+      ],
+      "history": [
+        { "date": "2026-12-04", "stage": "born", "pos": 89, "note": "First reading." }
+      ]
+    },
+    {
+      "id": "self-improving-harness",
+      "name": "Self-improving harnesses",
+      "also": "Systems that read an agent's traces and propose changes to its prompts, tools and memory.",
+      "stage": "born",
+      "pos": 91,
+      "confidence": "early",
+      "verdict": "Promising in research and in early trials, with humans still setting the objective and the limits.",
+      "verdictSources": ["tw-self-improving-harness", "google-crsi"],
+      "advice": "Try it as bounded experiments with regression tests, and decide in advance what the agent may change.",
+      "adviceSources": ["tw-self-improving-harness"],
+      "caveat": "",
+      "caveatSources": [],
+      "evidence": [
+        { "stance": "for", "text": "Thoughtworks has it in Trial with guardrails: bounded experiments, regression testing, and humans defining objectives and checking that gains generalize.", "sources": ["tw-self-improving-harness"] },
+        { "stance": "for", "text": "A Google preprint shows the catch and a fix: a harness evolved with one model did not transfer to another, but keeping a memory of why each edit was made let it finish ahead after the swap.", "sources": ["google-crsi"] },
+        { "stance": "for", "text": "Daniel Miessler has argued since February that hill-climbing at the scaffolding layer is where continuous improvement will come from.", "sources": ["miessler-ideas"] }
+      ],
+      "history": [
+        { "date": "2026-12-04", "stage": "born", "pos": 91, "note": "First reading." }
+      ]
+    },
+    {
+      "id": "decide-less-harness",
+      "name": "Minimal \"decide-less\" harnesses",
+      "also": "A shell, the model's own editable memory and a meter. Nothing else.",
+      "stage": "born",
+      "pos": 93,
+      "confidence": "early",
+      "verdict": "The newest evidence that less scaffolding scores higher on frontier models. One preprint and one small pilot so far.",
+      "verdictSources": ["freehand", "deepswe"],
+      "advice": "Try a near-empty harness on your own tasks with a top model, and compare cost and pass rate before changing anything.",
+      "adviceSources": [],
+      "caveat": "It loses to vendor harnesses on weaker models.",
+      "caveatSources": ["freehand"],
+      "evidence": [
+        { "stance": "for", "text": "Freehand replaces the usual prompt, toolset and compaction with a 200-word description of the runtime, a single bash tool and history the model prunes itself.", "sources": ["freehand"] },
+        { "stance": "for", "text": "The DeepSWE benchmark runs every model on the minimal mini-swe-agent; its ten-task pilot found that harness matching or beating the vendors' own.", "sources": ["deepswe"] },
+        { "stance": "against", "text": "vintermann, who brought the Freehand paper to Hacker News, is skeptical of it, especially of its cost claims. The paper is not peer reviewed.", "sources": ["hn-bitter-factory"] }
+      ],
+      "milestones": [
+        { "date": "2026-05-26", "text": "DeepSWE's pilot finds a minimal harness holding its own.", "sources": ["deepswe"] },
+        { "date": "2026-12-01", "text": "Freehand preprint posted.", "sources": ["freehand"] }
+      ],
+      "history": [
+        { "date": "2026-12-04", "stage": "born", "pos": 93, "note": "First reading." }
+      ]
+    },
+    {
+      "id": "tests-as-data",
+      "name": "Tests as data",
+      "also": "Test cases kept as data (tables, YAML or JSON) that a small runner executes, in files the agent may not rewrite.",
+      "stage": "born",
+      "pos": 95,
+      "confidence": "early",
+      "verdict": "A way to keep the contract between you and the agent readable and tamper-evident. Weeks old as a named technique.",
+      "verdictSources": ["fowler-tests-as-data", "tw-tests-as-data"],
+      "advice": "Try it on one module: move the cases into a table, protect the file, and let the agent write the runner. Then keep an eye on the runner too.",
+      "adviceSources": ["fowler-tests-as-data"],
+      "caveat": "",
+      "caveatSources": [],
+      "evidence": [
+        { "stance": "for", "text": "Matteo Vaccari argues that when AI writes the code, customer-level tests become the contract, and putting them in data makes them easier to read and harder to change unnoticed.", "sources": ["fowler-tests-as-data"] },
+        { "stance": "for", "text": "Thoughtworks has the technique in Assess and sees a compelling use in legacy modernization.", "sources": ["tw-tests-as-data"] }
+      ],
+      "milestones": [
+        { "date": "2026-11-11", "text": "Vaccari's article published.", "sources": ["fowler-tests-as-data"] }
+      ],
+      "history": [
+        { "date": "2026-12-04", "stage": "born", "pos": 95, "note": "First reading." }
+      ]
+    }
+  ]
+}
