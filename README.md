@@ -117,8 +117,9 @@ A scheduled Claude task runs once a day. It follows
 [`docs/UPDATE_PLAYBOOK.md`](docs/UPDATE_PLAYBOOK.md): read the watchlist,
 decide what the day's reading changes, edit `data/`, run the tests, and open a
 pull request named `Daily reading: YYYY-MM-DD` from a `daily/` branch. You
-review it (the preview address Cloudflare builds for the branch shows exactly
-what would be published) and merge.
+review it and merge. Cloudflare builds a Preview of the branch, which shows
+exactly what would be published: the **Workers Builds** check on the pull
+request links to its build.
 
 If you would rather not merge by hand every day, set `updates.automerge` to
 `true` in `data/site.json` and turn on "Allow auto-merge" in the repository
