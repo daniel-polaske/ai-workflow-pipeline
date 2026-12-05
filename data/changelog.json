@@ -1,6 +1,19 @@
 {
   "entries": [
     {
+      "date": "2026-12-05",
+      "title": "No moves: a second harness preprint, and one correction",
+      "summary": "The whole watchlist was checked except Artificial Analysis, whose API could not be reached, so the model digest was not refreshed and still reads as of December 4, 2026. Nothing moved: a new preprint and three earlier pieces add evidence, and one line about Zmiev's essay is corrected.",
+      "items": [
+        { "type": "note", "workflow": "decide-less-harness", "text": "HarnessTax, a preprint posted to arXiv on December 3, found that for a given model the harness barely changes the success rate but changes cost a lot, with the four-tool Pi on the cost-success frontier throughout. It is now cited in four entries; no positions change.", "sources": ["harnesstax"] },
+        { "type": "note", "workflow": "risk-tiered-oversight", "text": "Ramp's engineering leaders told The Pragmatic Engineer that an agent decides which changes need a human reviewer, and that shipping low-risk changes with no human is still an experiment.", "sources": ["orosz-ramp"] },
+        { "type": "note", "workflow": "scheduled-agents", "text": "Anthropic's guide to always-on agents, from November, joins the evidence for scheduled and event-triggered agents.", "sources": ["anthropic-always-on-agents"] },
+        { "type": "note", "workflow": "local-model-scaffolding", "text": "Found today, though published in October: Naresh Jain's experiment on martinfowler.com, in which a harness took a cost-optimized model from three passes in ten to ten, and only added cost for a frontier one.", "sources": ["fowler-harness-cost"] },
+        { "type": "note", "workflow": "testing-by-instruction", "text": "Dan Luu has a newer post on how well test and verification techniques work with Astra, by its title a follow-up to the experiment cited here. The page would not open in our reader, so nothing is drawn from it yet.", "sources": ["luu-astra-testing"] },
+        { "type": "correction", "text": "Yesterday's log and our note on Zmiev's essay said he had written that his take got old faster than he expected, which read as a comment on the whole essay. The note sits on one remark, his dismissal of Google's Gemini models; both lines now say so.", "sources": ["zmiev-bitter-factory"] }
+      ]
+    },
+    {
       "date": "2026-12-04",
       "title": "First reading",
       "summary": "A baseline: 43 workflows placed and 14 models profiled. These are the signals from the past two weeks that shaped it.",
@@ -8,7 +21,7 @@
         { "type": "note", "workflow": "ralph-loop", "text": "Ralph loops start at the edge of dead. Their creator said this week that he no longer codes that way.", "sources": ["huntley-shiftmag"] },
         { "type": "note", "workflow": "decide-less-harness", "text": "A preprint posted on December 1 found a near-empty harness beating the vendors' own on frontier models, and losing to them on weaker ones. It puts minimal harnesses on the being-born list and pushes prescriptive harness rules further into dying.", "sources": ["freehand"] },
         { "type": "note", "workflow": "heavy-spec-driven", "text": "The Hacker News thread on Zmiev's essay shows how contested the dying list is: spec steps, reviewer agents and factories all have defenders, and each is marked contested here.", "sources": ["hn-bitter-factory"] },
-        { "type": "note", "text": "Zmiev has added a note to his own essay saying the take got old faster than he expected.", "sources": ["zmiev-bitter-factory"] },
+        { "type": "note", "text": "Zmiev has added a note to his own essay: his dismissal of Google's Gemini models got old faster than he expected.", "sources": ["zmiev-bitter-factory"] },
         { "type": "note", "workflow": "code-drawn-visuals", "text": "Two arrivals from the writers this page follows most closely: illustrations drawn as code, and agents summoned inside the tools you already use.", "sources": ["willison-code-illustrations", "miessler-interface-friction"] },
         { "type": "model", "text": "Model digest baseline. Artificial Analysis moved to Intelligence Index v5.0.2 on November 24. Claude Fable 5.2, GPT-6.2 and Gemini 4 Neon all arrived in November, and Qwen4 35B A3B was evaluated this week.", "sources": ["aa-home", "aa-claude-fable-5-2", "aa-gpt-6-2-astra", "aa-gemini-4-neon"] }
       ]

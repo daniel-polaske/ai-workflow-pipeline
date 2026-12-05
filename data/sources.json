@@ -21,7 +21,7 @@
       "date": "2026-10-26",
       "url": "https://zmievsa.org/posts/the-bitter-lesson-ate-your-ai-factory/",
       "kind": "essay",
-      "note": "The essay that prompted this page. One practitioner's view, limited by its author to frontier models; he has since added a note that the take got old faster than he expected."
+      "note": "The essay that prompted this page. One practitioner's view, limited by its author to frontier models. He has since added a note to one remark, his dismissal of Google's Gemini models, saying that take got old faster than he expected."
     },
     {
       "id": "hn-bitter-factory",
@@ -33,6 +33,17 @@
       "url": "https://news.ycombinator.com/item?id=50727922",
       "kind": "thread",
       "note": "Anecdotal. Used only to show where practitioners push back, never to settle a call."
+    },
+    {
+      "id": "hn-harnesstax",
+      "cite": "Hacker News thread on HarnessTax",
+      "title": "HarnessTax: How Much Does the Harness Matter for Coding Agents? (discussion)",
+      "author": "Hacker News commenters",
+      "publisher": "Hacker News",
+      "date": "2026-09",
+      "url": "https://news.ycombinator.com/item?id=49733726",
+      "kind": "thread",
+      "note": "Anecdotal, and used only for pushback. The thread dates from late September and links the project's website; the arXiv preprint followed on December 3."
     },
     {
       "id": "willison-inflection-points",
@@ -465,6 +476,17 @@
       "note": "Hands-on comparison. More than a year old: the tools have moved since."
     },
     {
+      "id": "fowler-harness-cost",
+      "cite": "Jain, martinfowler.com",
+      "title": "Are Harnesses Worth the Cost?",
+      "author": "Naresh Jain",
+      "publisher": "martinfowler.com",
+      "date": "2026-10-13",
+      "url": "https://martinfowler.com/articles/are-harnesses-worth-the-cost.html",
+      "kind": "research",
+      "note": "One practitioner's experiment: one greenfield service, two OpenAI models at low reasoning effort, ten runs per condition. The author founded Specmatic, the tool the harness was built with."
+    },
+    {
       "id": "anthropic-fold-subagents",
       "cite": "Anthropic",
       "title": "Building agents: When to fold subagents into your main agent loop",
@@ -517,6 +539,17 @@
       "kind": "vendor"
     },
     {
+      "id": "anthropic-always-on-agents",
+      "cite": "Hu, Anthropic",
+      "title": "Building always-on agents",
+      "author": "William Hu",
+      "publisher": "Anthropic",
+      "date": "2026-11-13",
+      "url": "https://claude.com/resources/articles/building-always-on-agents",
+      "kind": "vendor",
+      "note": "A model vendor on building with its own models and platform."
+    },
+    {
       "id": "luu-agentic-testing",
       "cite": "Luu",
       "title": "How well do agents use test/verification techniques?",
@@ -528,6 +561,17 @@
       "note": "Independent experiment: 26 prompt conditions on one implementation task. Checked here through its search excerpt and through two writers who cite it (Zmiev and Vaccari), because the page would not load in our reader."
     },
     {
+      "id": "luu-astra-testing",
+      "cite": "Luu",
+      "title": "Test/verification technique effectiveness with Astra",
+      "author": "Dan Luu",
+      "publisher": "danluu.com",
+      "date": "2026-11",
+      "url": "https://danluu.com/astra-testing/",
+      "kind": "research",
+      "note": "Not read yet: the page would not load in our reader. Its title and month come from the author's index page, which did load. Nothing on this site rests on its findings."
+    },
+    {
       "id": "freehand",
       "cite": "Zeng et al., Freehand",
       "title": "Freehand: The Bitter Lesson Comes to Agent Harnesses",
@@ -537,6 +581,17 @@
       "url": "https://microsoft.github.io/FreeHand/",
       "kind": "research",
       "note": "Preprint, not peer reviewed. Authors are at Microsoft Research and three universities."
+    },
+    {
+      "id": "harnesstax",
+      "cite": "Pan et al., HarnessTax",
+      "title": "HarnessTax: How Much Does the Harness Matter for Coding Agents?",
+      "author": "Melissa Z. Pan and colleagues",
+      "publisher": "arXiv 2612.05657",
+      "date": "2026-12-03",
+      "url": "https://arxiv.org/abs/2612.05657",
+      "kind": "research",
+      "note": "Preprint, not peer reviewed. Authors are at UC Berkeley and Arena; API and compute credits came from Arena, the Laude Institute and an Amazon fellowship. All four benchmarks are public, and the authors say their test would miss a real 10% gap in success rate about half the time."
     },
     {
       "id": "google-crsi",
@@ -614,6 +669,17 @@
       "url": "https://newsletter.pragmaticengineer.com/p/what-is-loop-engineering",
       "kind": "press",
       "note": "Partly behind a paywall; only the open part was read. Draws on about 210 replies to a call for examples."
+    },
+    {
+      "id": "orosz-ramp",
+      "cite": "Orosz, The Pragmatic Engineer",
+      "title": "How Ramp builds with AI",
+      "author": "Gergely Orosz",
+      "publisher": "The Pragmatic Engineer",
+      "date": "2026-12-02",
+      "url": "https://newsletter.pragmaticengineer.com/p/how-ramp-builds-with-ai",
+      "kind": "press",
+      "note": "A podcast episode with Ramp's CTO and its head of applied AI, read from the episode page's notes and takeaways, not the recording. A company describing its own tools."
     },
     {
       "id": "openai-gpt-5-6",
