@@ -193,6 +193,34 @@ function picksBlock(ctx, { heading = 'h2', linkToProfiles = true, byline = true 
     ${linkToProfiles ? html`<p class="more"><a href="${ctx.link('/models/')}">All ${m.models.length} models, with what to use each for and what to avoid</a></p>` : ''}`;
 }
 
+/**
+ * The lens: a slider that magnifies part of the overview strip and shows the
+ * call for the workflow in focus. It ships hidden, and src/client.js switches
+ * it on, so a page without scripts shows nothing that does not work. The range
+ * input is the keyboard and screen-reader control; on screen, the handle drawn
+ * on the strip's baseline is what moves. The card is filled from the entry in
+ * the list below, so a call and its sources are written in one place only.
+ */
+function lensBlock(ctx, count) {
+  const chevron = (d) => raw(`<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="${d}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`);
+  return html`<div class="lens" hidden>
+        <input class="lens-slider" type="range" min="1" max="${count}" step="1" value="${count}" aria-label="Lens on the timeline. Choose a workflow, from the longest dead to the newest." aria-describedby="lens-hint">
+        <p class="lens-hint" id="lens-hint">Drag the handle along the timeline, or pick any line, to magnify that part and read its call.</p>
+        <div class="lens-card" hidden>
+          <div class="lens-bar">
+            <button type="button" class="lens-step" data-step="-1" aria-label="Previous workflow">${chevron('M10 3 5 8l5 5')}</button>
+            <span class="lens-count"></span>
+            <button type="button" class="lens-step" data-step="1" aria-label="Next workflow">${chevron('m6 3 5 5-5 5')}</button>
+            <button type="button" class="lens-close">Close lens</button>
+          </div>
+          <p class="lens-stage"></p>
+          <p class="lens-name"></p>
+          <p class="lens-verdict"></p>
+          <p class="lens-go"><a class="lens-link" href="${ctx.link('/', 'top')}">Read the evidence</a></p>
+        </div>
+      </div>`;
+}
+
 export function timelinePage(ctx) {
   const { data } = ctx;
   const workflows = byPosition(data.workflows.workflows);
@@ -213,6 +241,7 @@ export function timelinePage(ctx) {
         ${raw(strip(workflows, { shape: 'narrow', href: hrefFor }))}
         <a class="strip-tip" href="${ctx.link('/', 'top')}" hidden></a>
       </div>
+      ${lensBlock(ctx, workflows.length)}
       <p class="strip-note">Each line is one workflow. New ones enter at the right and drift left as models absorb them. Where a workflow sits is a judgment, argued below with sources, not a measurement.</p>
     </section>
 

@@ -312,6 +312,12 @@ strong,
   stroke: var(--page);
 }
 
+/* The lines cannot be reached with the keyboard, so a press should not leave a
+ * focus outline on one. */
+.strip-tick:focus {
+  outline: none;
+}
+
 .strip-dot {
   fill: var(--ink);
   stroke: var(--page);
@@ -327,7 +333,8 @@ strong,
   stroke: var(--ink);
 }
 
-.strip-bound {
+.strip-bound,
+.strip-foot {
   stroke: var(--rule);
   stroke-width: 1;
 }
@@ -377,6 +384,213 @@ strong,
   font-size: 0.875rem;
   color: var(--ink-2);
   max-width: var(--measure);
+}
+
+/* ---- the lens ---------------------------------------------------------- */
+
+/* A pane of glass over the curve and a handle on the baseline. Both are part
+ * of the drawing and stay out of sight until the page script switches the
+ * lens on: without the script there is nothing here to use. */
+
+.strip-lens,
+.strip-handle {
+  display: none;
+  pointer-events: none;
+}
+
+.has-lens .strip-lens,
+.has-lens .strip-handle {
+  display: inline;
+}
+
+/* A finger moving up or down still scrolls the page; one moving sideways
+ * moves the lens. */
+.strip-frame.has-lens,
+.has-lens .strip-svg {
+  touch-action: pan-y;
+}
+
+.has-lens .strip-svg {
+  cursor: grab;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.has-lens .strip-tick {
+  cursor: inherit;
+}
+
+.has-lens .strip-stage {
+  cursor: pointer;
+}
+
+.is-dragging .strip-svg {
+  cursor: grabbing;
+}
+
+.strip-glass {
+  fill: var(--ink);
+  fill-opacity: 0.045;
+  stroke: var(--ink);
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
+}
+
+.strip-knob {
+  fill: var(--page);
+  stroke: var(--ink);
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+
+.strip-knob-dot {
+  fill: var(--ink);
+}
+
+.strip-knob-ring {
+  fill: none;
+  stroke: var(--born);
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+  opacity: 0;
+}
+
+.is-keyboard .strip-knob-ring {
+  opacity: 1;
+}
+
+.strip-tick.is-focus line {
+  stroke: var(--ink);
+}
+
+.strip-tick.is-focus .strip-dot {
+  fill: var(--page);
+  stroke: var(--ink);
+}
+
+.lens {
+  position: relative;
+  max-width: var(--measure);
+}
+
+/* The range input is there for the keyboard and for screen readers. What moves
+ * on screen is the handle in the drawing, which shows a ring while the input
+ * has the keyboard's focus. */
+.lens-slider {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  opacity: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  pointer-events: none;
+  font-size: 1rem;
+}
+
+.lens-hint {
+  margin-top: 0.5rem;
+  font-size: 0.875rem;
+  color: var(--ink-2);
+}
+
+.lens-card {
+  margin-top: 0.9rem;
+  padding: 0 0 0.15rem 0.95rem;
+  border-left: var(--rail) solid var(--c0, var(--ink-3));
+}
+
+.lens-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.lens-step {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  color: var(--ink);
+  background: none;
+  border: 1px solid var(--ink-3);
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.lens-step:hover {
+  border-color: var(--ink);
+}
+
+.lens-step[aria-disabled="true"] {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.lens-step[aria-disabled="true"]:hover {
+  border-color: var(--ink-3);
+}
+
+.lens-count {
+  min-width: 4.6em;
+  text-align: center;
+  font-size: 0.875rem;
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.lens-close {
+  margin-left: auto;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--ink);
+  background: none;
+  border: 1px solid var(--ink-3);
+  border-radius: 4px;
+  padding: 0.3rem 0.65rem;
+  cursor: pointer;
+}
+
+.lens-close:hover {
+  border-color: var(--ink);
+}
+
+.lens-stage {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.85rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+
+.lens-name {
+  margin-top: 0.1rem;
+  font-size: 1.5rem;
+  line-height: 1.15;
+  font-weight: var(--wg, 500);
+  font-stretch: var(--wd, 100%);
+  letter-spacing: -0.005em;
+  text-wrap: balance;
+}
+
+.lens-verdict {
+  margin-top: 0.45rem;
+}
+
+.lens-go {
+  margin-top: 0.45rem;
+  font-size: 0.95rem;
 }
 
 /* ---- today's reading --------------------------------------------------- */
@@ -972,6 +1186,9 @@ tbody th {
   .stagenav,
   .site-nav,
   .toggle-all,
+  .lens,
+  .has-lens .strip-lens,
+  .has-lens .strip-handle,
   .skip {
     display: none;
   }

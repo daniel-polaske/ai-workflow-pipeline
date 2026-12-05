@@ -14,6 +14,11 @@ The whole site is built from six JSON files by one script with no
 dependencies. A change to the data is a pull request; merging it publishes the
 site on Cloudflare Workers.
 
+The strip at the top of the timeline has a lens. Drag its handle, pick a line,
+or use the arrow keys, and the lines under the glass spread apart while the
+call for the one in focus appears below, with its sources. The lens only moves
+lines on screen: where a workflow sits is still set in `data/workflows.json`.
+
 ## Run it
 
 Node 20 or later. Nothing to install.
@@ -37,7 +42,8 @@ data/               the content: everything the site says
   changelog.json    the daily log, newest first
   watchlist.json    where the daily update looks
   site.json         title, address, maintainer, the automerge switch
-src/                templates, validator, colors, stylesheet, the strip graphic
+src/                templates, validator, colors, stylesheet, the strip graphic,
+                    and the page script that runs the lens on it
 build.mjs           data -> dist/
 scripts/aa-levels.mjs     model levels from Artificial Analysis's free model list
 wrangler.jsonc      tells Cloudflare to serve dist/ as static assets
