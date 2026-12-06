@@ -46,6 +46,17 @@
       "note": "Anecdotal, and used only for pushback. The thread dates from late September and links the project's website; the arXiv preprint followed on December 3."
     },
     {
+      "id": "hn-yegge-factory",
+      "cite": "Hacker News thread on Yegge's factory",
+      "title": "After a year of tinkering, my factory is finally running smoothly (discussion)",
+      "author": "Hacker News commenters",
+      "publisher": "Hacker News",
+      "date": "2026-12",
+      "url": "https://news.ycombinator.com/item?id=50736864",
+      "kind": "thread",
+      "note": "Anecdotal, and used only for pushback. The thread links a post by Steve Yegge on X, which was not read; of more than 400 comments, roughly the first quarter was."
+    },
+    {
       "id": "willison-inflection-points",
       "cite": "Willison",
       "title": "Three LLM inflection points in twelve months",
@@ -487,6 +498,28 @@
       "note": "One practitioner's experiment: one greenfield service, two OpenAI models at low reasoning effort, ten runs per condition. The author founded Specmatic, the tool the harness was built with."
     },
     {
+      "id": "fowler-fragments-2026-12-05",
+      "cite": "Fowler, Fragments",
+      "title": "Fragments: December 5",
+      "author": "Martin Fowler",
+      "publisher": "martinfowler.com",
+      "date": "2026-12-05",
+      "url": "https://martinfowler.com/fragments/2026-12-05.html",
+      "kind": "essay",
+      "note": "Short notes on what he has been reading and watching. Chris Ford's remark is quoted there with a link to his post, and Matt Pocock's video is described; neither the post nor the video was opened here."
+    },
+    {
+      "id": "fowler-interrogatory-llm",
+      "cite": "Fowler, bliki",
+      "title": "Interrogatory LLM",
+      "author": "Martin Fowler",
+      "publisher": "martinfowler.com",
+      "date": "2026-05-14",
+      "url": "https://martinfowler.com/bliki/InterrogatoryLLM.html",
+      "kind": "essay",
+      "note": "A short definition of the technique. He credits a post by Harper Reed as the first good description he saw."
+    },
+    {
       "id": "anthropic-fold-subagents",
       "cite": "Anthropic",
       "title": "Building agents: When to fold subagents into your main agent loop",
@@ -524,7 +557,7 @@
       "title": "Prompting best practices",
       "author": "Anthropic",
       "publisher": "Claude Platform Docs",
-      "accessed": "2026-12-04",
+      "accessed": "2026-12-06",
       "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
       "kind": "docs"
     },
@@ -550,6 +583,17 @@
       "note": "A model vendor on building with its own models and platform."
     },
     {
+      "id": "anthropic-rust-migration",
+      "cite": "Martin et al., Anthropic",
+      "title": "Migrating our Messages API to Rust",
+      "author": "Lance Martin and colleagues",
+      "publisher": "Anthropic",
+      "date": "2026-11-25",
+      "url": "https://www.anthropic.com/research/migrating-api-to-rust",
+      "kind": "vendor",
+      "note": "A model vendor's engineering team on a migration of its own, done with its own models. A case study, not an experiment."
+    },
+    {
       "id": "luu-agentic-testing",
       "cite": "Luu",
       "title": "How well do agents use test/verification techniques?",
@@ -558,7 +602,7 @@
       "date": "2026-09",
       "url": "https://danluu.com/agentic-testing/",
       "kind": "research",
-      "note": "Independent experiment: 26 prompt conditions on one implementation task. Checked here through its search excerpt and through two writers who cite it (Zmiev and Vaccari), because the page would not load in our reader."
+      "note": "Independent experiment: 26 prompt conditions, one of them the no-instruction baseline, and four testing skills, with GPT-5.6 Sol, chiefly on one implementation task, about 80 runs per condition at each of two effort settings. The author cautions against strong conclusions from the ordering. Read directly for the first time on December 6, 2026, from its text: our reader cannot show its interactive charts. Until then it was checked through writers who cite it."
     },
     {
       "id": "luu-astra-testing",
@@ -569,7 +613,7 @@
       "date": "2026-11",
       "url": "https://danluu.com/astra-testing/",
       "kind": "research",
-      "note": "Not read yet: the page would not load in our reader. Its title and month come from the author's index page, which did load. Nothing on this site rests on its findings."
+      "note": "Independent experiment, a follow-up to the one above with GPT-6 Astra on three tasks. One of them, a harder Pandoc implementation, ran 25 times per condition; the author says the error bars are wide and that it is the only problem of that size he tested. First read on December 6, 2026, from its text: our reader cannot show its interactive charts."
     },
     {
       "id": "freehand",

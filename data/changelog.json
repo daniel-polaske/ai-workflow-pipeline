@@ -1,6 +1,20 @@
 {
   "entries": [
     {
+      "date": "2026-12-06",
+      "title": "One small move and two corrections: Dan Luu's testing posts, read at last",
+      "summary": "The whole watchlist was checked except Artificial Analysis, whose API could not be reached, so the model digest was not refreshed and still reads as of December 4, 2026. One entry moves two places on Dan Luu's follow-up to his testing experiment, first read today; Martin Fowler's notes and an Anthropic case study add evidence, and two corrections are made.",
+      "items": [
+        { "type": "moved", "workflow": "testing-by-instruction", "text": "Telling the agent which testing technique to use moves two places toward alive, still in dying. Dan Luu's follow-up with GPT-6 Astra found many techniques scoring above no instruction on a harder task; TDD still trailed, and with 25 runs per condition he says not to read too much into it.", "sources": ["luu-astra-testing"] },
+        { "type": "note", "workflow": "community-skill-packs", "text": "Both of Dan Luu's testing posts opened in our reader for the first time and were read directly, except for their interactive charts, which it cannot show. The source notes now say how each was read.", "sources": ["luu-agentic-testing", "luu-astra-testing"] },
+        { "type": "note", "workflow": "grilling", "text": "Martin Fowler's notes of December 5 describe Matt Pocock building a feature with the grill-with-docs skill, where much of the work is pinning down vocabulary. They join his bliki entry on the interrogatory LLM as evidence for having the agent interview you first.", "sources": ["fowler-fragments-2026-12-05", "fowler-interrogatory-llm"] },
+        { "type": "note", "workflow": "software-factories", "text": "In the same notes Chris Ford is quoted saying that talk of scaling centers on generic factories, while the teams that reach substantial autonomy usually run harnesses built for their own problem. A long Hacker News thread on Steve Yegge's factory adds two of its defenders as pushback.", "sources": ["fowler-fragments-2026-12-05", "hn-yegge-factory"] },
+        { "type": "note", "workflow": "goal-tools-check", "text": "Found today, though published on November 25: Anthropic's account of moving its Messages API to Rust with agents, where verification, not generation, became the bottleneck and human review of each fix was an important gate. It is cited in three entries.", "sources": ["anthropic-rust-migration"] },
+        { "type": "correction", "workflow": "testing-by-instruction", "text": "Relying on writers who cite it, we said Dan Luu's first experiment ran 26 testing instructions and a few popular testing skills. His post has 26 prompt conditions, one of them the no-instruction baseline, plus four skills, and does not call them popular; two lines now follow it.", "sources": ["luu-agentic-testing"] },
+        { "type": "correction", "workflow": "prompt-incantations", "text": "Our line on Anthropic's prompting guide said Claude is more responsive to the system prompt from Opus 4.5 on. The guide says so of Opus 4.5 and Opus 4.6 by name, and the line now names those two.", "sources": ["anthropic-prompting-best-practices"] }
+      ]
+    },
+    {
       "date": "2026-12-05",
       "title": "No moves: a second harness preprint, and one correction",
       "summary": "The whole watchlist was checked except Artificial Analysis, whose API could not be reached, so the model digest was not refreshed and still reads as of December 4, 2026. Nothing moved: a preprint posted this week and three earlier pieces add evidence, and one line about Zmiev's essay is corrected.",

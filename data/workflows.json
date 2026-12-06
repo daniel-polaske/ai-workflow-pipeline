@@ -16,7 +16,7 @@
       "caveatSources": ["anthropic-prompting-best-practices"],
       "evidence": [
         { "stance": "for", "text": "Claude Code's docs list adding IMPORTANT or all caps, and telling the model to keep going or not be lazy, among the advice current models no longer need: emphasis mostly makes the model over-apply a rule.", "sources": ["anthropic-cc-best-practices"] },
-        { "stance": "for", "text": "Anthropic's prompting guide says that from Opus 4.5 on, Claude is more responsive to the system prompt, so wording written to fix under-triggering can now over-trigger. It suggests plain phrasing in place of all-caps commands.", "sources": ["anthropic-prompting-best-practices"] },
+        { "stance": "for", "text": "Anthropic's prompting guide says Opus 4.5 and Opus 4.6 are more responsive to the system prompt than earlier models, so wording written to fix under-triggering can now over-trigger. It suggests plain phrasing in place of aggressive wording such as \"CRITICAL: You MUST\".", "sources": ["anthropic-prompting-best-practices"] },
         { "stance": "for", "text": "Lance Martin at Anthropic lists emphasis boosters, verification rituals and forced scratchpad templates among the habits that hobble frontier models and raise cost, and reports that removing such patterns raised accuracy by about two percentage points.", "sources": ["anthropic-reducing-cost"] },
         { "stance": "for", "text": "Zmiev dates the end of few-shot and chain-of-thought prompting to the first reasoning models.", "sources": ["zmiev-bitter-factory"] }
       ],
@@ -182,9 +182,10 @@
       "caveatSources": [],
       "evidence": [
         { "stance": "for", "text": "Thoughtworks warns against adopting large community skill libraries without understanding them, citing unreviewed instructions reaching execution pipelines and the chance that better models make generic skills obsolete.", "sources": ["tw-agent-skill-cognitive-surrender"] },
-        { "stance": "for", "text": "In Dan Luu's experiment on a Zstd implementation task, popular public testing skills underperformed while giving no extra instruction scored above average.", "sources": ["luu-agentic-testing", "zmiev-bitter-factory"] },
+        { "stance": "for", "text": "In Dan Luu's experiment on a Zstd implementation task, the public testing skills he tried underperformed while giving no extra instruction scored above average. His follow-up post adds that an updated version of one of them, the skill for the Hegel testing tool, was no more correct than Hegel with no skill, and cost more.", "sources": ["luu-agentic-testing", "luu-astra-testing"] },
         { "stance": "for", "text": "Drew Breunig cites an enterprise team whose tooling loaded 600 skills for every engineer at startup, and whose agents then performed terribly.", "sources": ["breunig-context-state"] },
-        { "stance": "for", "text": "Geoffrey Huntley's advice is blunter: delete your skill packs.", "sources": ["huntley-agency"] }
+        { "stance": "for", "text": "Geoffrey Huntley's advice is blunter: delete your skill packs.", "sources": ["huntley-agency"] },
+        { "stance": "for", "text": "Martin Fowler reports hearing more and more that teams should not reuse harnesses from general sources, such as a downloaded bunch of skills, and should build one for their own circumstances. He floats harness templates as a possible middle ground.", "sources": ["fowler-fragments-2026-12-05"] }
       ],
       "history": [
         { "date": "2026-12-04", "stage": "dying", "pos": 34, "note": "First reading." }
@@ -310,7 +311,9 @@
         { "stance": "for", "text": "Zmiev argues factories needlessly constrain frontier models and that Opus 5.5 made them unnecessary.", "sources": ["zmiev-bitter-factory"] },
         { "stance": "for", "text": "Thoughtworks says one agent is enough for an unattended overnight build, without a swarm of coding agents.", "sources": ["tw-unattended-overnight-builds"] },
         { "stance": "context", "text": "Simon Willison records StrongDM's Software Factory, whose two rules were that humans neither write nor review code, and says the review question stayed a huge topic for much of the year.", "sources": ["willison-2026-so-far"] },
-        { "stance": "against", "text": "On Hacker News, janee, six months into building a browser with agents, says long-horizon work still needs a custom harness, and colek42 that a factory's real value is verification, trust and provenance.", "sources": ["hn-bitter-factory"] }
+        { "stance": "context", "text": "Chris Ford, quoted by Martin Fowler, says most of what he reads about scaling agentic engineering involves generic software factories, while teams that reach substantial autonomous development usually run sophisticated harnesses specific to their problem. His advice: turn the qualities you care about into feedback an agent can read.", "sources": ["fowler-fragments-2026-12-05"] },
+        { "stance": "against", "text": "On Hacker News, janee, six months into building a browser with agents, says long-horizon work still needs a custom harness, and colek42 that a factory's real value is verification, trust and provenance.", "sources": ["hn-bitter-factory"] },
+        { "stance": "against", "text": "In a Hacker News thread titled \"After a year of tinkering, my factory is finally running smoothly\", on a post by Steve Yegge, theptip answers the charge that factories are waterfall by calling them dynamic and just-in-time, and nl says a factory is better described as an automated Kanban board.", "sources": ["hn-yegge-factory"] }
       ],
       "milestones": [
         { "date": "2026-01-23", "text": "Dan Shapiro names the Dark Factory: the fifth of his five levels, a black box that turns specs into software.", "sources": ["shapiro-five-levels"] },
@@ -395,22 +398,29 @@
       "name": "Telling the agent which testing technique to use",
       "also": "\"Use TDD\", \"write property tests\", a testing skill.",
       "stage": "dying",
-      "pos": 46,
+      "pos": 48,
       "confidence": "contested",
-      "verdict": "Naming a technique barely changes the outcome and can make it worse. What helps is a check the agent can run and a clear statement of done.",
-      "verdictSources": ["luu-agentic-testing", "fowler-tests-as-data"],
-      "advice": "Supply the check yourself: a failing test, a fixture diff, a conformance suite.",
-      "adviceSources": ["anthropic-cc-best-practices"],
+      "verdict": "On GPT-5.6 Sol, naming a technique mostly made results worse; Dan Luu's follow-up on a newer model, a small sample, found many techniques ahead of no instruction on a harder task, though not TDD. What helps either way is a check the agent can run and a clear statement of done.",
+      "verdictSources": ["luu-agentic-testing", "luu-astra-testing", "fowler-tests-as-data"],
+      "advice": "Supply the check yourself: a failing test, a fixture diff, a conformance suite. If you also name a technique, check that it helps on a few tasks of your own: in Dan Luu's experiments the results differed by model and by task.",
+      "adviceSources": ["anthropic-cc-best-practices", "luu-agentic-testing", "luu-astra-testing"],
       "caveat": "",
       "caveatSources": [],
       "evidence": [
-        { "stance": "for", "text": "Dan Luu ran 26 testing instructions and a few popular testing skills on a Zstd implementation task: giving no instruction at all scored above average, and the popular skills did worse.", "sources": ["luu-agentic-testing", "zmiev-bitter-factory"] },
+        { "stance": "for", "text": "Dan Luu ran 26 prompt conditions, one of them no instruction, plus four testing skills, with GPT-5.6 Sol on a Zstd implementation task: giving no instruction scored above average, and the three public skills did worse.", "sources": ["luu-agentic-testing"] },
         { "stance": "for", "text": "Matteo Vaccari notes it is hard to get agents to follow canonical TDD, since they tend to write a lot of code before any test.", "sources": ["fowler-tests-as-data"] },
+        { "stance": "for", "text": "Luu's follow-up with GPT-6 Astra again found TDD underperforming on a harder task, a Pandoc implementation, where the testing skill he wrote himself, his top scorer with Sol, also underperformed. On an IMAP task, no instruction again looked good, with some techniques a little better at higher cost.", "sources": ["luu-astra-testing", "luu-agentic-testing"] },
+        { "stance": "against", "text": "On that Pandoc task the same follow-up otherwise pointed the other way: many techniques scored above no instruction. Luu calls it plausible that at least one truly beats it, and also that the baseline's 25 runs were unlucky, and says not to read too much into the differences.", "sources": ["luu-astra-testing"] },
         { "stance": "against", "text": "Simon Willison's guide recommends the short prompt \"Use red/green TDD\", because test-first development guards against code that does not work and code that is not needed. The chapter was last updated in February.", "sources": ["willison-aep-red-green-tdd"] },
         { "stance": "context", "text": "Geoffrey Huntley now treats verification as the main challenge and leans on deterministic checks such as property-based tests.", "sources": ["huntley-shiftmag"] }
       ],
+      "milestones": [
+        { "date": "2026-09", "text": "Dan Luu's experiment with GPT-5.6 Sol: giving no instruction scores above average.", "sources": ["luu-agentic-testing"] },
+        { "date": "2026-11", "text": "His follow-up with GPT-6 Astra: many techniques score above no instruction on a harder task.", "sources": ["luu-astra-testing"] }
+      ],
       "history": [
-        { "date": "2026-12-04", "stage": "dying", "pos": 46, "note": "First reading." }
+        { "date": "2026-12-04", "stage": "dying", "pos": 46, "note": "First reading." },
+        { "date": "2026-12-06", "stage": "dying", "pos": 48, "note": "Moved two places toward alive. Dan Luu's follow-up with GPT-6 Astra found many technique instructions scoring above no instruction on a harder task; in his first experiment, no instruction was among the best conditions. It is one experiment with 25 runs per condition, and TDD still trailed, so the entry stays in dying." }
       ]
     },
     {
@@ -428,6 +438,7 @@
       "caveatSources": [],
       "evidence": [
         { "stance": "for", "text": "Thoughtworks names human-in-the-loop theater under Caution: people approving prompts or diffs they cannot realistically evaluate is an empty approval step, not a real check.", "sources": ["tw-human-in-the-loop-theater"] },
+        { "stance": "context", "text": "In Anthropic's move of its Messages API to Rust, a fix went forward only after an engineer had reviewed its pull request, which the authors call an important gate, since an agent can satisfy a verifier cheaply. They also describe people moving to the edge of the loops, writing the rules and checks agents work within.", "sources": ["anthropic-rust-migration"] },
         { "stance": "context", "text": "Simon Willison notes that whether humans should review agent-written code stayed a huge topic for much of the year.", "sources": ["willison-2026-so-far"] },
         { "stance": "against", "text": "His own guide still treats filing a pull request with code you have not reviewed yourself as an anti-pattern.", "sources": ["willison-aep-anti-patterns"] }
       ],
@@ -569,7 +580,8 @@
         { "stance": "for", "text": "Simon Willison's rule for Fable-class models: define a goal and provide the tools, and they can grind through the problem by brute force.", "sources": ["willison-inflection-points"] },
         { "stance": "for", "text": "Claude Code's docs put it as giving the agent something to run that comes back pass or fail, so it can close the loop itself.", "sources": ["anthropic-cc-best-practices"] },
         { "stance": "for", "text": "Daniel Miessler's Bitter Lesson Engineering says the same from the other side: focus on the results you want, not the steps to get there. He now calls the habit intent engineering.", "sources": ["miessler-bitter-lesson-engineering", "miessler-intent-engineering"] },
-        { "stance": "for", "text": "Geoffrey Huntley argues models are no longer the constraint and that verification is what remains.", "sources": ["huntley-agency"] }
+        { "stance": "for", "text": "Geoffrey Huntley argues models are no longer the constraint and that verification is what remains.", "sources": ["huntley-agency"] },
+        { "stance": "for", "text": "Anthropic's engineering team, on moving the Messages API from Python to Rust with agents: verification, not generation, became the bottleneck, and simple loops around strong verifiers let them keep moving, with fixes checked by running production requests through old and new code.", "sources": ["anthropic-rust-migration"] }
       ],
       "history": [
         { "date": "2026-12-04", "stage": "alive", "pos": 64, "note": "First reading." }
@@ -701,7 +713,8 @@
       "evidence": [
         { "stance": "for", "text": "Thoughtworks has grilling in Trial: a coding agent questions you about a plan to surface what is unclear before it acts.", "sources": ["tw-grilling"] },
         { "stance": "for", "text": "It is the one piece of spec-driven development Zmiev keeps, using Matt Pocock's grill-with-docs skill.", "sources": ["zmiev-bitter-factory"] },
-        { "stance": "for", "text": "jimbobimbo on Hacker News does the same with the agent's ask-the-user tool.", "sources": ["hn-bitter-factory"] }
+        { "stance": "for", "text": "jimbobimbo on Hacker News does the same with the agent's ask-the-user tool.", "sources": ["hn-bitter-factory"] },
+        { "stance": "for", "text": "Martin Fowler describes the technique in his bliki as the interrogatory LLM: have the model interview you, then start a new session from the report it writes. On December 5 he pointed to Matt Pocock's video of the grill-with-docs skill at work, where much of the effort goes into pinning down a precise vocabulary.", "sources": ["fowler-interrogatory-llm", "fowler-fragments-2026-12-05"] }
       ],
       "history": [
         { "date": "2026-12-04", "stage": "alive", "pos": 72, "note": "First reading." }
@@ -994,7 +1007,8 @@
       "caveatSources": [],
       "evidence": [
         { "stance": "for", "text": "Matteo Vaccari argues that when AI writes the code, customer-level tests become the contract, and putting them in data makes them easier to read and harder to change unnoticed.", "sources": ["fowler-tests-as-data"] },
-        { "stance": "for", "text": "Thoughtworks has the technique in Assess and sees a compelling use in legacy modernization.", "sources": ["tw-tests-as-data"] }
+        { "stance": "for", "text": "Thoughtworks has the technique in Assess and sees a compelling use in legacy modernization.", "sources": ["tw-tests-as-data"] },
+        { "stance": "context", "text": "The problem it answers showed up in Anthropic's move of its Messages API to Rust: the tests were ported along with the code, and an audit of the ported tests found more than 100 weakened assertions.", "sources": ["anthropic-rust-migration"] }
       ],
       "milestones": [
         { "date": "2026-11-11", "text": "Vaccari's article published.", "sources": ["fowler-tests-as-data"] }
