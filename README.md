@@ -57,8 +57,8 @@ test/               the rules, tested
 The site is a Worker with static assets and no Worker script:
 [`wrangler.jsonc`](wrangler.jsonc) tells Cloudflare to serve `dist/`. Connect
 the repository once with Workers Builds. After that, every merge to `main`
-publishes. With preview builds on, every push to any other branch gets a
-Preview of its own to look at before merging.
+publishes, and every push to any other branch gets a Preview of its own to
+look at before merging.
 
 1. Cloudflare dashboard: **Workers & Pages**, then **Create application**,
    then **GitHub**. Authorize GitHub if asked, and pick this repository.
@@ -75,10 +75,12 @@ Preview of its own to look at before merging.
 
 3. **Save and Deploy**. The site is then live on the Worker's `workers.dev`
    address. Add your own domain in the Worker's settings if you want one.
-4. For Previews: the Worker's **Settings**, then **Build**, then **Branch
-   control**, and make sure **Enable Preview Builds** is checked. Each push
-   to a branch other than `main` then builds a Preview, and Cloudflare
-   comments its address on the pull request.
+4. Previews need no setting. Each push to a branch other than `main` builds
+   one, and the result shows on the commit and on its pull request as a
+   **Workers Builds** check that links to the build. Cloudflare's docs
+   describe an **Enable Preview Builds** checkbox under **Settings**,
+   **Build**, **Branch control**. When this Worker was connected, in December
+   2026, the dashboard had no such control and previews were already on.
 5. Put the site's address in `data/site.json` as `url` (no trailing slash).
    That switches on canonical links, absolute feed links and a sitemap.
 
@@ -115,8 +117,9 @@ A scheduled Claude task runs once a day. It follows
 [`docs/UPDATE_PLAYBOOK.md`](docs/UPDATE_PLAYBOOK.md): read the watchlist,
 decide what the day's reading changes, edit `data/`, run the tests, and open a
 pull request named `Daily reading: YYYY-MM-DD` from a `daily/` branch. You
-review it (the preview address Cloudflare builds for the branch shows exactly
-what would be published) and merge.
+review it and merge. Cloudflare builds a Preview of the branch, which shows
+exactly what would be published: the **Workers Builds** check on the pull
+request links to its build.
 
 If you would rather not merge by hand every day, set `updates.automerge` to
 `true` in `data/site.json` and turn on "Allow auto-merge" in the repository
