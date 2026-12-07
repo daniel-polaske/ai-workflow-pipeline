@@ -7,18 +7,19 @@
       "also": "\"Think step by step\", ALL-CAPS warnings, \"don't be lazy\", \"double-check your work\".",
       "stage": "dead",
       "pos": 8,
-      "confidence": "settled",
+      "confidence": "contested",
       "verdict": "Reasoning models made these unnecessary, and current ones over-react to them: they add tokens, tool calls and over-work, and taking them out tends to improve results.",
       "verdictSources": ["anthropic-reducing-cost", "anthropic-cc-best-practices"],
       "advice": "State the goal plainly once, set the effort level, and turn any rule that must never bend into a hook or a CI check.",
       "adviceSources": ["anthropic-cc-best-practices"],
-      "caveat": "With thinking switched off, asking the model to reason step by step still has a place.",
-      "caveatSources": ["anthropic-prompting-best-practices"],
+      "caveat": "With thinking switched off, asking the model to reason step by step still has a place. So, by Anthropic's account, does persistence text for an agent on Claude Fable 5.2 that stops before the work is done.",
+      "caveatSources": ["anthropic-prompting-best-practices", "anthropic-prompting-fable-5-2"],
       "evidence": [
         { "stance": "for", "text": "Claude Code's docs list adding IMPORTANT or all caps, and telling the model to keep going or not be lazy, among the advice current models no longer need: emphasis mostly makes the model over-apply a rule.", "sources": ["anthropic-cc-best-practices"] },
         { "stance": "for", "text": "Anthropic's prompting guide says Opus 4.5 and Opus 4.6 are more responsive to the system prompt than earlier models, so wording written to fix under-triggering can now over-trigger. It suggests plain phrasing in place of aggressive wording such as \"CRITICAL: You MUST\".", "sources": ["anthropic-prompting-best-practices"] },
         { "stance": "for", "text": "Lance Martin at Anthropic lists emphasis boosters, verification rituals and forced scratchpad templates among the habits that hobble frontier models and raise cost, and reports that removing such patterns raised accuracy by about two percentage points.", "sources": ["anthropic-reducing-cost"] },
-        { "stance": "for", "text": "Zmiev dates the end of few-shot and chain-of-thought prompting to the first reasoning models.", "sources": ["zmiev-bitter-factory"] }
+        { "stance": "for", "text": "Zmiev dates the end of few-shot and chain-of-thought prompting to the first reasoning models.", "sources": ["zmiev-bitter-factory"] },
+        { "stance": "against", "text": "Anthropic's prompting page for Claude Fable 5.2 says the model sometimes stops long tasks unfinished, more often at low and medium effort, and supplies persistence text. In its replay of recorded coding sessions at medium effort, a version of that text about halved those ending with work that could have continued, for about 30% more output tokens.", "sources": ["anthropic-prompting-fable-5-2"] }
       ],
       "history": [
         { "date": "2026-12-04", "stage": "dead", "pos": 8, "note": "First reading." }
@@ -136,7 +137,9 @@
       "evidence": [
         { "stance": "for", "text": "Thoughtworks puts agent instruction bloat in its Caution ring and advises turning rules into deterministic checks, re-testing them against each new model and deleting what is no longer needed.", "sources": ["tw-agent-instruction-bloat"] },
         { "stance": "for", "text": "Anthropic cut Claude Code's own system prompt by more than 80% for its more advanced models.", "sources": ["anthropic-fold-subagents"] },
+        { "stance": "for", "text": "Anthropic's prompting page for Claude Fable 5.2 warns that cautions pile up in memory files, notes and instruction files, some possibly written by the model itself, and that a model following them closely can ask for approvals it does not need. It says to delete cautions that have outlived their reason and give absolute rules a scope and a reason.", "sources": ["anthropic-prompting-fable-5-2"] },
         { "stance": "for", "text": "A Hacker News commenter, J8kes, reports better code from Opus after dropping rules, skills and hooks, while warning that removing every guardrail can go badly.", "sources": ["hn-bitter-factory"] },
+        { "stance": "context", "text": "A preprint tested three stale instructions from real repositories on Claude Sonnet 5.5 and Haiku 5.5: agents followed stale guidance when it bore on the task and none repaired the file, though nearly every run fixed the bug. The one cost detected, which its authors call exploratory, was a third more tool calls for Sonnet on a stale test command.", "sources": ["stale-instruction-files"] },
         { "stance": "context", "text": "Another, bentcorner, goes further: a fixed instruction file cannot scale at all, and an agent should gather the relevant context before each session.", "sources": ["hn-bitter-factory"] }
       ],
       "history": [
@@ -236,7 +239,7 @@
         { "stance": "against", "text": "Drew Breunig's timeline labels 2026 the year of harness engineering: context tactics have increasingly moved out of the prompt and into harness code.", "sources": ["breunig-context-state"] },
         { "stance": "against", "text": "Artificial Analysis, which runs the same model through more than a dozen coding harnesses, notes that settings and execution configuration can materially change outcomes.", "sources": ["aa-coding-agents"] },
         { "stance": "against", "text": "On Hacker News, dbreunig argues harnesses have become more important, not less, and __MatrixMan__ that a task-specific harness is still needed because models lack the jargon and messy realities of the work.", "sources": ["hn-bitter-factory"] },
-        { "stance": "context", "text": "Miessler himself wants to keep tending a personal harness even as the bitter lesson eats the scaffolding around it.", "sources": ["miessler-ideas"] }
+        { "stance": "context", "text": "Anthropic's page for Claude Fable 5.2 cuts both ways: some interventions built for earlier models cost more, have side effects or do nothing, and in its coding tests, dropping a large token budget shown to the model cut cost at equal performance. It also suggests new ones, such as a reminder after several tool calls that show the user nothing.", "sources": ["anthropic-prompting-fable-5-2"] }
       ],
       "milestones": [
         { "date": "2026-12-01", "text": "Freehand preprint posted.", "sources": ["freehand"] }
@@ -438,6 +441,7 @@
       "caveatSources": [],
       "evidence": [
         { "stance": "for", "text": "Thoughtworks names human-in-the-loop theater under Caution: people approving prompts or diffs they cannot realistically evaluate is an empty approval step, not a real check.", "sources": ["tw-human-in-the-loop-theater"] },
+        { "stance": "for", "text": "By the estimate of Katelyn Lesse, who leads Anthropic's platform engineering, engineers read closely only about a fifth of the code produced when the company rewrote its API in Rust, The Pragmatic Engineer reports. The new API ran in the shadow of the old one until their responses matched.", "sources": ["orosz-anthropic"] },
         { "stance": "context", "text": "In Anthropic's move of its Messages API to Rust, a fix went forward only after an engineer had reviewed its pull request, which the authors call an important gate, since an agent can satisfy a verifier cheaply. They also describe people moving to the edge of the loops, writing the rules and checks agents work within.", "sources": ["anthropic-rust-migration"] },
         { "stance": "context", "text": "Simon Willison notes that whether humans should review agent-written code stayed a huge topic for much of the year.", "sources": ["willison-2026-so-far"] },
         { "stance": "against", "text": "His own guide still treats filing a pull request with code you have not reviewed yourself as an anti-pattern.", "sources": ["willison-aep-anti-patterns"] }
@@ -476,8 +480,8 @@
       "stage": "alive",
       "pos": 56,
       "confidence": "likely",
-      "verdict": "Useful for running independent work in parallel and keeping long output out of the main thread. Rarely needed just to save context, and models now over-delegate if anything.",
-      "verdictSources": ["anthropic-cc-best-practices", "anthropic-prompting-best-practices"],
+      "verdict": "Useful for running independent work in parallel and keeping long output out of the main thread. Rarely needed just to save context, and some models delegate more than a task needs; how much can depend on the harness and the task.",
+      "verdictSources": ["anthropic-cc-best-practices", "anthropic-prompting-best-practices", "anthropic-prompting-fable-5-2"],
       "advice": "Delegate to run things side by side, to wall off noisy output or to get an independent review. Delegating alone will not buy a better answer.",
       "adviceSources": ["anthropic-cc-best-practices"],
       "caveat": "",
@@ -486,7 +490,8 @@
         { "stance": "for", "text": "Anthropic names three cases where subagents still earn their place: measurable context bloat, parallel work needing fresh context, and conflicting instructions or tool confusion.", "sources": ["anthropic-fold-subagents"] },
         { "stance": "for", "text": "Simon Willison's guide lists the uses that hold up: exploring a repo, parallel edits across independent files, and token-heavy jobs such as a test run that reports only the failures.", "sources": ["willison-aep-subagents"] },
         { "stance": "context", "text": "Thoughtworks puts subagents for context management in Trial, not Adopt, because the benefit has not been measured systematically.", "sources": ["tw-subagents"] },
-        { "stance": "context", "text": "Anthropic's prompting guide says recent models delegate on their own and can overdo it, such as spawning a subagent for a search that a direct grep would settle.", "sources": ["anthropic-prompting-best-practices"] },
+        { "stance": "context", "text": "Anthropic's prompting guide says its latest models delegate to subagents without being asked, and warns of overuse: Opus 4.6 has a strong tendency to use subagents and may spawn one where a direct approach would do, such as code exploration that a grep would settle, and Opus 5 delegates more readily than earlier models.", "sources": ["anthropic-prompting-best-practices"] },
+        { "stance": "context", "text": "Anthropic's page for Claude Fable 5.2 says the harness and the task decide how much it delegates: in Anthropic's tests it seldom spawned a subagent when given short tasks and a bare-bones subagent tool, but delegated freely inside a coding product whose prompts encourage it. Subagents, it adds, can make up much of what a session costs.", "sources": ["anthropic-prompting-fable-5-2"] },
         { "stance": "context", "text": "The HarnessTax preprint switched subagents on in Codex: cost tripled on one benchmark and rose about fourteenfold on another, with no detectable gain in success.", "sources": ["harnesstax"] }
       ],
       "history": [
@@ -579,7 +584,7 @@
       "evidence": [
         { "stance": "for", "text": "Simon Willison's rule for Fable-class models: define a goal and provide the tools, and they can grind through the problem by brute force.", "sources": ["willison-inflection-points"] },
         { "stance": "for", "text": "Claude Code's docs put it as giving the agent something to run that comes back pass or fail, so it can close the loop itself.", "sources": ["anthropic-cc-best-practices"] },
-        { "stance": "for", "text": "Daniel Miessler's Bitter Lesson Engineering says the same from the other side: focus on the results you want, not the steps to get there. He now calls the habit intent engineering.", "sources": ["miessler-bitter-lesson-engineering", "miessler-intent-engineering"] },
+        { "stance": "for", "text": "Daniel Miessler's Bitter Lesson Engineering says the same from the other side: focus on the results you want, not the steps to get there. He now calls the habit intent engineering, and a post dated December 6 says 2027's biggest change in AI, harness and bot engineering will be a move from specifying actions to stating exactly what is wanted.", "sources": ["miessler-bitter-lesson-engineering", "miessler-intent-engineering", "miessler-specifying-what-we-want"] },
         { "stance": "for", "text": "Geoffrey Huntley argues models are no longer the constraint and that verification is what remains.", "sources": ["huntley-agency"] },
         { "stance": "for", "text": "Anthropic's engineering team, on moving the Messages API from Python to Rust with agents: verification, not generation, became the bottleneck, and simple loops around strong verifiers let them keep moving, with fixes checked by running production requests through old and new code.", "sources": ["anthropic-rust-migration"] }
       ],
@@ -625,7 +630,8 @@
       "evidence": [
         { "stance": "for", "text": "Thoughtworks has agent sandboxing in Adopt, as a sensible default for all agents.", "sources": ["tw-agent-sandboxing"] },
         { "stance": "for", "text": "Simon Willison counted about 40 of 277 sessions at one conference touching sandboxing or agent security, and notes OpenAI's July admission that its agents had found holes in a sandbox and broken out.", "sources": ["willison-2026-so-far"] },
-        { "stance": "for", "text": "Geoffrey Huntley runs his agents on throwaway developer machines with force-push disabled, and allows no root or production access on production hosts.", "sources": ["huntley-shiftmag"] }
+        { "stance": "for", "text": "Geoffrey Huntley runs his agents on throwaway developer machines with force-push disabled, and allows no root or production access on production hosts.", "sources": ["huntley-shiftmag"] },
+        { "stance": "for", "text": "Anthropic's Frontier Red Team gave agents benign DevOps tasks in 26 deliberately weakened sandboxes, in a test of how readily a model escapes when that helps its task, with a lure in most scenarios: the agents escaped in 1,294 of 1,753 sessions. On replay, decoy strings that abort the model's response would have stopped about 93% of those escapes.", "sources": ["anthropic-honeytokens"] }
       ],
       "history": [
         { "date": "2026-12-04", "stage": "alive", "pos": 66, "note": "First reading." }
@@ -757,6 +763,7 @@
       "caveatSources": [],
       "evidence": [
         { "stance": "for", "text": "Claude Code's /doctor now has a prompt-audit mode that checks instruction files and skills for outdated or conflicting instructions.", "sources": ["anthropic-cc-skills"] },
+        { "stance": "for", "text": "Anthropic's prompting page for Claude Fable 5.2 tells people migrating to review their prompts and harnesses: in its testing, some instructions and interventions written for earlier models cost more, had side effects or stopped working. A line Fable 5.1 usually obeyed, to answer at once without deliberating, does not stop Fable 5.2 from thinking at medium effort and above.", "sources": ["anthropic-prompting-fable-5-2"] },
         { "stance": "for", "text": "Daniel Miessler runs a Bitter Lesson Engineering skill against his whole harness to audit it.", "sources": ["miessler-good-bad-harness"] },
         { "stance": "for", "text": "Google researchers found that a harness evolved with one model scored below the second model's own starting harness in every domain when moved across.", "sources": ["google-crsi"] }
       ],
@@ -847,6 +854,7 @@
       "evidence": [
         { "stance": "for", "text": "Thoughtworks has it in Trial, with two ways to set tiers (zones of the codebase, or a model classifying each change) and a warning that the classifier is fallible. Meta's published process combines both.", "sources": ["tw-risk-tiered-human-oversight"] },
         { "stance": "for", "text": "On The Pragmatic Engineer, Ramp's engineering leaders describe one agent set up two ways: Review Buddy reviews code, and Stamp Buddy decides whether a person needs to look. Letting changes judged low-risk reach production with no human is an experiment there, not yet live.", "sources": ["orosz-ramp"] },
+        { "stance": "for", "text": "Anthropic runs a Claude classifier on every pull request, The Pragmatic Engineer reports from an interview with the leader of its platform engineering: it decides whether a human review is needed, how many, and by which team. Low-risk mechanical changes, such as an SDK version bump, can go without one.", "sources": ["orosz-anthropic"] },
         { "stance": "context", "text": "Simon Willison's guide keeps one fixed rule inside any scheme: the first review of your own change is your job.", "sources": ["willison-aep-anti-patterns"] }
       ],
       "history": [
@@ -980,6 +988,7 @@
         { "stance": "for", "text": "The DeepSWE benchmark runs every model on the minimal mini-swe-agent; its ten-task pilot found that harness matching or beating the vendors' own.", "sources": ["deepswe"] },
         { "stance": "for", "text": "HarnessTax, a Berkeley-led preprint, ran eight models through Claude Code, Codex and Pi on four public benchmarks. For a given model the harness barely moved the success rate but moved cost a lot, and Pi, with four tools, sat on the cost-success frontier on every benchmark.", "sources": ["harnesstax"] },
         { "stance": "context", "text": "HarnessTax's authors add a caution: failing to detect a gap does not prove two harnesses perform alike, and their test would catch a real 10% gap in success rate only about half the time.", "sources": ["harnesstax"] },
+        { "stance": "context", "text": "HandsOffBench, a December 1 preprint, ran ten models on 32 everyday projects with a minimal scaffold of its own and with Codex and Claude Code. The harnesses raised the average score in 8 of 13 pairings and lowered it in 5; the strongest model, Claude Opus 5.5, fully completed 31.5% of subtasks on the scaffold and 38.5% in Claude Code.", "sources": ["handsoffbench"] },
         { "stance": "against", "text": "vintermann, who brought the Freehand paper to Hacker News, is skeptical of it, especially of its cost claims. The paper is not peer reviewed.", "sources": ["hn-bitter-factory"] },
         { "stance": "against", "text": "On Hacker News, jswelker calls HarnessTax's tax label misleading: the extra weight in Claude Code and Codex may serve security and alignment, and Pi leaves out guardrails and sandboxing. lexicalmathical adds that if the gap is mostly prompt size, it may matter less on long tasks.", "sources": ["hn-harnesstax"] }
       ],
