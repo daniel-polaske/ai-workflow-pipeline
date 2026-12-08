@@ -57,6 +57,17 @@
       "note": "Anecdotal, and used only for pushback. The thread links a post by Steve Yegge on X, which was not read; of more than 400 comments, roughly the first quarter was."
     },
     {
+      "id": "hn-freehand",
+      "cite": "Hacker News thread on Freehand",
+      "title": "FreeHand (discussion)",
+      "author": "Hacker News commenters",
+      "publisher": "Hacker News",
+      "date": "2026-12",
+      "url": "https://news.ycombinator.com/item?id=50770612",
+      "kind": "thread",
+      "note": "Anecdotal, and used only for pushback. The thread links the paper's project page. It was read whole, from a copy made on December 7, when it held 200 comments."
+    },
+    {
       "id": "willison-inflection-points",
       "cite": "Willison",
       "title": "Three LLM inflection points in twelve months",
@@ -679,7 +690,7 @@
       "date": "2026-12-01",
       "url": "https://microsoft.github.io/FreeHand/",
       "kind": "research",
-      "note": "Preprint, not peer reviewed. Authors are at Microsoft Research and three universities."
+      "note": "Preprint, not peer reviewed. Authors are at Microsoft Research and three universities. Its costs are per task, at list prices."
     },
     {
       "id": "harnesstax",
@@ -812,6 +823,28 @@
       "url": "https://www.dbreunig.com/2026/10/24/the-state-of-context-engineering.html",
       "kind": "essay",
       "note": "Practitioner; cofounder of Cmpnd, a startup working on compound AI and DSPy, and editor of a handbook on context engineering."
+    },
+    {
+      "id": "potluri-local-models",
+      "cite": "Potluri",
+      "title": "Local models are good enough now",
+      "author": "Alec Potluri",
+      "publisher": "potluria.com",
+      "date": "2026-12-06",
+      "url": "https://www.potluria.com/blog/local-models-are-good-enough-now",
+      "kind": "essay",
+      "note": "A practitioner's essay: argument and advice resting on his own experience, which he calls anecdotal. An addendum, added after readers asked, says his results come mostly from deploying and configuring infrastructure at home. It mentions private benchmarks without giving results, and names no runtime or coding harness. He leaves out Alibaba's newer small model, which his link identifies as Qwen4 35B A3B, because his testing of it has not been rigorous."
+    },
+    {
+      "id": "klabbet-local-llm",
+      "cite": "Mikael, Klabbet",
+      "title": "Local LLM Development is here?",
+      "author": "Mikael",
+      "publisher": "Klabbet",
+      "date": "2026-12-07",
+      "url": "https://blog.klabbet.com/2026/12/07/local-llm-development-is-here/",
+      "kind": "essay",
+      "note": "A blog about creating software, by its own description, whose author signs with a first name. One work task, in VS Code with Copilot as his router and harness: a local Qwen4 35B A3B against GPT-6.1 Terra, the hosted model Copilot's auto mode chose. The post does not say how many times each was run, or how the local model was connected. He says his own prompt left gaps, and that the review that found two security issues in the local model's code itself runs on a GPT model."
     },
     {
       "id": "orosz-loop-engineering",
