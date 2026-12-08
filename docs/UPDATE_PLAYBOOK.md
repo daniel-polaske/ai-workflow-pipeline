@@ -119,7 +119,7 @@ you read changes nothing. That is a normal result.
 
 | It is | Then |
 | --- | --- |
-| New evidence for or against an existing entry | Add an evidence item. Keep an entry to about six items: replace the weakest rather than piling on. |
+| New evidence for or against an existing entry | Add an evidence item. Keep an entry to about six items: replace the weakest rather than piling on. If it is worth a line in the log, add a `note` item (see "Notes in the log"). |
 | A reason to move an entry | Change `pos` (and `stage` if it crosses a boundary), add a `history` entry dated today with the reason, and add a `moved` item to the changelog. |
 | A practice not on the timeline yet | Add an entry, usually in `born`, with a first `history` entry, and a `new` item in the changelog. |
 | A dated event in an entry's story | Add a `milestones` item. |
@@ -149,6 +149,33 @@ you read changes nothing. That is a normal result.
 - `contested`: credible people disagree. The entry **must** carry at least one
   `against` item, stated fairly, in terms its author would accept.
 - `early`: one or two sources so far.
+
+### Notes in the log
+
+A `note` item records a reading that moved nothing. When it bears on an entry,
+name the entry in `workflow` and give a `stance`: which way the reading
+points, relative to that entry's call as it stands today. The page shows the
+stance as the item's label.
+
+| `stance` | Label on the page | The reading |
+| --- | --- | --- |
+| `for` | Supports the call | backs the call. For an entry in dead or dying, that is evidence the workflow is no longer needed. |
+| `against` | Against the call | cuts against it. |
+| `both` | Cuts both ways | does both: one page with findings on each side, say. |
+| `context` | Context | bears on the entry without taking a side, or could not be read yet. |
+
+- A note that reports a new evidence item takes that item's stance. If it
+  reports items on both sides, use `both`.
+- A note that bears on no entry has neither `workflow` nor `stance`. It is
+  labelled "Noted".
+- The stance records that day's reading. Do not go back and change it when an
+  entry later moves or its evidence is replaced.
+
+Example:
+
+```json
+{ "type": "note", "workflow": "ralph-loop", "stance": "for", "text": "Its creator said this week that he no longer codes that way.", "sources": ["huntley-shiftmag"] }
+```
 
 ## 3. Write it down
 

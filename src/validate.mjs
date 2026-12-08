@@ -4,12 +4,12 @@
 //   2. a call marked "contested" shows the other side, and "settled" has independent backing;
 //   3. the page paraphrases its sources: no long quotations, no long retellings.
 
+import { CHANGE_TYPES, NOTE_STANCES, NOTE_LABEL_WITHOUT_STANCE, TYPES_THAT_NAME_AN_ENTRY } from './changes.mjs';
 import { STAGES, stageOf } from './color.mjs';
 import { isDate, isFullDate, sortKey } from './dates.mjs';
 
 export const CONFIDENCE = ['settled', 'likely', 'contested', 'early'];
 export const STANCES = ['for', 'against', 'context'];
-export const CHANGE_TYPES = ['moved', 'new', 'retired', 'note', 'model', 'correction'];
 export const LICENSES = ['proprietary', 'open'];
 
 /** Longest run of quoted words allowed anywhere in the prose. */
@@ -47,8 +47,8 @@ function httpsUrl(value) {
 }
 
 /**
- * Check all data. Returns { errors, warnings }: errors stop the build,
- * warnings are printed and ignored.
+ * Check all data. Returns { errors, warnings }: errors stop the build;
+ * warnings are printed and the build goes on, but the tests insist on none.
  */
 export function validate(data) {
   const errors = [];
@@ -282,7 +282,17 @@ export function validate(data) {
       checkProse(at, item.text);
       checkSources(at, item.sources);
       if (item.workflow !== undefined && !workflowIds.has(item.workflow)) err(at, `names unknown workflow "${item.workflow}"`);
-      if (['moved', 'new', 'retired'].includes(item.type) && item.workflow === undefined) err(at, `a "${item.type}" item must name its workflow`);
+      if (TYPES_THAT_NAME_AN_ENTRY.includes(item.type) && item.workflow === undefined) err(at, `a "${item.type}" item must name its workflow`);
+      // A note that bears on an entry says which way it points, relative to
+      // that entry's call. Leaving the stance out is only a warning, so a note
+      // written before this rule still publishes, under a plainer label.
+      if (item.stance !== undefined) {
+        if (item.type !== 'note') err(at, 'only a "note" item has a stance');
+        else if (!NOTE_STANCES.includes(item.stance)) err(at, `unknown stance "${item.stance}"; a note's stance is one of ${NOTE_STANCES.join(', ')}`);
+        else if (item.workflow === undefined) err(at, 'has a stance but names no workflow; a stance is toward one entry\'s call');
+      } else if (item.type === 'note' && item.workflow !== undefined) {
+        warn(at, `names a workflow but has no stance, so the page can only show it as "${NOTE_LABEL_WITHOUT_STANCE}"; add a stance: ${NOTE_STANCES.join(', ')}`);
+      }
     });
   });
   for (const date of historyDates) {

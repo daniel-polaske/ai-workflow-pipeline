@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
+import { CHANGE_TYPES, NOTE_STANCES, changeLabel } from '../src/changes.mjs';
 import { makeCiter } from '../src/cite.mjs';
 import { STAGES, STAGE_RANGE, colorAt, gradientStops, stageColor, stageOf, vitalityAt } from '../src/color.mjs';
 import { feedTimestamp, isDate, isFullDate, longDate, parseDate, shortDate, sortKey } from '../src/dates.mjs';
@@ -58,6 +59,26 @@ test('stages tile the scale and colors are valid hex', () => {
 test('the lifecycle curve is low at both ends and crests in mid-life', () => {
   for (let pos = 0; pos <= 100; pos += 1) assert.ok(vitalityAt(pos) >= 0 && vitalityAt(pos) <= 1);
   assert.ok(vitalityAt(62) > vitalityAt(10) && vitalityAt(62) > vitalityAt(100));
+});
+
+test('a log item is labelled by what it did, and a note by which way it points', () => {
+  assert.equal(changeLabel({ type: 'moved' }), 'Moved');
+  assert.equal(changeLabel({ type: 'new' }), 'New');
+  assert.equal(changeLabel({ type: 'retired' }), 'Retired');
+  assert.equal(changeLabel({ type: 'model' }), 'Models');
+  assert.equal(changeLabel({ type: 'correction' }), 'Correction');
+  assert.equal(changeLabel({ type: 'note', workflow: 'x', stance: 'for' }), 'Supports the call');
+  assert.equal(changeLabel({ type: 'note', workflow: 'x', stance: 'against' }), 'Against the call');
+  assert.equal(changeLabel({ type: 'note', workflow: 'x', stance: 'both' }), 'Cuts both ways');
+  assert.equal(changeLabel({ type: 'note', workflow: 'x', stance: 'context' }), 'Context');
+  // A note that bears on no entry, or one written before notes had a stance.
+  assert.equal(changeLabel({ type: 'note' }), 'Noted');
+  assert.equal(changeLabel({ type: 'note', workflow: 'x' }), 'Noted');
+  // Nothing in the vocabulary is left without a label, and no two share one.
+  const labels = [...CHANGE_TYPES.filter((type) => type !== 'note').map((type) => changeLabel({ type })), ...NOTE_STANCES.map((stance) => changeLabel({ type: 'note', stance })), changeLabel({ type: 'note' })];
+  for (const label of labels) assert.ok(typeof label === 'string' && label.length > 0);
+  assert.equal(new Set(labels).size, labels.length);
+  assert.ok(!labels.includes('Signal'), '"Signal" said nothing about what an item did');
 });
 
 test('citations name the source and its date, and link to it', () => {

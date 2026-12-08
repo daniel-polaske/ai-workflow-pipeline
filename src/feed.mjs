@@ -1,10 +1,9 @@
 // An Atom feed of the daily readings, so the page can be followed from a reader.
 
+import { changeLabel } from './changes.mjs';
 import { esc } from './html.mjs';
 import { feedTimestamp, longDate } from './dates.mjs';
 import { sourceWhen } from './cite.mjs';
-
-const CHANGE_LABEL = { moved: 'Moved', new: 'New', retired: 'Retired', note: 'Signal', model: 'Models', correction: 'Correction' };
 
 /** Atom XML for the changelog. Uses absolute links when the site has a URL, and URN ids when it does not. */
 export function feed(data, { limit = 30 } = {}) {
@@ -27,7 +26,7 @@ export function feed(data, { limit = 30 } = {}) {
 
   const entries = changelog.entries.slice(0, limit).map((entry) => {
     const items = (entry.items ?? [])
-      .map((item) => `<li><strong>${esc(CHANGE_LABEL[item.type])}.</strong> ${esc(item.text)}${cite(item.sources)}</li>`)
+      .map((item) => `<li><strong>${esc(changeLabel(item))}.</strong> ${esc(item.text)}${cite(item.sources)}</li>`)
       .join('');
     const body = `<p>${esc(entry.summary)}</p>${items ? `<ul>${items}</ul>` : ''}`;
     return [

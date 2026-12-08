@@ -1,6 +1,7 @@
 // Page templates. Everything here is a pure function of the data.
 
 import { html, raw, esc, prose } from './html.mjs';
+import { changeLabel } from './changes.mjs';
 import { STAGES, STAGE_LABEL, STAGE_ACTION, STAGE_RANGE, colorAt, gradientStops, stageColor } from './color.mjs';
 import { longDate, shortDate, sortKey } from './dates.mjs';
 import { strip, stripStages } from './strip.mjs';
@@ -30,7 +31,6 @@ export const CONFIDENCE_MEANING = {
 };
 
 const STANCE_LABEL = { for: 'For', against: 'Against', context: 'Context' };
-const CHANGE_LABEL = { moved: 'Moved', new: 'New', retired: 'Retired', note: 'Signal', model: 'Models', correction: 'Correction' };
 
 const KIND_ORDER = ['guide', 'essay', 'research', 'radar', 'docs', 'vendor', 'benchmark', 'press', 'project', 'thread'];
 
@@ -121,7 +121,7 @@ export function generatedCss(workflows) {
 
 function changeItem(ctx, item, workflowsById) {
   const w = item.workflow ? workflowsById.get(item.workflow) : null;
-  return html`<li class="chg"><span class="lead">${CHANGE_LABEL[item.type]}.</span> ${prose(item.text)}${ctx.cite(item.sources)}${
+  return html`<li class="chg"><span class="lead">${changeLabel(item)}.</span> ${prose(item.text)}${ctx.cite(item.sources)}${
     w ? html` <span class="chg-entry">Entry: <a href="${ctx.link('/', w.id)}">${prose(w.name)}</a>.</span>` : ''
   }</li>`;
 }
@@ -375,6 +375,7 @@ export function logPage(ctx) {
     <section class="page-head">
       <h1>Daily log</h1>
       <p class="lede">What changed on the timeline and in the model digest, day by day. A workflow moves only when a source gives a reason, and the reason is recorded here.</p>
+      <p class="byline">A reading that moves nothing still says which way it points: it supports the entry’s call, goes against it, cuts both ways, or only adds context.</p>
     </section>
     ${data.changelog.entries.map((entry) => html`<article class="reading" id="d-${entry.date}">${readingBlock(ctx, entry, byId)}</article>`)}`;
   return {

@@ -22,7 +22,7 @@ const expectError = (data, pattern) => {
 test('the data files pass every rule', async () => {
   const { errors, warnings } = validate(await fresh());
   assert.deepEqual(errors, []);
-  assert.deepEqual(warnings, [], 'every source in sources.json should be cited somewhere');
+  assert.deepEqual(warnings, [], 'every source should be cited somewhere, and every note that names an entry should have a stance');
 });
 
 test('the data files are in the house layout', async () => {
@@ -114,6 +114,46 @@ test('model levels must come from their scale', async () => {
   const data = await fresh();
   data.models.models[0].levels.cost = 'astronomical';
   expectError(data, /"astronomical" is not a level of cost/);
+});
+
+const logItems = (data) => data.changelog.entries.flatMap((entry) => entry.items ?? []);
+const firstNoteNaming = (data) => logItems(data).find((item) => item.type === 'note' && item.workflow);
+
+test('a note that names an entry says which way it points', async () => {
+  const unknown = await fresh();
+  firstNoteNaming(unknown).stance = 'sideways';
+  expectError(unknown, /unknown stance "sideways"; a note's stance is one of for, against, both, context/);
+
+  const adrift = await fresh();
+  delete firstNoteNaming(adrift).workflow;
+  expectError(adrift, /has a stance but names no workflow/);
+
+  const misplaced = await fresh();
+  logItems(misplaced).find((item) => item.type !== 'note').stance = 'for';
+  expectError(misplaced, /only a "note" item has a stance/);
+
+  // Every stance in the vocabulary is accepted, "both" included.
+  for (const stance of ['for', 'against', 'both', 'context']) {
+    const data = await fresh();
+    firstNoteNaming(data).stance = stance;
+    assert.deepEqual(errorsOf(data), [], stance);
+  }
+});
+
+test('a note left without a stance still publishes, with a warning', async () => {
+  const data = await fresh();
+  delete firstNoteNaming(data).stance;
+  const { errors, warnings } = validate(data);
+  assert.deepEqual(errors, [], 'a missing stance must not stop the build: a note written under the old rules has none');
+  assert.equal(warnings.length, 1);
+  assert.match(warnings[0], /names a workflow but has no stance, so the page can only show it as "Noted"/);
+
+  // A note that bears on no entry needs no stance and draws no warning.
+  const general = await fresh();
+  const note = firstNoteNaming(general);
+  delete note.workflow;
+  delete note.stance;
+  assert.deepEqual(validate(general), { errors: [], warnings: [] });
 });
 
 test('the log runs newest first, one entry a day', async () => {
