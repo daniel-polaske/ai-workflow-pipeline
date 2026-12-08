@@ -105,9 +105,11 @@ test('long quotations and long statements are refused', async () => {
 });
 
 test('a workflow id cannot collide with an id the page uses', async () => {
-  const data = await fresh();
-  data.workflows.workflows[0].id = 'dead';
-  expectError(data, /id is reserved/);
+  for (const id of ['dead', 'workflows', 'today', 'picks']) {
+    const data = await fresh();
+    data.workflows.workflows[0].id = id;
+    expectError(data, /id is reserved/);
+  }
 });
 
 test('model levels must come from their scale', async () => {

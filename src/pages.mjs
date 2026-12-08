@@ -226,6 +226,29 @@ function lensBlock(ctx, count) {
       </div>`;
 }
 
+/** What a reader can do in each area of the site, keyed by the area's place in the navigation. */
+const AREA_TEXT = {
+  '/': ({ workflows }) => `See which of ${workflows} workflows to stop, wind down, keep or try.`,
+  '/models/': ({ models }) => `Choose among ${models} models for each job, and see what each is not for.`,
+  '/log/': () => 'Check what changed, and what to do about it.',
+};
+
+/**
+ * The site's areas, named right under the headline. The front page is long,
+ * and the model digest sits at the end of it: without this, a reader who does
+ * not scroll that far never learns the digest or the daily log exist. The
+ * names are the navigation's own, and each line says what to do there.
+ */
+function areasBlock(ctx) {
+  const counts = { workflows: ctx.data.workflows.workflows.length, models: ctx.data.models.models.length };
+  const areas = NAV.filter((n) => AREA_TEXT[n.path]);
+  return html`<nav class="areas" aria-label="What is on this site">
+        <ul>
+          ${areas.map((n) => html`<li><a href="${n.path === '/' ? ctx.link('/', 'workflows') : ctx.link(n.path)}"><span class="lead">${n.label}.</span> ${AREA_TEXT[n.path](counts)}</a></li>`)}
+        </ul>
+      </nav>`;
+}
+
 export function timelinePage(ctx) {
   const { data } = ctx;
   const workflows = byPosition(data.workflows.workflows);
@@ -237,7 +260,7 @@ export function timelinePage(ctx) {
   const main = html`
     <section class="hero" id="top">
       <h1 class="headline">Which AI workflows are <span class="hw hw-dead">dead</span>, <span class="hw hw-dying">dying</span>, <span class="hw hw-alive">alive</span> and <span class="hw hw-born">being born</span></h1>
-      <p class="lede">Stop what is dead, wind down what is dying, keep what is alive and try what is being born.</p>
+      ${areasBlock(ctx)}
     </section>
 
     <section class="strip" id="strip">
@@ -255,7 +278,7 @@ export function timelinePage(ctx) {
       <p class="more"><a href="${ctx.link('/log/')}">The daily log</a></p>
     </section>
 
-    <div class="tl-wrap">
+    <div class="tl-wrap" id="workflows">
     <nav class="stagenav" aria-label="Jump to a stage">
       ${STAGES.map((s) => html`<a href="${ctx.link('/', s)}" data-stage="${s}">${glyph(s)}<span>${STAGE_LABEL[s]}</span> <span class="n">${count(s)}</span></a>`)}
     </nav>

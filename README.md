@@ -19,6 +19,10 @@ do first, then why, then shows the evidence, and each day's log leads with
 what to do differently. Nothing on the pages describes how the site is made:
 that lives here and in each day's pull request.
 
+The site has three areas: the timeline, the model digest and the daily log.
+The front page names all three right under its headline, each with what to do
+there, because the page is long and the digest's picks sit at the end of it.
+
 The strip at the top of the timeline has a lens. Drag its handle, pick a line,
 or use the arrow keys, and the lines under the glass spread apart while what
 to do about the one in focus appears below, with its sources. The lens only
