@@ -37,6 +37,7 @@ npm run serve     # build, then serve dist/ at http://localhost:4173
 npm run format    # rewrite data/*.json in the house layout
 npm run preview   # the whole site as one self-contained file: dist/preview.html
 npm run levels -- --fetch   # report the model levels Artificial Analysis's API gives today
+npm run levels -- --connector-plan   # or: the connector calls that fetch the same list
 ```
 
 ## What is where
@@ -143,10 +144,10 @@ this:
 > from start to finish for today's date in America/Chicago. Open the pull
 > request it describes. Do not merge it and do not push to `main`.
 
-The task needs two things from its Claude cloud environment: push access to
-this repository through the Claude GitHub App, and the Artificial Analysis key
-described below. Without the key it still does the workflow reading and says
-the model digest was not refreshed.
+The task needs two things: push access to this repository through the Claude
+GitHub App, and the Artificial Analysis connector described below. Without the
+connector it still does the workflow reading and says the model digest was not
+refreshed.
 
 ## The rules the build enforces
 
@@ -180,71 +181,80 @@ the numbers.
 
 | Levels | Read from | Refreshed |
 | --- | --- | --- |
-| Capability, Cost, First answer | their API's free model list | by `npm run levels`, in the daily run |
-| Time per task, When unsure, Recall | their published pages; the free plan's API does not carry these | when you ask for a re-read; `manualAsOf` records the date |
+| Capability, Cost, First answer | their free model list, through their connector or their API | by `npm run levels`, in the daily run |
+| Time per task, When unsure, Recall | their published pages; the free plan's list does not carry these | when you ask for a re-read; `manualAsOf` records the date |
 
 Their website terms bar automated scraping, so the unattended daily run never
-fetches their pages. It calls their API, which is made for automated use.
+fetches their pages. It reads their API, which is made for automated use,
+through their connector.
 
-### Set up the API (once)
+### Set up the daily task (once): the connector
 
-1. Sign in at Artificial Analysis and create a free API key under
-   [API key management](https://artificialanalysis.ai/api-key-management-redirect).
-   Keys start with `aa_`.
-2. Give the key to the Claude cloud environment the daily task runs in, as a
-   **network secret**, not as an environment variable. On the new-session
-   screen at [claude.ai/code](https://claude.ai/code), open the environment
-   selector under the message box, hover over the environment under **Cloud**
-   and select its settings icon. From a running cloud session, the caret after
-   the session title has **Edit cloud environment**. In that dialog select
-   **Network secrets**, then **Add secret**:
+A scheduled task made from a Claude chat has no cloud environment to give a
+key to, and its sessions cannot reach `artificialanalysis.ai` themselves. So
+the daily task reads the list through Artificial Analysis's connector. There
+is no key: you sign in once.
 
-   | Field | Value |
-   | --- | --- |
-   | Secret type | Bearer (the default) |
-   | Allowed websites | `artificialanalysis.ai` |
-   | Custom headers | header name `x-api-key`, prefix cleared, the key as the value |
-
-   On a Team or Enterprise plan the form can be shorter: **Host**
-   `artificialanalysis.ai`, **Secret type** Token, **Header** `x-api-key`.
-
-   Claude's proxy then adds the key to requests for that host after they leave
-   the session, and lets the session reach the host. The key never appears
-   inside the session, in this repository or in a pull request.
-3. Check it from a session in that environment. This prints a report and
-   changes nothing:
-
-   ```sh
-   npm run levels -- --fetch
-   ```
-
-4. Read "Their terms" below, then set `automatedRefresh` to `true` in
+1. In Claude, open **Customize > Connectors**, then **+ Add** and **Add
+   custom connector**. The address is `https://mcp.artificialanalysis.ai/mcp`.
+   Sign in to Artificial Analysis, pick your organization and select
+   **Allow**.
+2. Make sure the scheduled task has the connector. A task carries the
+   connectors its session had when the task was made, so a task made before
+   step 1 has to be made again, or have the connector added in its settings.
+3. Read "Their terms" below, then set `automatedRefresh` to `true` in
    `data/models.json` when you want the daily run to write the levels it
    derives. Until then it only reports.
 
-Anywhere else (your own machine, a CI job), pass the key in the environment:
-`AA_API_KEY=aa_... npm run levels -- --fetch`. Never commit it.
+One result from the connector cannot hold a page of the list, so the script
+lays out the calls to make, three for each page, and joins the parts:
 
-### The MCP server, as well or instead
+```sh
+npm run levels -- --connector-plan
+npm run levels -- --file <saved result> --file <saved result> ...
+```
 
-Artificial Analysis also runs an MCP server at
-`https://mcp.artificialanalysis.ai/mcp`. In Claude: **Customize**, then
-**Connectors**, then **Add custom connector**; paste the address, sign in and
-pick your organization. It is the better way to ask questions in a chat
-("which of these is cheapest for bulk extraction?").
+It stops, and says why, if a result was cut off or a part or a page is
+missing. The session saves each result to a file, so hundreds of records never
+pass through the model. A run uses three of the plan's calls for each page:
+twelve at the time of writing, of the 200 a free plan allows the connector in
+a day.
 
-For the daily job the API is the better fit: a script reads the whole list and
-does the arithmetic, so hundreds of records never pass through the model, and
-the same command works in a test. The playbook falls back to the connector when
-the API cannot be reached: it saves the tool's results to files and passes them
-to the same script with `--file`.
+### Anywhere else: the API key
+
+On your own machine or in a CI job, create a free key under
+[API key management](https://artificialanalysis.ai/api-key-management-redirect)
+and pass it in the environment. Never commit it.
+
+```sh
+AA_API_KEY=aa_... npm run levels -- --fetch
+```
+
+A scheduled task that has a repository attached runs as a Claude Code task in
+a cloud environment, and there the key can be a **network secret** instead:
+open the environment for editing (the scheduled task's **Cloud environment**
+row, or the environment selector on the new-session screen at
+[claude.ai/code](https://claude.ai/code)), select **Network secrets**, then
+**Add secret**:
+
+| Field | Value |
+| --- | --- |
+| Secret type | Bearer (the default) |
+| Allowed websites | `artificialanalysis.ai` |
+| Custom headers | header name `x-api-key`, prefix cleared, the key as the value |
+
+Claude's proxy then adds the key to requests for that host after they leave
+the session, and lets the session reach the host, so the `--fetch` command
+above works there with no key in the session. The daily task set up for this
+site is not that kind of task.
 
 ### Their terms
 
 Read them yourself; this is a summary, not legal advice.
 
-- The free plan allows 100 API requests in each 24-hour window. A run uses one
-  per page of the list.
+- The free plan allows 100 API requests in each 24-hour window. Through the
+  API a run uses one per page of the list. Through the connector, signed in,
+  a call counts for half a request, and a run makes three per page.
 - Credit is required whenever their API data is displayed or shared. The site
   does that on every page that shows the digest.
 - Their plans page describes the free key as for internal use, with no
