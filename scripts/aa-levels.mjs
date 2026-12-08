@@ -2,18 +2,22 @@
 // Re-derives the model digest's levels from Artificial Analysis's free model list.
 //
 // The list comes from their REST API (--fetch) or from saved results of their
-// MCP server's free model-list tool (--file, once per saved page). Both carry
+// connector's free model-list tool (--file, once per saved result). Both carry
 // the same records. This script turns them into the levels defined in
 // data/models.json under scales.*.bands, and reports what would change.
 //
 //   node scripts/aa-levels.mjs --fetch                          fetch, then report
 //   node scripts/aa-levels.mjs --fetch --write                  fetch, then update data/models.json
-//   node scripts/aa-levels.mjs --file p1.json --file p2.json    read saved pages instead
+//   node scripts/aa-levels.mjs --connector-plan                 print the connector calls to make
+//   node scripts/aa-levels.mjs --file a.json --file b.json      read saved results instead
 //   ... --date 2026-12-05                                       the date to record
+//
+// The connector cannot return a page of the list in one result, so a page is
+// asked for in parts and the parts are joined here: see CONNECTOR_FIELD_GROUPS.
 //
 // The API key is never passed on the command line. --fetch sends AA_API_KEY if
 // it is set. Otherwise it sends no key and relies on the session to add one, as
-// a Claude cloud environment does with a network secret: see README.md.
+// a Claude Code cloud environment does with a network secret: see README.md.
 //
 // It writes level names only. Their figures are printed to the terminal for
 // checking and never go into the data files: see README.md on their terms.
@@ -39,33 +43,172 @@ export const CAPABILITY_INDEXES = {
 };
 
 const isNumber = (v) => typeof v === 'number' && Number.isFinite(v);
+const isObject = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
+
+/**
+ * The connector cannot return a page of the list in one result. A page holds
+ * 200 models, and with every field this script reads it runs to about 130,000
+ * characters, while one result holds 75,000 at most and is cut off beyond
+ * that. So each page is asked for in three parts, a third of the fields at a
+ * time. Each part comes to about 60,000 characters: small enough to arrive
+ * whole, large enough that the session saves it to a file instead of showing
+ * it. Every part carries the model's id, name and slug, and collectRecords
+ * joins the parts again by id.
+ */
+export const CONNECTOR_TOOL = 'aa_language_models_free';
+export const CONNECTOR_LIMIT_CHARS = 75000;
+const PART_KEYS = ['pagination', 'data.id', 'data.name', 'data.slug'];
+export const CONNECTOR_FIELD_GROUPS = [
+  ['intelligence_index_version', ...PART_KEYS, 'data.release_date', 'data.evaluations.artificial_analysis_intelligence_index', 'data.evaluations.artificial_analysis_finance_and_accounting_index', 'data.evaluations.artificial_analysis_strategy_and_ops_index'],
+  [...PART_KEYS, 'data.evaluations.artificial_analysis_legal_index', 'data.evaluations.artificial_analysis_healthcare_and_medical_index', 'data.evaluations.artificial_analysis_engineering_index', 'data.evaluations.artificial_analysis_economics_index'],
+  [...PART_KEYS, 'data.artificial_analysis_intelligence_index_cost.cost_per_task', 'data.performance.median_time_to_first_answer_token_seconds', 'data.performance_v3.mean_time_to_first_answer_token_seconds'],
+];
+
+/** The fields of a record that carry measurements, as paths inside the record, one list per part. */
+const MEASURED_PATHS = CONNECTOR_FIELD_GROUPS.map((group) =>
+  group.filter((field) => field.startsWith('data.') && !PART_KEYS.includes(field) && field !== 'data.release_date').map((field) => field.slice('data.'.length)),
+);
+const MEASURED_KEYS = [...new Set(MEASURED_PATHS.flat().map((field) => field.split('.')[0]))];
+
+const PLAN_HINT = 'Ask for each page in parts, as `npm run levels -- --connector-plan` lays out.';
+
+/** What to ask the connector for, in words an agent can follow and arguments it can copy. */
+export function connectorPlan() {
+  const calls = CONNECTOR_FIELD_GROUPS.map((fields) => JSON.stringify({ query: { page: 'PAGE' }, limit_chars: CONNECTOR_LIMIT_CHARS, fields }).replace('"PAGE"', 'PAGE'));
+  return [
+    `The connector cannot return a page of the model list in one result, so each page is asked for in ${calls.length} parts.`,
+    '',
+    `For page 1, call the connector's free model-list tool ${calls.length} times, once with each line below as its arguments, with 1 in place of PAGE.`,
+    `(The tool was named ${CONNECTOR_TOOL} when this was written. The connector's help tool lists the current names.)`,
+    'Then do the same for page 2, and so on, until a result\'s "pagination" says "has_more": false.',
+    '',
+    ...calls,
+    '',
+    'The session saves each result to a file and shows its path. Pass every file to this script:',
+    '',
+    '  npm run levels -- --file <path> --file <path> ... --write --date YYYY-MM-DD',
+    '',
+    'The script joins the parts, and stops if a result was cut off or a part or page is missing.',
+  ].join('\n');
+}
+
+/** A model record, whole or one part of it: it has a name and at least one of the measured fields. */
+const isRecord = (value) => typeof value.name === 'string' && MEASURED_KEYS.some((key) => key in value);
+
+/** Fill in `target` from `part`: fields it lacks are added, and nulls give way to values. */
+function mergeInto(target, part) {
+  for (const [key, value] of Object.entries(part)) {
+    if (isObject(value) && isObject(target[key])) mergeInto(target[key], value);
+    else if (target[key] === undefined || target[key] === null) target[key] = structuredClone(value);
+  }
+}
 
 /**
  * Pull model records out of whatever was saved: the API's { data: [...] }, a
- * list of pages, a bare array, or an MCP tool result that wraps JSON in text.
+ * list of pages, a bare array, or a connector result that wraps JSON in text.
+ * A record that arrives in parts, in several results, is joined by its id.
  */
-export function collectRecords(payload, found = [], seen = new Set()) {
+export function collectRecords(payload, found = [], seen = new Map()) {
   if (typeof payload === 'string') {
     const parsed = parseLoose(payload);
     if (parsed !== undefined) collectRecords(parsed, found, seen);
+    // Text that holds a model list but is not whole JSON was cut off. Reading
+    // what is left of it would quietly drop models, so stop instead.
+    else if (/"(data|evaluations)"\s*:/.test(payload)) throw new Error(cutOffMessage(payload));
     return found;
   }
   if (Array.isArray(payload)) {
     for (const item of payload) collectRecords(item, found, seen);
     return found;
   }
-  if (payload && typeof payload === 'object') {
-    if (typeof payload.name === 'string' && payload.evaluations && typeof payload.evaluations === 'object') {
+  if (isObject(payload)) {
+    if (isRecord(payload)) {
       const key = payload.id ?? payload.slug ?? payload.name;
-      if (!seen.has(key)) {
-        seen.add(key);
-        found.push(payload);
+      const known = seen.get(key);
+      if (known) {
+        mergeInto(known, payload);
+      } else {
+        const copy = structuredClone(payload);
+        seen.set(key, copy);
+        found.push(copy);
       }
       return found;
     }
     for (const value of Object.values(payload)) collectRecords(value, found, seen);
   }
   return found;
+}
+
+/** Why a saved result could not be read, with the connector's own note on how much was cut if it left one. */
+function cutOffMessage(text, file) {
+  const note = String(text).match(/truncated at (\d+) of (\d+) characters/);
+  const what = file ? `${file} was cut off` : 'A saved result was cut off';
+  const how = note ? `: it holds ${note[1]} of the page's ${note[2]} characters` : ' and is not whole JSON';
+  return `${what}${how}. One result cannot hold a whole page. ${PLAN_HINT}`;
+}
+
+/** Every pagination block in the payload: which page each result was, and how many there are. */
+function collectPagination(payload, found = []) {
+  if (typeof payload === 'string') {
+    const parsed = parseLoose(payload);
+    if (parsed !== undefined) collectPagination(parsed, found);
+    return found;
+  }
+  if (Array.isArray(payload)) {
+    for (const item of payload) collectPagination(item, found);
+    return found;
+  }
+  if (isObject(payload)) {
+    if (Number.isInteger(payload.page) && (Number.isInteger(payload.total_pages) || typeof payload.has_more === 'boolean')) {
+      found.push(payload);
+      return found;
+    }
+    if (isRecord(payload)) return found;
+    for (const value of Object.values(payload)) collectPagination(value, found);
+  }
+  return found;
+}
+
+/** Whether a record was asked for a field: the field is there, or something above it came back null. */
+function wasAsked(record, fieldPath) {
+  let value = record;
+  for (const key of fieldPath.split('.')) {
+    if (value === null) return true;
+    if (!isObject(value) || !(key in value)) return false;
+    value = value[key];
+  }
+  return true;
+}
+
+/**
+ * Check that the input is the whole list: every page, and for every model
+ * every part. Returns the problems found, in words; an empty list means whole.
+ */
+export function incompleteness(payload) {
+  const problems = [];
+  const pages = collectPagination(payload);
+  const seen = new Set(pages.map((p) => p.page));
+  const total = Math.max(0, ...pages.map((p) => p.total_pages).filter(Number.isInteger));
+  if (total) {
+    const missing = Array.from({ length: total }, (_, i) => i + 1).filter((page) => !seen.has(page));
+    if (missing.length) problems.push(`The list has ${total} pages, and page${missing.length === 1 ? '' : 's'} ${missing.join(', ')} ${missing.length === 1 ? 'is' : 'are'} missing.`);
+  } else if (pages.length && !pages.some((p) => p.has_more === false)) {
+    problems.push('The last page is missing: no result says "has_more": false.');
+  }
+  const records = collectRecords(payload);
+  // A page that came with fewer results than the others is where a part went missing.
+  const resultsPerPage = new Map();
+  for (const { page } of pages) resultsPerPage.set(page, (resultsPerPage.get(page) ?? 0) + 1);
+  const most = Math.max(0, ...resultsPerPage.values());
+  const short = [...resultsPerPage].filter(([, count]) => count < most).map(([page]) => page).sort((a, b) => a - b);
+  const where = short.length ? ` Look at page${short.length === 1 ? '' : 's'} ${short.join(', ')}, which came with fewer results than the rest.` : '';
+  MEASURED_PATHS.forEach((fields, part) => {
+    const lacking = records.filter((record) => fields.some((field) => !wasAsked(record, field)));
+    if (!lacking.length) return;
+    const example = lacking.length === records.length ? '' : ` (for example ${lacking[0].name})`;
+    problems.push(`${lacking.length} of ${records.length} models lack part ${part + 1} of ${MEASURED_PATHS.length}${example}: ${fields.map((field) => field.split('.').at(-1)).join(', ')}.${where}`);
+  });
+  return problems;
 }
 
 /**
@@ -151,7 +294,9 @@ export function measure(record) {
     released: record.release_date ?? null,
     index: pick(record.evaluations?.artificial_analysis_intelligence_index),
     costPerTask: pick(cost?.total_cost, cost),
-    firstAnswerSeconds: pick(perf.median_time_to_first_answer_token_seconds, perf3.mean_time_to_first_answer_token_seconds),
+    // Their API retires the `performance` fields on December 10, 2026 (they
+    // come back null from then on) and names `performance_v3` as the successor.
+    firstAnswerSeconds: pick(perf3.mean_time_to_first_answer_token_seconds, perf.median_time_to_first_answer_token_seconds),
     indexes,
   };
 }
@@ -301,7 +446,7 @@ export async function fetchAll({ key = process.env.AA_API_KEY, base = process.en
   throw new Error(`The model list did not end after ${maxPages} pages. Stopping rather than spend the day's requests.`);
 }
 
-const SETUP_HINT = 'See "The model digest and Artificial Analysis" in README.md: add the key to the cloud environment as a network secret, set AA_API_KEY, or pass saved pages with --file.';
+const SETUP_HINT = 'See "The model digest and Artificial Analysis" in README.md: use the Artificial Analysis connector and pass its saved results with --file (npm run levels -- --connector-plan), set AA_API_KEY, or add the key to a Claude Code cloud environment as a network secret.';
 
 /**
  * Node's fetch ignores HTTPS_PROXY unless NODE_USE_ENV_PROXY is set when the
@@ -354,6 +499,10 @@ function report(result, models, { wrote, date }) {
 
 async function main() {
   const args = process.argv.slice(2);
+  if (args.includes('--connector-plan')) {
+    console.log(connectorPlan());
+    return;
+  }
   const values = (name) => args.flatMap((arg, i) => (arg === name && args[i + 1] !== undefined ? [args[i + 1]] : []));
   const files = values('--file');
   const date = values('--date')[0] ?? new Date().toISOString().slice(0, 10);
@@ -364,6 +513,9 @@ async function main() {
   let payload;
   if (files.length) {
     payload = await Promise.all(files.map((file) => readFile(path.resolve(file), 'utf8')));
+    payload.forEach((text, i) => {
+      if (/truncated at \d+ of \d+ characters/.test(text)) throw new Error(cutOffMessage(text, files[i]));
+    });
   } else if (wantsFetch) {
     rerunThroughProxy();
     payload = await fetchAll();
@@ -376,6 +528,8 @@ async function main() {
   const { sources } = JSON.parse(await readFile(path.join(ROOT, 'data', 'sources.json'), 'utf8'));
   const urls = new Map(sources.map((source) => [source.id, source.url]));
   const slugs = Object.fromEntries(models.models.map((model) => [model.id, pageSlug(urls.get(model.page))]));
+  const problems = incompleteness(payload);
+  if (problems.length) throw new Error(`The model list is not whole, so nothing was worked out from it.\n${problems.map((problem) => `- ${problem}`).join('\n')}\n${PLAN_HINT}`);
   const result = derive(models, payload, { slugs });
   if (result.count === 0) throw new Error('No model records found in the input. Check that it is the free model list: the API\'s /language/models/free, or the result of the connector\'s free model-list tool.');
 

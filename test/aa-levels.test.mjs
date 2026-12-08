@@ -2,11 +2,27 @@
 // Nothing here is a real Artificial Analysis figure.
 
 import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 
-import { apply, collectRecords, derive, familyName, fetchAll, findIndexVersion, levelFor, measure, pageSlug, parseLoose } from '../scripts/aa-levels.mjs';
+import {
+  CONNECTOR_FIELD_GROUPS,
+  CONNECTOR_LIMIT_CHARS,
+  apply,
+  collectRecords,
+  connectorPlan,
+  derive,
+  familyName,
+  fetchAll,
+  findIndexVersion,
+  incompleteness,
+  levelFor,
+  measure,
+  pageSlug,
+  parseLoose,
+} from '../scripts/aa-levels.mjs';
 import { loadData } from '../src/load.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -200,6 +216,139 @@ test('saved pages can be passed one file at a time, with text around the JSON', 
   assert.deepEqual(parseLoose('note: [1, 2, 3] done'), [1, 2, 3]);
   assert.equal(parseLoose('no json here'), undefined);
   assert.equal(parseLoose('{ broken'), undefined);
+});
+
+// What the connector returns, as a session saves it: the JSON as text in a
+// list, followed by a line about the plan's remaining calls.
+const savedResult = (body) => JSON.stringify([{ type: 'text', text: typeof body === 'string' ? body : JSON.stringify(body) }, { type: 'text', text: 'Artificial Analysis API usage: tier=free; mcp_calls=190/200 remaining' }]);
+
+// A record as their API returns it whole: every field present, null where unmeasured.
+const whole = (name, index, cost, wait) => ({
+  id: `id-${name}`,
+  name,
+  slug: name.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
+  release_date: '2026-01-01',
+  evaluations: {
+    artificial_analysis_intelligence_index: index,
+    artificial_analysis_finance_and_accounting_index: index - 1,
+    artificial_analysis_strategy_and_ops_index: null,
+    artificial_analysis_legal_index: index - 2,
+    artificial_analysis_healthcare_and_medical_index: null,
+    artificial_analysis_engineering_index: index + 1,
+    artificial_analysis_economics_index: index - 3,
+  },
+  artificial_analysis_intelligence_index_cost: cost === null ? null : { cost_per_task: { total_cost: cost } },
+  performance: { median_time_to_first_answer_token_seconds: wait },
+  performance_v3: wait === null ? null : { mean_time_to_first_answer_token_seconds: wait },
+});
+
+/** Keep only the listed dot paths of a value, as the connector's `fields` does. */
+function project(value, paths) {
+  if (Array.isArray(value)) return value.map((item) => project(item, paths));
+  if (value === null || typeof value !== 'object') return value;
+  const out = {};
+  for (const key of Object.keys(value)) {
+    const exact = paths.includes(key);
+    const deeper = paths.filter((p) => p.startsWith(`${key}.`)).map((p) => p.slice(key.length + 1));
+    if (exact) out[key] = value[key];
+    else if (deeper.length) out[key] = project(value[key], deeper);
+  }
+  return out;
+}
+
+const listPage = (page, totalPages, records) => ({ tier: 'free', intelligence_index_version: 9, pagination: { page, page_size: 2, total_pages: totalPages, has_more: page < totalPages }, data: records });
+const wholePages = [listPage(1, 2, [whole('Alpha 1 (Max)', 80, 13.37, 150), whole('Beta 2', 40, 0.25, 12)]), listPage(2, 2, [whole('Newcomer 9 (High)', 100, 20, 45), whole('Unmeasured 0', null, null, null)])];
+const partsOf = (page) => CONNECTOR_FIELD_GROUPS.map((fields) => savedResult(project(page, fields)));
+
+test('the connector is asked for every field the script reads, in parts that share an id', () => {
+  assert.equal(CONNECTOR_FIELD_GROUPS.length, 3);
+  for (const fields of CONNECTOR_FIELD_GROUPS) {
+    for (const key of ['pagination', 'data.id', 'data.name', 'data.slug']) assert.ok(fields.includes(key), `a part lacks ${key}`);
+    assert.ok(fields.every((field) => /^[A-Za-z0-9_-]+(\.[A-Za-z0-9_-]+)*$/.test(field)), 'the connector accepts dot paths only');
+  }
+  assert.ok(CONNECTOR_FIELD_GROUPS[0].includes('intelligence_index_version'));
+  assert.equal(new Set(CONNECTOR_FIELD_GROUPS.flat()).size, CONNECTOR_FIELD_GROUPS.flat().length - 2 * 4, 'only the four shared keys are asked for more than once');
+
+  // A record cut down to the fields asked for still gives measure() everything it reads.
+  const record = whole('Alpha 1 (Max)', 80, 13.37, 150);
+  const kept = project({ data: [record] }, CONNECTOR_FIELD_GROUPS.flat()).data[0];
+  assert.deepEqual(measure(kept), measure(record));
+  const m = measure(kept);
+  for (const value of [m.index, m.costPerTask, m.firstAnswerSeconds, m.indexes.finance, m.indexes.legal, m.indexes.engineering, m.indexes.economics]) assert.equal(typeof value, 'number');
+
+  // The printed plan carries the same arguments, ready to copy.
+  const plan = connectorPlan();
+  const calls = plan.split('\n').filter((line) => line.startsWith('{')).map((line) => JSON.parse(line.replace('"page":PAGE', '"page":1')));
+  assert.deepEqual(calls.map((call) => call.fields), CONNECTOR_FIELD_GROUPS);
+  assert.ok(calls.every((call) => call.limit_chars === CONNECTOR_LIMIT_CHARS && call.query.page === 1));
+  assert.match(plan, /has_more/);
+  assert.match(plan, /--file/);
+});
+
+test('a page that arrives in parts is joined into whole records', () => {
+  const saved = wholePages.flatMap(partsOf);
+  assert.equal(saved.length, 6);
+  const records = collectRecords(saved);
+  assert.equal(records.length, 4, 'four models, each from three parts');
+  assert.deepEqual(records.map(measure), wholePages.flatMap((page) => page.data).map(measure));
+  assert.equal(findIndexVersion(saved), '9');
+  assert.deepEqual(incompleteness(saved), []);
+  // The order the parts arrive in does not matter, and neither does repeating one.
+  const shuffled = [saved[5], saved[2], saved[0], saved[4], saved[1], saved[3], saved[1]];
+  assert.deepEqual(collectRecords(shuffled).map(measure).sort((a, b) => a.name.localeCompare(b.name)), records.map(measure).sort((a, b) => a.name.localeCompare(b.name)));
+  // Joined parts give the same answer as whole pages.
+  const tracked = { ...models, models: [{ id: 'alpha', name: 'Alpha 1', levels: { capability: 'strong', cost: 'low', pace: 'slow', wait: 'seconds', unsure: 'unread', recall: 'unread' } }] };
+  assert.deepEqual(derive(tracked, saved).tracked, derive(tracked, wholePages).tracked);
+  // Joining does not change what was passed in.
+  const part = JSON.parse(JSON.parse(saved[0])[0].text);
+  const before = JSON.stringify(part);
+  collectRecords([part, JSON.parse(JSON.parse(saved[1])[0].text)]);
+  assert.equal(JSON.stringify(part), before);
+});
+
+test('a result the connector cut off stops the script instead of quietly losing models', () => {
+  const text = JSON.stringify(wholePages[0]);
+  const cut = `${text.slice(0, Math.floor(text.length * 0.6))}\n\n…truncated at 74898 of 130101 characters. Narrow the request with fields.`;
+  assert.throws(() => collectRecords(savedResult(cut)), /cut off: it holds 74898 of the page's 130101 characters.*--connector-plan/s);
+  assert.throws(() => derive(models, [savedResult(wholePages[1]), savedResult(cut)]), /cut off/);
+  // Cut off with no note left behind.
+  assert.throws(() => collectRecords(text.slice(0, 200)), /cut off and is not whole JSON/);
+  // Text with no model list in it is still passed over.
+  assert.equal(collectRecords('Artificial Analysis API usage: tier=free').length, 0);
+});
+
+test('a missing page or a missing part is named', () => {
+  const saved = wholePages.flatMap(partsOf);
+  assert.deepEqual(incompleteness(wholePages), [], 'whole pages from the API are complete');
+  assert.match(incompleteness(saved.slice(0, 3)).join(' '), /The list has 2 pages, and page 2 is missing\./);
+  const withoutOnePart = saved.filter((_, i) => i !== 4);
+  const problems = incompleteness(withoutOnePart);
+  assert.equal(problems.length, 1);
+  assert.match(problems[0], /2 of 4 models lack part 2 of 3 \(for example Newcomer 9 \(High\)\): artificial_analysis_legal_index, .*economics_index\. Look at page 2, which came with fewer results than the rest\./);
+  // The API's own pages, when the last one is missing.
+  const open = { pagination: { page: 1, has_more: true }, data: wholePages[0].data };
+  assert.match(incompleteness([open]).join(' '), /The last page is missing/);
+});
+
+test('timing comes from the newer field, and from the older one only when the newer is empty', () => {
+  const record = whole('Alpha 1 (Max)', 80, 1, 150);
+  record.performance_v3.mean_time_to_first_answer_token_seconds = 20;
+  assert.equal(measure(record).firstAnswerSeconds, 20);
+  record.performance_v3 = null;
+  assert.equal(measure(record).firstAnswerSeconds, 150);
+  record.performance.median_time_to_first_answer_token_seconds = null;
+  assert.equal(measure(record).firstAnswerSeconds, null);
+});
+
+test('the daily procedure and the README send readers to the plan the script prints', async () => {
+  const playbook = await readFile(path.join(root, 'docs', 'UPDATE_PLAYBOOK.md'), 'utf8');
+  const readme = await readFile(path.join(root, 'README.md'), 'utf8');
+  for (const [name, text] of [['the playbook', playbook], ['the README', readme]]) {
+    assert.ok(text.includes('npm run levels -- --connector-plan'), `${name} does not mention the connector plan`);
+    assert.ok(text.includes('npm run levels -- --file'), `${name} does not show how to pass saved results`);
+  }
+  // The field lists live in the script alone, so the documents cannot drift from them.
+  assert.ok(!playbook.includes('artificial_analysis_legal_index') && !readme.includes('artificial_analysis_legal_index'));
 });
 
 test('every model in the real digest has a level on every scale, and api scales have bands', () => {

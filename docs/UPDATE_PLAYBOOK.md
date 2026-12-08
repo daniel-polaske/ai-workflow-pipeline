@@ -72,22 +72,34 @@ In an unattended run:
    npm run levels -- --fetch --write --date YYYY-MM-DD
    ```
 
-   There is no key to find. The cloud environment adds it to the request after
-   it leaves the session, so do not look for one, print one or pass one. With
-   `automatedRefresh` set to `false` in `data/models.json`, `--write` writes
-   nothing and the command only reports.
+   There is no key to find. Where one is set up, the environment adds it to
+   the request after it leaves the session, so do not look for one, print one
+   or pass one. With `automatedRefresh` set to `false` in `data/models.json`,
+   `--write` writes nothing and the command only reports.
 2. If the script says the host could not be reached or the request was
-   refused, do not retry and do not try another route to that host. If the
-   session has the "Artificial Analysis" connector, use it instead: call its
-   free model-list tool for every page (it was named `aa_language_models_free`
-   when this was written; the connector's help tool lists the current names).
-   A session usually saves results that large to files. Pass each saved file
-   to the script. If a result arrives inline instead, write it to a file
-   outside the repository exactly as returned.
+   refused, that is how a session with no route to their API answers. Do not
+   retry and do not try another route to that host. If the session has the
+   "Artificial Analysis" connector, use it instead:
 
-   ```sh
-   npm run levels -- --file /tmp/aa-1.json --file /tmp/aa-2.json --write --date YYYY-MM-DD
-   ```
+   - Run `npm run levels -- --connector-plan`. It prints the arguments for the
+     connector's free model-list tool: three calls for each page, because one
+     result cannot hold a whole page.
+   - Make the three calls for page 1, then for each further page, until a
+     result's `pagination` says `"has_more": false`.
+   - The session saves each result to a file and shows you the file's path
+     with a short preview. Keep the paths. Do not copy a result out by hand,
+     and do not read the saved files into the conversation.
+   - Pass every saved file to the script:
+
+     ```sh
+     npm run levels -- --file <path> --file <path> ... --write --date YYYY-MM-DD
+     ```
+
+   - The script joins the parts. If it says a result was cut off, or that a
+     part or a page is missing, make that call again and run the script again
+     with all the files.
+   - If a result is shown to you in full instead of being saved, write it to a
+     file outside the repository exactly as returned, and pass that file.
 
 3. If neither route works, leave `data/models.json` alone, and say in the
    changelog summary that the model digest was not refreshed, with its `asOf`
