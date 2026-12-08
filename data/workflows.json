@@ -971,6 +971,36 @@
       ]
     },
     {
+      "id": "raw-log-memory",
+      "name": "Raw logs as agent memory",
+      "also": "Every turn kept verbatim in an append-only log the agent can search and query, in place of a system that decides in advance what to remember.",
+      "stage": "born",
+      "pos": 92,
+      "confidence": "contested",
+      "verdict": "The same argument as minimal harnesses, applied to memory: give a strong model its own verbatim history and a way to search it, with no system deciding in advance what to keep. One company's run scored above the six entries it compared against on a memory benchmark, at lower cost; a memory vendor's tests dispute how far that reaches.",
+      "verdictSources": ["hatchery-agent-memory", "hindsight-agent-memory"],
+      "advice": "Keep the verbatim record whatever you build on top of it: both sides agree on that. Before adding a memory layer, try plain search over the log with your strongest model on your own history, and watch cost and latency as the log grows.",
+      "adviceSources": ["hatchery-agent-memory", "hindsight-agent-memory"],
+      "caveat": "Searching the log for every question adds model work inside each turn, which the essay's own author says may be impractical where a user is waiting on the reply.",
+      "caveatSources": ["hatchery-agent-memory"],
+      "evidence": [
+        { "stance": "for", "text": "Arjun Kumar of Hatchery kept every turn verbatim in an append-only log and gave the agent full-text search and read-only SQL. On the DolphinBench memory benchmark, with the leaderboard's GPT-5.6 Luna model, it scored 85.7% for $4.73. The six entries the post compares it with, two of them self-reported, score 65.7% to 84.0% and cost $11.84 to $142.85.", "sources": ["hatchery-agent-memory"] },
+        { "stance": "for", "text": "On LongMemEval V2 the same post has it just behind AgentRunbook-C, which also searches raw transcripts, and it reports scores rising with model strength. On one benchmark a wiki, written between tasks by a second agent from the log, helped the smaller and mid-tier models and did nothing for the strongest; its author calls wikis scaffolding for weaker models.", "sources": ["hatchery-agent-memory"] },
+        { "stance": "for", "text": "An October preprint, one conversation run once per condition: the Mem0 memory system beat reading the whole history only with the weakest of three models, and cost more to build than a read-everything run. With Claude Opus 5.5, one of three coding agents searched the raw file and at least matched full context at under half the cost.", "sources": ["memorytax"] },
+        { "stance": "context", "text": "Anthropic's November engineering post on agent memory calls transcript search a reasonable foundation, under layers of notes and wikis that an offline process keeps in order. In its test on a document corpus, a wiki plus search reached 61% against 53% for search alone over 25 questions, and it warns that wikis take compute to keep free of errors.", "sources": ["anthropic-agent-memory"] },
+        { "stance": "against", "text": "Nicolò Boschi of Hindsight, which makes a memory system and says so, agrees the raw log should be kept and calls fact-finding a tie. He argues benchmarks mostly test one-off answers, while agents that must learn from earlier attempts, reply quickly or work at volume need more. On CL Bench his product scored .515 to the log's .333.", "sources": ["hindsight-agent-memory"] },
+        { "stance": "context", "text": "Boschi ran the agent on Claude Haiku 5.5 throughout; on CL Bench, Hatchery has the raw log at .293 with Haiku 5.5 and .768 with Opus 5.5. He reports a loss too: with help-desk tickets run back to back, on a benchmark of Hindsight's own, his product trailed the log, 88.6% to 92.0%.", "sources": ["hindsight-agent-memory", "hatchery-agent-memory"] }
+      ],
+      "milestones": [
+        { "date": "2026-10", "text": "MemoryTax preprint posted.", "sources": ["memorytax"] },
+        { "date": "2026-12-02", "text": "Hatchery's post reports a raw log with search scoring above memory systems on DolphinBench.", "sources": ["hatchery-agent-memory"] },
+        { "date": "2026-12-07", "text": "Hindsight, which makes a memory system, publishes its reply.", "sources": ["hindsight-agent-memory"] }
+      ],
+      "history": [
+        { "date": "2026-12-08", "stage": "born", "pos": 92, "note": "New entry. Hatchery's post of December 2 reports an agent searching its own raw logs scoring above the six entries it compared against on one benchmark, at lower cost, and Hindsight, which makes a memory system, answered on December 7 with tests of its own. Placed just below minimal harnesses: the same argument, applied to memory." }
+      ]
+    },
+    {
       "id": "decide-less-harness",
       "name": "Minimal \"decide-less\" harnesses",
       "also": "A shell, the model's own editable memory and a meter. Nothing else.",
