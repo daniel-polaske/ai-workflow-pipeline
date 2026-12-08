@@ -547,7 +547,7 @@
       "title": "Best practices for Claude Code",
       "author": "Anthropic",
       "publisher": "Claude Code Docs",
-      "accessed": "2026-12-07",
+      "accessed": "2026-12-08",
       "url": "https://code.claude.com/docs/en/best-practices",
       "kind": "docs",
       "note": "Primary documentation, including a list of older advice the vendor now says to drop."
@@ -568,7 +568,7 @@
       "title": "Prompting best practices",
       "author": "Anthropic",
       "publisher": "Claude Platform Docs",
-      "accessed": "2026-12-07",
+      "accessed": "2026-12-08",
       "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
       "kind": "docs"
     },
@@ -578,7 +578,7 @@
       "title": "Prompting Claude Fable 5.2",
       "author": "Anthropic",
       "publisher": "Claude Platform Docs",
-      "accessed": "2026-12-07",
+      "accessed": "2026-12-08",
       "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-2",
       "kind": "docs",
       "note": "A vendor's guide to prompting its own model. The test results it reports are Anthropic's own, apart from remarks credited to unnamed early testers, and come as rounded figures with a phrase on the setting, without sample sizes, task details or data. The page is undated; first read on December 7, 2026."
@@ -625,6 +625,28 @@
       "url": "https://www.anthropic.com/research/honeytokens",
       "kind": "vendor",
       "note": "A model vendor's red team using Siren, an evaluation built to measure how readily a model escapes its sandbox when that helps its task. The post does not say who built Siren or name the models tested. The decoy check was replayed on recorded sessions, not run live, and the code released with it is specific to Anthropic's own inference hooks."
+    },
+    {
+      "id": "anthropic-agent-memory",
+      "cite": "Martin, Anthropic",
+      "title": "The components of agent memory",
+      "author": "Lance Martin",
+      "publisher": "Anthropic",
+      "date": "2026-11-06",
+      "url": "https://www.anthropic.com/research/components-of-agent-memory",
+      "kind": "vendor",
+      "note": "A model vendor's engineering post on memory for its own models. The test cited here is its own, on 25 questions, and searched a document corpus, not session transcripts."
+    },
+    {
+      "id": "anthropic-social-science-rct",
+      "cite": "Lyttelton et al., Anthropic",
+      "title": "Can coding agents accelerate social science?",
+      "author": "Thomas Lyttelton, Maxim Massenkoff and Nathan Wilmers",
+      "publisher": "Anthropic",
+      "date": "2026-12-07",
+      "url": "https://www.anthropic.com/research/social-science-rct",
+      "kind": "research",
+      "note": "Published by Anthropic, which provided the accounts and tokens; the page says two of the three authors began the study as an MIT research project. Projects started and papers out are what participants reported in surveys, and the drafts they shared were scored by one of Anthropic's models, which rated the two groups about level. Read from the summary page; the working paper it links was not opened."
     },
     {
       "id": "luu-agentic-testing",
@@ -713,6 +735,39 @@
       "url": "https://arxiv.org/abs/2611.09802",
       "kind": "research",
       "note": "Preprint, not peer reviewed. Authors are at North Carolina State University. Small: three stale instructions, 22 tasks and 732 runs, on Claude Sonnet 5.5 and Haiku 5.5 in Claude Code. The authors call the tool-call finding exploratory: it does not hold after they correct for the number of estimates."
+    },
+    {
+      "id": "hatchery-agent-memory",
+      "cite": "Kumar, Hatchery",
+      "title": "The bitter lesson for agent memory",
+      "author": "Arjun Kumar",
+      "publisher": "Hatchery",
+      "date": "2026-12-02",
+      "url": "https://hatchery.build/blog/the-bitter-lesson-for-agent-memory",
+      "kind": "research",
+      "note": "A company blog post, not peer reviewed. Only the raw-log score is Hatchery's own run, and the post does not say whether it was repeated; of the six figures it is compared with, four come from the benchmark's public results and two are self-reported by their makers. Hatchery says it builds RL environments, and the post closes by offering custom benchmarks to people building memory systems. Read from its text: our reader cannot show its charts."
+    },
+    {
+      "id": "hindsight-agent-memory",
+      "cite": "Boschi, Hindsight",
+      "title": "The bitter lesson of the bitter lesson for agent memory",
+      "author": "Nicolò Boschi",
+      "publisher": "Hindsight",
+      "date": "2026-12-07",
+      "url": "https://hindsight.ai/oss/blog/2026/12/07/bitter-lesson-of-the-bitter-lesson",
+      "kind": "vendor",
+      "note": "A reply to Hatchery's post from a company that makes a memory system; the author states that interest himself. The agent ran on Claude Haiku 5.5 throughout, inside the open-source Hermes agent, with the raw log set up by Hindsight from Hatchery's design. The help-desk benchmark is Hindsight's own. It also reports results where its product lost."
+    },
+    {
+      "id": "memorytax",
+      "cite": "Peng, MemoryTax",
+      "title": "MemoryTax: The Bitter Lesson of Agent Memory",
+      "author": "Zedong Peng",
+      "publisher": "arXiv 2610.29823",
+      "date": "2026-10",
+      "url": "https://arxiv.org/abs/2610.29823",
+      "kind": "research",
+      "note": "Preprint, not peer reviewed, by one author at Shanghai Jiao Tong University. Small: one conversation of 419 turns and 152 questions, each condition run once, graded by the weakest of its three models. The agents saw photo captions that the other methods, full context among them, did not get; on the questions without photos the best agent and full context were one answer apart. The author says the study does not settle whether search beats reading everything."
     },
     {
       "id": "huntley-shiftmag",

@@ -1,6 +1,15 @@
 {
   "entries": [
     {
+      "date": "2026-12-08",
+      "title": "No moves, one new entry: raw logs as agent memory",
+      "summary": "The whole watchlist was checked except Artificial Analysis, whose API could not be reached, so the model digest was not refreshed and still reads as of December 4, 2026. Nothing moved. Raw logs as agent memory joins the being-born list, marked contested, and a randomized trial of Claude Code among social scientists, published by Anthropic, is noted.",
+      "items": [
+        { "type": "new", "workflow": "raw-log-memory", "text": "Raw logs as agent memory joins the being-born list. In Arjun Kumar's run for Hatchery, an agent searching its own verbatim history scored above the six entries he compared it with on DolphinBench, at lower cost. Hindsight, which makes a memory system, replied on December 7 with its own tests, in which its product leads on CL Bench.", "sources": ["hatchery-agent-memory", "hindsight-agent-memory"] },
+        { "type": "note", "text": "A randomized trial published by Anthropic gave 400 quantitative social scientists new to coding agents two months of Claude Code, with 560 as controls. Six months on, the group given access had begun 14% more empirical projects, with no significant difference in papers submitted or posted. The authors say six months may be too soon for finished papers.", "sources": ["anthropic-social-science-rct"] }
+      ]
+    },
+    {
       "date": "2026-12-07",
       "title": "No moves: Anthropic's guide to prompting Claude Fable 5.2 cuts both ways",
       "summary": "The whole watchlist was checked except Artificial Analysis, whose API could not be reached, so the model digest was not refreshed and still reads as of December 4, 2026. Nothing moved: Anthropic's prompting page for Claude Fable 5.2, first read today, adds evidence to five entries and takes prompt incantations from settled to contested, and one line is corrected.",
