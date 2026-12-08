@@ -269,6 +269,64 @@ strong,
   text-decoration-color: var(--born);
 }
 
+/* The site's areas, named under the headline: one line each, the name in
+ * bold, in the same lead-and-sentence form as the rest of the page. On a
+ * phone they stack; on a wide screen they sit side by side, each under its
+ * own rule, so they read as three places and not as one paragraph. The whole
+ * line is the link, and only the name is underlined. */
+.areas {
+  margin-top: 1.2rem;
+}
+
+.areas ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  max-width: var(--measure);
+}
+
+.areas li {
+  border-top: 1px solid var(--rule);
+}
+
+.areas a {
+  display: block;
+  padding: 0.55rem 0;
+  text-decoration: none;
+}
+
+.areas .lead {
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: var(--ink-3);
+  text-underline-offset: 0.18em;
+}
+
+.areas a:hover .lead {
+  text-decoration-color: currentColor;
+}
+
+@media (min-width: 46rem) {
+  .areas {
+    margin-top: 1.9rem; /* clear of the colored underlines in the headline */
+  }
+
+  .areas ul {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 2rem;
+    max-width: none;
+  }
+
+  .areas li {
+    border-top: 1px solid var(--ink-3);
+  }
+
+  .areas a {
+    padding: 0.6rem 0 0;
+  }
+}
+
 .lede {
   max-width: var(--measure);
   margin-top: 1.1rem;

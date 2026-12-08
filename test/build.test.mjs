@@ -46,6 +46,26 @@ test('every entry says what to do before it says why', () => {
   }
 });
 
+test('the front page names the timeline, the model digest and the daily log right under its headline', () => {
+  const html = page('index.html');
+  const hero = html.slice(html.indexOf('<section class="hero"'), html.indexOf('<section class="strip"'));
+  assert.ok(hero.indexOf('</h1>') > 0 && hero.indexOf('</h1>') < hero.indexOf('<nav class="areas"'), 'the areas follow the headline, before the drawing');
+  const areas = [...hero.matchAll(/<li><a href="([^"]+)"><span class="lead">([^<]+)\.<\/span> ([^<]+)<\/a><\/li>/g)].map((m) => ({ href: m[1], name: m[2], text: m[3] }));
+  assert.deepEqual(
+    areas.map((area) => [area.name, area.href]),
+    [
+      ['Timeline', '#workflows'],
+      ['Models', 'models/'],
+      ['Daily log', 'log/'],
+    ],
+  );
+  assert.ok(areas[0].text.includes(`${data.workflows.workflows.length} workflows`));
+  assert.ok(areas[1].text.includes(`${data.models.models.length} models`));
+  assert.ok(html.includes('<div class="tl-wrap" id="workflows">'), 'the timeline line needs somewhere to land');
+  // The other pages do not repeat it: each is one area, with the navigation bar at hand.
+  for (const file of ['models/index.html', 'log/index.html', 'sources/index.html']) assert.ok(!page(file).includes('class="areas"'), file);
+});
+
 test('the timeline runs from dead to being born', () => {
   const html = page('index.html');
   const at = ['dead', 'dying', 'alive', 'born'].map((s) => html.indexOf(`<section class="stage" id="${s}"`));

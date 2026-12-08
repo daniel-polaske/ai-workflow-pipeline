@@ -41,7 +41,7 @@ export const PROCESS_TALK = [
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
 /** Element ids the pages use for themselves; a workflow id becomes an element id too. */
-const RESERVED_IDS = new Set(['main', 'top', 'strip', 'today', 'picks', 'method', 'watchlist', 'cited', ...STAGES]);
+const RESERVED_IDS = new Set(['main', 'top', 'strip', 'today', 'workflows', 'picks', 'method', 'watchlist', 'cited', ...STAGES]);
 const RESERVED_PREFIXES = ['stage-', 'page-', 'lifecycle-', 'lens-', 'm-', 'd-', 's-'];
 
 const isText = (v) => typeof v === 'string' && v.trim().length > 0;
