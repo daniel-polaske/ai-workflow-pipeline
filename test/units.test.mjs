@@ -2,10 +2,10 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
 import { makeCiter } from '../src/cite.mjs';
-import { STAGES, STAGE_RANGE, colorAt, gradientStops, stageColor, stageOf, vitalityAt, weightAt, widthAt } from '../src/color.mjs';
+import { STAGES, STAGE_RANGE, colorAt, gradientStops, stageColor, stageOf, vitalityAt } from '../src/color.mjs';
 import { feedTimestamp, isDate, isFullDate, longDate, parseDate, shortDate, sortKey } from '../src/dates.mjs';
 import { esc, html, prose, raw, typo } from '../src/html.mjs';
-import { strip } from '../src/strip.mjs';
+import { strip, stripStages } from '../src/strip.mjs';
 
 test('dates parse at three precisions and reject impossible ones', () => {
   assert.deepEqual(parseDate('2026'), { year: 2026, month: null, day: null });
@@ -55,14 +55,9 @@ test('stages tile the scale and colors are valid hex', () => {
   assert.equal(gradientStops('dark', 21).length, 21);
 });
 
-test('type is thinnest when dead and heaviest in mid-life', () => {
-  assert.ok(weightAt(0) < weightAt(30) && weightAt(30) < weightAt(62));
-  assert.ok(weightAt(62) > weightAt(100));
-  for (let pos = 0; pos <= 100; pos += 1) {
-    assert.ok(weightAt(pos) >= 100 && weightAt(pos) <= 900);
-    assert.ok(widthAt(pos) >= 62 && widthAt(pos) <= 125);
-    assert.ok(vitalityAt(pos) >= 0 && vitalityAt(pos) <= 1);
-  }
+test('the lifecycle curve is low at both ends and crests in mid-life', () => {
+  for (let pos = 0; pos <= 100; pos += 1) assert.ok(vitalityAt(pos) >= 0 && vitalityAt(pos) <= 1);
+  assert.ok(vitalityAt(62) > vitalityAt(10) && vitalityAt(62) > vitalityAt(100));
 });
 
 test('citations name the source and its date, and link to it', () => {
@@ -77,7 +72,7 @@ test('citations name the source and its date, and link to it', () => {
   assert.throws(() => cite(['missing']), /Unknown source/);
 });
 
-test('the strip draws one line per workflow and links each stage', () => {
+test('the strip draws one line per workflow, and the stage names under it link to each stage', () => {
   const workflows = [
     { id: 'one', name: 'One & only', stage: 'dead', pos: 10 },
     { id: 'two', name: 'Two', stage: 'alive', pos: 60 },
@@ -85,8 +80,16 @@ test('the strip draws one line per workflow and links each stage', () => {
   for (const shape of ['wide', 'narrow']) {
     const svg = strip(workflows, { shape });
     assert.equal(svg.split('class="strip-tick"').length - 1, 2);
-    assert.ok(svg.includes('href="#one"') && svg.includes('href="#alive"'));
+    assert.ok(svg.includes('href="#one"'));
     assert.ok(svg.includes('One &amp; only: Dead'));
     assert.doesNotMatch(svg, /NaN|undefined/);
+    // The drawing holds no text of its own: text in a picture shrinks with the picture.
+    assert.doesNotMatch(svg, /<text\b/);
   }
+  const names = stripStages(workflows);
+  assert.equal(names.split('<li>').length - 1, 4);
+  for (const stage of STAGES) assert.ok(names.includes(`href="#${stage}"`));
+  assert.ok(names.includes('<span class="strip-stage-name">Dead</span> <span class="strip-stage-note">1 to stop</span>'));
+  assert.ok(names.includes('<span class="strip-stage-name">Being born</span> <span class="strip-stage-note">0 to try</span>'));
+  assert.equal(stripStages(workflows, { href: (id) => `/x#${id}` }).split('href="/x#').length - 1, 4);
 });

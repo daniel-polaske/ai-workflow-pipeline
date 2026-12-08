@@ -12,15 +12,19 @@
 // here and nowhere else: data-pos on each line, and data-plot on the drawing,
 // which holds the plot's left and right edges, its top, the baseline, and the
 // bottom of the handle's band.
+//
+// The drawing holds no text. The four stage names go under it as ordinary
+// HTML (stripStages), so they are set in the page's own type at the page's own
+// sizes and never shrink with the picture.
 
-import { STAGES, STAGE_LABEL, STAGE_ACTION, STAGE_RANGE, vitalityAt } from './color.mjs';
+import { STAGES, STAGE_LABEL, STAGE_ACTION, vitalityAt } from './color.mjs';
 import { esc } from './html.mjs';
 
 const round = (n) => Math.round(n * 10) / 10;
 
 const SHAPES = {
-  wide: { name: 'wide', w: 1000, pad: 14, top: 10, rise: 132, floor: 13, labels: 78, lift: 28, tick: 2, dot: 4.5, nameSize: 17, noteSize: 13.5, knob: 11, glass: 12 },
-  narrow: { name: 'narrow', w: 390, pad: 6, top: 8, rise: 96, floor: 11, labels: 72, lift: 26, tick: 1.4, dot: 0, nameSize: 13.5, noteSize: 11.5, knob: 9.5, glass: 10 },
+  wide: { name: 'wide', w: 1000, pad: 14, top: 10, rise: 132, floor: 13, lift: 30, tick: 2, dot: 4.5, knob: 11, glass: 12 },
+  narrow: { name: 'narrow', w: 390, pad: 6, top: 8, rise: 96, floor: 11, lift: 28, tick: 1.4, dot: 0, knob: 9.5, glass: 10 },
 };
 
 const NOTE = {
@@ -38,7 +42,7 @@ export function strip(workflows, { shape = 'wide', href = (id) => `#${id}`, stop
   const x0 = g.pad;
   const x1 = g.w - g.pad;
   const base = g.top + g.rise + g.floor;
-  const height = base + g.labels;
+  const height = base + g.lift;
   const xAt = (pos) => x0 + (pos / 100) * (x1 - x0);
   const yAt = (pos) => base - g.floor - vitalityAt(pos) * g.rise;
 
@@ -68,13 +72,14 @@ export function strip(workflows, { shape = 'wide', href = (id) => `#${id}`, stop
     .join('');
 
   // Each stage boundary is drawn in two pieces. The piece over the curve sits
-  // under the lens and moves with it; the foot beside the labels never moves.
+  // under the lens and moves with it; the foot below the baseline never moves,
+  // and marks the gaps between the stage names under the drawing.
   const bounds = [25, 50, 75].map((pos) => `<line class="strip-bound" x1="${round(xAt(pos))}" x2="${round(xAt(pos))}" y1="${g.top}" y2="${base}"/>`).join('');
-  const feet = [25, 50, 75].map((pos) => `<line class="strip-foot" x1="${round(xAt(pos))}" x2="${round(xAt(pos))}" y1="${base}" y2="${round(height - 4)}"/>`).join('');
+  const feet = [25, 50, 75].map((pos) => `<line class="strip-foot" x1="${round(xAt(pos))}" x2="${round(xAt(pos))}" y1="${base}" y2="${round(height)}"/>`).join('');
 
   // The lens starts at the newest end, switched off. Its handle hangs under
-  // the baseline, in a band of its own between the curve and the stage names,
-  // so it never covers a line.
+  // the baseline, in a band of its own at the foot of the drawing, so it
+  // never covers a line.
   const glassTop = g.top - 6;
   const knobY = round(base + g.knob + 2);
   const lens = `<g class="strip-lens" opacity="0"><rect class="strip-glass" x="${round(x1 - 40)}" y="${glassTop}" width="40" height="${round(base - glassTop)}" rx="${g.glass}"/></g>`;
@@ -84,20 +89,6 @@ export function strip(workflows, { shape = 'wide', href = (id) => `#${id}`, stop
     `<circle class="strip-knob" cx="${round(x1)}" cy="${knobY}" r="${g.knob}"/>` +
     `<circle class="strip-knob-dot" cx="${round(x1)}" cy="${knobY}" r="${round(g.knob * 0.32)}"/>` +
     `</g>`;
-
-  const labels = STAGES.map((stage) => {
-    const [from, to] = STAGE_RANGE[stage];
-    const count = workflows.filter((w) => w.stage === stage).length;
-    const x = round(xAt((from + to) / 2));
-    const y1 = round(base + g.lift + g.nameSize + 6);
-    const y2 = round(y1 + g.noteSize + 4);
-    return (
-      `<a class="strip-stage" href="${esc(href(stage))}">` +
-      `<text class="strip-stage-name" x="${x}" y="${y1}" text-anchor="middle" font-size="${g.nameSize}">${esc(STAGE_LABEL[stage])}</text>` +
-      `<text class="strip-stage-note" x="${x}" y="${y2}" text-anchor="middle" font-size="${g.noteSize}">${esc(NOTE[stage](count))}</text>` +
-      `</a>`
-    );
-  }).join('');
 
   const summary = STAGES.map((s) => `${workflows.filter((w) => w.stage === s).length} ${STAGE_LABEL[s].toLowerCase()}`).join(', ');
 
@@ -111,10 +102,26 @@ export function strip(workflows, { shape = 'wide', href = (id) => `#${id}`, stop
     lens +
     `<line class="strip-base" x1="${round(x0)}" x2="${round(x1)}" y1="${base}" y2="${base}"/>` +
     `<g class="strip-feet">${feet}</g>` +
-    `<g class="strip-labels">${labels}</g>` +
     handle +
     `</svg>`
   );
+}
+
+/**
+ * The four stage names that go under the drawing, each a link to its section:
+ * the name, and how many workflows are in it and what to do with them.
+ */
+export function stripStages(workflows, { href = (id) => `#${id}` } = {}) {
+  const items = STAGES.map((stage) => {
+    const count = workflows.filter((w) => w.stage === stage).length;
+    return (
+      `<li><a class="strip-stage" href="${esc(href(stage))}">` +
+      `<span class="strip-stage-name">${esc(STAGE_LABEL[stage])}</span> ` +
+      `<span class="strip-stage-note">${esc(NOTE[stage](count))}</span>` +
+      `</a></li>`
+    );
+  }).join('');
+  return `<ul class="strip-stages" aria-label="The four stages">${items}</ul>`;
 }
 
 export { STAGE_ACTION };

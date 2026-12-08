@@ -100,18 +100,16 @@ test('the strip drawing carries what the lens needs', () => {
     // the curve is a run of straight pieces the page script can redraw
     const d = svg.match(/class="strip-area" d="([^"]+)"/)[1];
     assert.match(d, /^M[\d.]+,[\d.]+( L[\d.]+,[\d.]+)+ Z$/);
-    // three boundaries, each in two pieces: over the curve, and beside the labels
+    // three boundaries, each in two pieces: over the curve, and below the baseline
     assert.equal(svg.split('class="strip-bound"').length - 1, 3);
     assert.equal(svg.split('class="strip-foot"').length - 1, 3);
     // the glass and the handle are there, with the glass switched off
     assert.match(svg, /<g class="strip-lens" opacity="0"><rect class="strip-glass"/);
     const knob = svg.match(/class="strip-knob" cx="([\d.]+)" cy="([\d.]+)" r="([\d.]+)"/).slice(1).map(Number);
     assert.equal(knob[0], x1, 'the handle starts at the newest end');
-    assert.ok(knob[1] - knob[2] > base && knob[1] + knob[2] < grip, 'the handle hangs between the baseline and the stage names');
-    // the stage names sit clear of the handle's band
-    const names = [...svg.matchAll(/class="strip-stage-name" x="[\d.]+" y="([\d.]+)" text-anchor="middle" font-size="([\d.]+)"/g)];
-    assert.equal(names.length, 4);
-    for (const [, y, size] of names) assert.ok(Number(y) - Number(size) * 0.75 >= grip, 'a stage name reaches into the handle band');
+    assert.ok(knob[1] - knob[2] > base && knob[1] + knob[2] < grip, 'the handle hangs in its band under the baseline');
+    // the drawing ends with the handle's band; the stage names follow it as page text
+    assert.equal(Number(svg.match(/viewBox="0 0 [\d.]+ ([\d.]+)"/)[1]), grip);
   }
 });
 

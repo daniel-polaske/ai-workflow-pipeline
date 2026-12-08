@@ -1,9 +1,9 @@
 // Page templates. Everything here is a pure function of the data.
 
 import { html, raw, esc, prose } from './html.mjs';
-import { STAGES, STAGE_LABEL, STAGE_ACTION, STAGE_RANGE, colorAt, gradientStops, stageColor, weightAt, widthAt } from './color.mjs';
+import { STAGES, STAGE_LABEL, STAGE_ACTION, STAGE_RANGE, colorAt, gradientStops, stageColor } from './color.mjs';
 import { longDate, shortDate, sortKey } from './dates.mjs';
-import { strip } from './strip.mjs';
+import { strip, stripStages } from './strip.mjs';
 import { sourceWhen } from './cite.mjs';
 
 // ---- wording ---------------------------------------------------------------
@@ -103,8 +103,7 @@ export function generatedCss(workflows) {
   const light = [];
   const dark = [];
   for (const row of rows) {
-    const type = row.pos === undefined ? '' : `--wg:${weightAt(row.pos)};--wd:${widthAt(row.pos)}%;`;
-    light.push(`#${row.id}{--c0:${colorAt(row.top, 'light')};--c1:${colorAt(row.bottom, 'light')};${type}}`);
+    light.push(`#${row.id}{--c0:${colorAt(row.top, 'light')};--c1:${colorAt(row.bottom, 'light')}}`);
     dark.push(`#${row.id}{--c0:${colorAt(row.top, 'dark')};--c1:${colorAt(row.bottom, 'dark')}}`);
   }
   const stops = (mode) => gradientStops(mode).map((s, i) => `--g${i}:${s.color}`).join(';');
@@ -239,6 +238,7 @@ export function timelinePage(ctx) {
       <div class="strip-frame">
         ${raw(strip(workflows, { shape: 'wide', href: hrefFor }))}
         ${raw(strip(workflows, { shape: 'narrow', href: hrefFor }))}
+        ${raw(stripStages(workflows, { href: hrefFor }))}
         <a class="strip-tip" href="${ctx.link('/', 'top')}" hidden></a>
       </div>
       ${lensBlock(ctx, workflows.length)}

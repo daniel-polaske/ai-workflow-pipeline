@@ -1,21 +1,19 @@
 /* AI Workflow Pipeline
  *
- * One family, Archivo, used across its weight and width axes. The lifecycle is
- * carried three ways at once: a color gradient (gray, amber, green, violet), a
- * glyph (empty ring, half disc, full disc, dotted ring) and the type itself,
- * which is thin and narrow for the dead and heavy and wide for the living.
- * Stage colors and per-entry settings are generated at build time and
- * appended below this file.
+ * Type is set for reading and nothing else. One family, Atkinson Hyperlegible
+ * Next, made for letters that are hard to mistake for one another. Two
+ * weights: regular for text, bold for headings, names and labels. One width.
+ * Six sizes, named below, and nothing smaller than the small one.
+ *
+ * The lifecycle is carried by color (gray, amber, green, violet), by a glyph
+ * (empty ring, half disc, full disc, dotted ring) and by position, never by
+ * the weight or width of the type. Stage colors and per-entry colors are
+ * generated at build time and appended below this file.
+ *
+ * test/type.test.mjs holds the stylesheet to these rules.
  */
 
-@font-face {
-  font-family: "Archivo";
-  src: url("__FONT_URL__") format("woff2");
-  font-weight: 100 900;
-  font-stretch: 62% 125%;
-  font-style: normal;
-  font-display: swap;
-}
+/* __FONT_FACES__ */
 
 :root {
   color-scheme: light dark;
@@ -24,9 +22,29 @@
   --ink-2: #4b5362;
   --ink-3: #687080;
   --rule: #d5d9e0;
-  --measure: 42rem;
-  --wide: 64rem;
-  --pad: 1.25rem;
+
+  --font: "Atkinson Hyperlegible Next", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --regular: 400;
+  --bold: 700;
+
+  /* The sizes. The root size grows a little with the screen, from 18px on a
+   * phone to 20px on a desk, so these do too. */
+  --size-small: 0.9rem; /* labels, bylines, tables, citations */
+  --size-text: 1rem; /* everything meant to be read */
+  --size-lead: 1.15rem; /* the opening paragraph of a page */
+  --size-name: 1.2rem; /* the name of a workflow or a model */
+  --size-section: 1.5rem; /* section headings */
+  --size-title: clamp(1.9rem, 1.5rem + 2vw, 2.6rem); /* page titles and the four stage headings */
+
+  /* Leading follows line length: a phone's short lines need less of it, the
+   * long lines of a wide screen need more. */
+  --lh-text: 1.5;
+  --lh-label: 1.3; /* labels of a line or two */
+  --lh-head: 1.25;
+
+  --measure: 31rem; /* about 70 characters of text a line */
+  --wide: 60rem;
+  --pad: 1.125rem;
   --rail: 0.4rem;
 }
 
@@ -47,29 +65,38 @@
 }
 
 html {
+  /* 18px on a phone, 20px on a wide screen, and still scaled by the reader's
+   * own font-size setting. */
+  font-size: clamp(112.5%, 100% + 0.35vw, 125%);
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
-  scroll-padding-top: 4rem;
+  scroll-padding-top: 4.5rem; /* clear of the stage bar, even when it wraps to two rows */
 }
 
 body {
   margin: 0;
   background: var(--page);
   color: var(--ink);
-  font-family: "Archivo", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  font-size: 1.0625rem;
-  font-stretch: 100%;
-  line-height: 1.55;
-  -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
+  font-family: var(--font);
+  font-size: var(--size-text);
+  font-weight: var(--regular);
+  line-height: var(--lh-text);
+  font-kerning: normal;
+  /* Where the browser can, keep a paragraph from ending on one stranded word;
+   * and break a word only if it would otherwise run off the screen. */
+  text-wrap: pretty;
+  overflow-wrap: break-word;
 }
 
+/* Every link in running text is marked the same way: an underline dark
+ * enough to see (4.6:1 on the page), which turns to the text's own color
+ * under the pointer. */
 a {
   color: inherit;
   text-decoration-line: underline;
   text-decoration-thickness: 1px;
   text-decoration-color: var(--ink-3);
-  text-underline-offset: 0.16em;
+  text-underline-offset: 0.18em;
 }
 
 a:hover {
@@ -86,18 +113,19 @@ h1,
 h2,
 h3,
 h4 {
-  line-height: 1.15;
+  font-weight: var(--bold);
+  line-height: var(--lh-head);
   margin: 0;
   text-wrap: balance;
 }
 
 p {
-  margin: 0.6rem 0 0;
+  margin: 0.75rem 0 0;
 }
 
 strong,
 .lead {
-  font-weight: 700;
+  font-weight: var(--bold);
 }
 
 .skip {
@@ -135,17 +163,15 @@ strong,
 }
 
 .wordmark {
-  font-weight: 760;
-  font-stretch: 108%;
-  letter-spacing: -0.01em;
   text-decoration: none;
+  font-weight: var(--bold);
 }
 
 .site-nav {
   display: flex;
   flex-wrap: wrap;
   gap: 0.1rem 1.1rem;
-  font-size: 0.9rem;
+  font-size: var(--size-small);
 }
 
 .site-nav a {
@@ -192,7 +218,7 @@ strong,
   padding-top: 1.4rem;
   padding-bottom: 2.5rem;
   color: var(--ink-2);
-  font-size: 0.875rem;
+  font-size: var(--size-small);
 }
 
 .site-foot p {
@@ -211,53 +237,42 @@ strong,
 }
 
 .headline {
-  font-size: clamp(2.15rem, 8.4vw, 4.6rem);
-  line-height: 1.03;
-  font-weight: 540;
-  font-stretch: 90%;
-  letter-spacing: -0.015em;
-  max-width: 17ch;
+  max-width: 22ch;
   text-wrap: balance;
+  font-size: var(--size-title);
 }
 
+/* Each stage word in the headline is underlined in its stage color. The line
+ * sits below the descenders (0.21em deep in this face), so it never cuts
+ * through a g or a y. */
 .hw {
   white-space: nowrap;
   text-decoration-line: underline;
-  text-decoration-thickness: 0.085em;
-  text-underline-offset: 0.13em;
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.27em;
   text-decoration-skip-ink: none;
 }
 
 .hw-dead {
-  font-weight: 250;
-  font-stretch: 72%;
   text-decoration-color: var(--dead);
 }
 
 .hw-dying {
-  font-weight: 380;
-  font-stretch: 86%;
   text-decoration-color: var(--dying);
 }
 
 .hw-alive {
-  font-weight: 800;
-  font-stretch: 112%;
   text-decoration-color: var(--alive);
 }
 
 .hw-born {
-  font-weight: 470;
-  font-stretch: 98%;
   text-decoration-color: var(--born);
 }
 
 .lede {
-  font-size: 1.15rem;
-  line-height: 1.45;
-  color: var(--ink-2);
   max-width: var(--measure);
   margin-top: 1.1rem;
+  font-size: var(--size-lead);
 }
 
 .page-head {
@@ -265,15 +280,12 @@ strong,
 }
 
 .page-head h1 {
-  font-size: clamp(2rem, 7vw, 3.2rem);
-  font-weight: 700;
-  font-stretch: 104%;
-  letter-spacing: -0.015em;
+  font-size: var(--size-title);
 }
 
 .byline {
-  font-size: 0.9rem;
   color: var(--ink-2);
+  font-size: var(--size-small);
 }
 
 /* ---- the overview strip ------------------------------------------------ */
@@ -291,7 +303,6 @@ strong,
   width: 100%;
   height: auto;
   overflow: visible;
-  font-family: inherit;
 }
 
 .strip-wide {
@@ -305,6 +316,10 @@ strong,
 
   .strip-narrow {
     display: none;
+  }
+
+  .strip-stages {
+    --strip-pad: 1.4%; /* the wide drawing's side margin: 14 of 1000 */
   }
 }
 
@@ -344,17 +359,39 @@ strong,
   stroke-width: 1;
 }
 
+/* The four stage names sit under the drawing as ordinary text, so they are
+ * the same size as every other label on the page however narrow the screen,
+ * and wrap instead of shrinking. Each column is centered under its stage,
+ * between the boundary lines the drawing ends with. */
+.strip-stages {
+  --strip-pad: 1.5385%; /* the narrow drawing's side margin: 6 of 390 */
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 0 var(--strip-pad);
+  padding: 0;
+}
+
+.strip-stages li {
+  padding: 0.25rem 0.2rem 0.3rem;
+  text-align: center;
+  font-size: var(--size-small);
+  line-height: var(--lh-label);
+}
+
 .strip-stage {
+  display: block;
   text-decoration: none;
 }
 
 .strip-stage-name {
-  fill: var(--ink);
-  font-weight: 680;
+  display: block;
+  font-weight: var(--bold);
 }
 
 .strip-stage-note {
-  fill: var(--ink-2);
+  display: block;
+  color: var(--ink-2);
 }
 
 .strip-stage:hover .strip-stage-name,
@@ -368,9 +405,6 @@ strong,
   transform: translate(-50%, -110%);
   background: var(--ink);
   color: var(--page);
-  font-size: 0.8125rem;
-  font-weight: 600;
-  line-height: 1.2;
   padding: 0.35rem 0.6rem;
   border-radius: 4px;
   width: max-content;
@@ -378,12 +412,15 @@ strong,
   text-align: center;
   text-decoration: none;
   z-index: 3;
+  font-size: var(--size-small);
+  font-weight: var(--bold);
+  line-height: var(--lh-label);
 }
 
 .strip-note {
-  font-size: 0.875rem;
   color: var(--ink-2);
   max-width: var(--measure);
+  font-size: var(--size-small);
 }
 
 /* ---- the lens ---------------------------------------------------------- */
@@ -491,13 +528,13 @@ strong,
   overflow: hidden;
   clip-path: inset(50%);
   pointer-events: none;
-  font-size: 1rem;
+  font-size: var(--size-text);
 }
 
 .lens-hint {
   margin-top: 0.5rem;
-  font-size: 0.875rem;
   color: var(--ink-2);
+  font-size: var(--size-small);
 }
 
 .lens-card {
@@ -542,22 +579,22 @@ strong,
 .lens-count {
   min-width: 4.6em;
   text-align: center;
-  font-size: 0.875rem;
   color: var(--ink-2);
   font-variant-numeric: tabular-nums;
+  font-size: var(--size-small);
 }
 
 .lens-close {
   margin-left: auto;
   font: inherit;
-  font-size: 0.9rem;
-  font-weight: 600;
   color: var(--ink);
   background: none;
   border: 1px solid var(--ink-3);
   border-radius: 4px;
   padding: 0.3rem 0.65rem;
   cursor: pointer;
+  font-size: var(--size-small);
+  font-weight: var(--bold);
 }
 
 .lens-close:hover {
@@ -569,19 +606,17 @@ strong,
   align-items: center;
   gap: 0.4rem;
   margin-top: 0.85rem;
-  font-size: 0.875rem;
-  font-weight: 600;
   color: var(--ink-2);
+  font-size: var(--size-small);
+  font-weight: var(--bold);
 }
 
 .lens-name {
   margin-top: 0.1rem;
-  font-size: 1.5rem;
-  line-height: 1.15;
-  font-weight: var(--wg, 500);
-  font-stretch: var(--wd, 100%);
-  letter-spacing: -0.005em;
   text-wrap: balance;
+  font-size: var(--size-name);
+  font-weight: var(--bold);
+  line-height: var(--lh-head);
 }
 
 .lens-verdict {
@@ -590,7 +625,6 @@ strong,
 
 .lens-go {
   margin-top: 0.45rem;
-  font-size: 0.95rem;
 }
 
 /* ---- today's reading --------------------------------------------------- */
@@ -606,10 +640,7 @@ strong,
 .method h2,
 .watch h2,
 .cited h2 {
-  font-size: 1.5rem;
-  font-weight: 700;
-  font-stretch: 104%;
-  letter-spacing: -0.01em;
+  font-size: var(--size-section);
 }
 
 .changes {
@@ -621,35 +652,29 @@ strong,
 }
 
 .chg-entry {
-  white-space: nowrap;
-  font-size: 0.9em;
+  display: block;
+  margin-top: 0.15rem;
   color: var(--ink-2);
+  font-size: var(--size-small);
 }
 
 .more {
-  font-size: 0.95rem;
   margin-top: 0.9rem;
 }
 
 .more a {
-  font-weight: 600;
+  font-weight: var(--bold);
 }
 
 /* ---- citations --------------------------------------------------------- */
 
 .cite {
-  font-size: 0.82em;
-  font-stretch: 92%;
   color: var(--ink-2);
-}
-
-.cite a {
-  text-decoration-color: var(--rule);
+  font-size: var(--size-small);
 }
 
 .cite a:hover {
   color: var(--ink);
-  text-decoration-color: currentColor;
 }
 
 /* ---- the timeline ------------------------------------------------------ */
@@ -658,27 +683,31 @@ strong,
   margin-top: 2.6rem;
 }
 
+/* On a phone the bar holds the four names and leaves the counts out: at a
+ * readable size there is no room for both, and the counts are under the
+ * drawing above. If even the names do not fit, they wrap. */
 .stagenav {
   position: sticky;
   top: 0;
   z-index: 5;
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
-  gap: 0.4rem;
+  gap: 0.2rem 0.4rem;
   background: var(--page);
   border-bottom: 1px solid var(--rule);
   padding: 0.6rem 0 0.55rem;
-  font-size: 0.875rem;
   max-width: var(--measure);
+  font-size: var(--size-small);
 }
 
 .stagenav a {
   display: inline-flex;
   align-items: center;
   gap: 0.3rem;
-  font-weight: 650;
   text-decoration: none;
   white-space: nowrap;
+  font-weight: var(--bold);
 }
 
 .stagenav a:hover span:first-of-type {
@@ -686,8 +715,15 @@ strong,
 }
 
 .stagenav .n {
-  font-weight: 400;
+  display: none;
   color: var(--ink-2);
+  font-weight: var(--regular);
+}
+
+@media (min-width: 30rem) {
+  .stagenav .n {
+    display: inline;
+  }
 }
 
 .glyph {
@@ -746,33 +782,11 @@ strong,
 }
 
 .stage-head h2 {
-  font-size: 2.1rem;
-  letter-spacing: -0.015em;
-}
-
-.stage[data-stage="dead"] .stage-head h2 {
-  font-weight: 260;
-  font-stretch: 74%;
-}
-
-.stage[data-stage="dying"] .stage-head h2 {
-  font-weight: 390;
-  font-stretch: 88%;
-}
-
-.stage[data-stage="alive"] .stage-head h2 {
-  font-weight: 790;
-  font-stretch: 112%;
-}
-
-.stage[data-stage="born"] .stage-head h2 {
-  font-weight: 480;
-  font-stretch: 98%;
+  font-size: var(--size-title);
 }
 
 .stage-head p {
   margin-top: 0.25rem;
-  font-size: 0.95rem;
   color: var(--ink-2);
 }
 
@@ -800,11 +814,9 @@ strong,
 }
 
 .wf-name {
-  font-size: 1.32rem;
-  line-height: 1.18;
-  font-weight: var(--wg, 500);
-  font-stretch: var(--wd, 100%);
-  letter-spacing: -0.005em;
+  font-size: var(--size-name);
+  font-weight: var(--bold);
+  line-height: var(--lh-head);
 }
 
 .wf-name a {
@@ -817,25 +829,19 @@ strong,
 
 .wf-also {
   margin-top: 0.2rem;
-  font-size: 0.95rem;
   color: var(--ink-2);
 }
 
 .wf-moved {
   margin-top: 0.3rem;
-  font-size: 0.875rem;
-  font-weight: 600;
+  font-size: var(--size-small);
+  font-weight: var(--bold);
 }
 
 .wf-verdict,
 .wf-do,
 .wf-except {
-  margin-top: 0.5rem;
-}
-
-.wf-do,
-.wf-except {
-  font-size: 0.975rem;
+  margin-top: 0.75rem;
 }
 
 .wf:target .wf-name {
@@ -848,10 +854,10 @@ strong,
 details > summary {
   cursor: pointer;
   width: fit-content;
-  font-size: 0.875rem;
-  font-weight: 600;
   color: var(--ink-2);
   padding: 0.3rem 0;
+  font-size: var(--size-small);
+  font-weight: var(--bold);
 }
 
 details > summary:hover {
@@ -867,8 +873,7 @@ details > summary:hover {
   padding: 0;
   margin: 0.4rem 0 0;
   display: grid;
-  gap: 0.6rem;
-  font-size: 0.95rem;
+  gap: 0.75rem;
 }
 
 .ev {
@@ -883,9 +888,8 @@ details > summary:hover {
 
 .wf-more h4,
 .model h4 {
-  font-size: 0.875rem;
-  font-weight: 700;
   margin-top: 1rem;
+  font-size: var(--size-small);
 }
 
 .dated {
@@ -894,7 +898,7 @@ details > summary:hover {
   margin: 0.35rem 0 0;
   display: grid;
   gap: 0.35rem;
-  font-size: 0.9rem;
+  font-size: var(--size-small);
 }
 
 .dated time {
@@ -906,13 +910,12 @@ details > summary:hover {
 
 .scope {
   margin-top: 1.6rem;
-  font-size: 0.9rem;
   color: var(--ink-2);
+  font-size: var(--size-small);
 }
 
 .toggle-all {
   font: inherit;
-  font-weight: 600;
   color: var(--ink);
   background: none;
   border: 1px solid var(--ink-3);
@@ -920,6 +923,8 @@ details > summary:hover {
   padding: 0.25rem 0.6rem;
   margin-left: 0.4rem;
   cursor: pointer;
+  font-size: var(--size-small);
+  font-weight: var(--bold);
 }
 
 .toggle-all:hover {
@@ -942,7 +947,7 @@ details > summary:hover {
     gap: 0.7rem;
     border-bottom: 0;
     padding: 1.6rem 0 0;
-    font-size: 1rem;
+    font-size: var(--size-text);
   }
 
   .timeline {
@@ -976,7 +981,6 @@ details > summary:hover {
 }
 
 .pick dt {
-  font-size: 0.95rem;
   color: var(--ink-2);
 }
 
@@ -997,7 +1001,7 @@ table {
   border-collapse: collapse;
   width: 100%;
   min-width: 46rem;
-  font-size: 0.875rem;
+  font-size: var(--size-small);
 }
 
 th,
@@ -1010,17 +1014,12 @@ td {
 }
 
 thead th {
-  font-size: 0.8125rem;
-  font-weight: 600;
   color: var(--ink-2);
+  font-weight: var(--bold);
 }
 
 tbody th {
-  font-weight: 650;
-}
-
-tbody th a {
-  text-decoration-color: var(--rule);
+  font-weight: var(--bold);
 }
 
 /* Keep the model's name in view while the levels scroll sideways. */
@@ -1045,16 +1044,15 @@ tbody th {
 
 .rules dt,
 .defs dt {
-  font-weight: 700;
   display: flex;
   align-items: center;
   gap: 0.4rem;
+  font-weight: var(--bold);
 }
 
 .rules dd,
 .defs dd {
   margin: 0.1rem 0 0;
-  font-size: 0.95rem;
 }
 
 .models {
@@ -1068,15 +1066,13 @@ tbody th {
 }
 
 .model h3 {
-  font-size: 1.4rem;
-  font-weight: 720;
-  font-stretch: 104%;
+  font-size: var(--size-name);
 }
 
 .model-meta {
   margin-top: 0.25rem;
-  font-size: 0.875rem;
   color: var(--ink-2);
+  font-size: var(--size-small);
 }
 
 .levels {
@@ -1093,14 +1089,13 @@ tbody th {
 }
 
 .levels dt {
-  font-size: 0.8125rem;
   color: var(--ink-2);
+  font-size: var(--size-small);
 }
 
 .levels dd {
   margin: 0;
-  font-weight: 650;
-  font-size: 0.95rem;
+  font-weight: var(--bold);
 }
 
 .uses {
@@ -1108,11 +1103,9 @@ tbody th {
   padding-left: 1.1rem;
   display: grid;
   gap: 0.4rem;
-  font-size: 0.975rem;
 }
 
 .tip {
-  font-size: 0.975rem;
   margin-top: 0.9rem;
 }
 
@@ -1143,18 +1136,16 @@ tbody th {
   margin: 0.7rem 0 0;
   display: grid;
   gap: 0.7rem;
-  font-size: 0.95rem;
 }
 
 .watchlist a,
 .sourcelist a {
-  font-weight: 600;
+  font-weight: var(--bold);
 }
 
 .cited h3 {
-  font-size: 1.05rem;
-  font-weight: 700;
   margin-top: 1.8rem;
+  font-size: var(--size-name);
 }
 
 .src-note {
@@ -1162,23 +1153,20 @@ tbody th {
 }
 
 .src-count {
-  color: var(--ink-3);
-  font-size: 0.875em;
+  color: var(--ink-2);
   white-space: nowrap;
+  font-size: var(--size-small);
 }
 
 @media (min-width: 46rem) {
   :root {
     --pad: 2rem;
+    --lh-text: 1.6;
   }
 
   .hero,
   .page-head {
     padding-top: 2.6rem;
-  }
-
-  .wf-name {
-    font-size: 1.45rem;
   }
 }
 

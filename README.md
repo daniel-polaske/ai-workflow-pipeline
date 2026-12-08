@@ -19,6 +19,13 @@ or use the arrow keys, and the lines under the glass spread apart while the
 call for the one in focus appears below, with its sources. The lens only moves
 lines on screen: where a workflow sits is still set in `data/workflows.json`.
 
+The type is set for reading and nothing else: one typeface, Atkinson
+Hyperlegible Next, in two weights and six sizes, with nothing under 16px and
+about 70 characters to a line of text. A workflow's stage is shown by color,
+glyph and position, never by the weight or width of its name. The rules are
+written at the top of `src/styles.css`, and `test/type.test.mjs` holds the
+stylesheet to them.
+
 ## Run it
 
 Node 20 or later. Nothing to install.
@@ -44,6 +51,7 @@ data/               the content: everything the site says
   site.json         title, address, maintainer, the automerge switch
 src/                templates, validator, colors, stylesheet, the strip graphic,
                     and the page script that runs the lens on it
+static/fonts/       the typeface, in two files, and its license
 build.mjs           data -> dist/
 scripts/aa-levels.mjs     model levels from Artificial Analysis's free model list
 wrangler.jsonc      tells Cloudflare to serve dist/ as static assets
@@ -259,7 +267,8 @@ Then `npm run format && npm test`.
 ## Credits
 
 - Code: MIT (see `LICENSE`).
-- Typeface: [Archivo](https://github.com/Omnibus-Type/Archivo), SIL Open Font
+- Typeface: [Atkinson Hyperlegible Next](https://github.com/googlefonts/atkinson-hyperlegible-next),
+  made by the Braille Institute for readers with low vision. SIL Open Font
   License (see `static/fonts/OFL.txt`).
 - Model digest: based on data from [Artificial Analysis](https://artificialanalysis.ai/).
 - Everything else: the authors listed in [`data/sources.json`](data/sources.json), who
