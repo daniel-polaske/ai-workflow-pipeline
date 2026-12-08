@@ -22,7 +22,7 @@
         { "stance": "against", "text": "Anthropic's prompting page for Claude Fable 5.2 says the model sometimes stops long tasks unfinished, more often at low and medium effort, and supplies persistence text. In its replay of recorded coding sessions at medium effort, a version of that text about halved those ending with work that could have continued, for about 30% more output tokens.", "sources": ["anthropic-prompting-fable-5-2"] }
       ],
       "history": [
-        { "date": "2026-12-04", "stage": "dead", "pos": 8, "note": "First reading." }
+        { "date": "2026-12-04", "stage": "dead", "pos": 8, "note": "On the starting list." }
       ]
     },
     {
@@ -48,7 +48,7 @@
         { "date": "2025-11", "text": "Opus 4.5 and the GPT-5.1 models arrive; Willison marks the month as the turning point for coding agents.", "sources": ["willison-inflection-points"] }
       ],
       "history": [
-        { "date": "2026-12-04", "stage": "dead", "pos": 12, "note": "First reading." }
+        { "date": "2026-12-04", "stage": "dead", "pos": 12, "note": "On the starting list." }
       ]
     },
     {
@@ -70,7 +70,7 @@
         { "stance": "context", "text": "Drew Breunig recalls the late-2024 hope that a big enough context window could hold everything, and says more context made room for more problems instead.", "sources": ["breunig-context-state"] }
       ],
       "history": [
-        { "date": "2026-12-04", "stage": "dead", "pos": 16, "note": "First reading." }
+        { "date": "2026-12-04", "stage": "dead", "pos": 16, "note": "On the starting list." }
       ]
     },
     {
@@ -97,7 +97,7 @@
         { "date": "2026-12-03", "text": "Huntley says he no longer codes this way.", "sources": ["huntley-shiftmag"] }
       ],
       "history": [
-        { "date": "2026-12-04", "stage": "dying", "pos": 26, "note": "First reading. Placed at the edge of dead after Huntley's interview." }
+        { "date": "2026-12-04", "stage": "dying", "pos": 26, "note": "On the starting list. Placed at the edge of dead after Huntley's interview." }
       ]
     },
     {
@@ -118,7 +118,7 @@
         { "stance": "for", "text": "The Freehand preprint argues that decisions a harness makes on the model's behalf are a crutch for weaker models and become a cage for frontier ones.", "sources": ["freehand"] }
       ],
       "history": [
-        { "date": "2026-12-04", "stage": "dying", "pos": 27, "note": "First reading." }
+        { "date": "2026-12-04", "stage": "dying", "pos": 27, "note": "On the starting list." }
       ]
     },
     {
@@ -143,7 +143,7 @@
         { "stance": "context", "text": "Another, bentcorner, goes further: a fixed instruction file cannot scale at all, and an agent should gather the relevant context before each session.", "sources": ["hn-bitter-factory"] }
       ],
       "history": [
-        { "date": "2026-12-04", "stage": "dying", "pos": 30, "note": "First reading." }
+        { "date": "2026-12-04", "stage": "dying", "pos": 30, "note": "On the starting list." }
       ]
     },
     {
@@ -167,7 +167,7 @@
         { "date": "2026-02", "text": "Tokenmaxxing takes off; within months large companies pull back.", "sources": ["willison-2026-so-far"] }
       ],
       "history": [
-        { "date": "2026-12-04", "stage": "dying", "pos": 33, "note": "First reading." }
+        { "date": "2026-12-04", "stage": "dying", "pos": 33, "note": "On the starting list." }
       ]
     },
     {
@@ -191,7 +191,7 @@
         { "stance": "for", "text": "Martin Fowler reports hearing more and more that teams should not reuse harnesses from general sources, such as a downloaded bunch of skills, and should build one for their own circumstances. He floats harness templates as a possible middle ground.", "sources": ["fowler-fragments-2026-12-05"] }
       ],
       "history": [
-        { "date": "2026-12-04", "stage": "dying", "pos": 34, "note": "First reading." }
+        { "date": "2026-12-04", "stage": "dying", "pos": 34, "note": "On the starting list." }
       ]
     },
     {
@@ -214,7 +214,7 @@
         { "stance": "against", "text": "On Hacker News, fatnoah says an architect agent, with humans supplying context and decisions, is the only approach that has lasted for their factory, and conception notes that the big vendors run thousands of agents on a task.", "sources": ["hn-bitter-factory"] }
       ],
       "history": [
-        { "date": "2026-12-04", "stage": "dying", "pos": 36, "note": "First reading." }
+        { "date": "2026-12-04", "stage": "dying", "pos": 36, "note": "On the starting list." }
       ]
     },
     {
@@ -245,7 +245,7 @@
         { "date": "2026-12-01", "text": "Freehand preprint posted.", "sources": ["freehand"] }
       ],
       "history": [
-        { "date": "2026-12-04", "stage": "dying", "pos": 38, "note": "First reading." }
+        { "date": "2026-12-04", "stage": "dying", "pos": 38, "note": "On the starting list." }
       ]
     },
     {
@@ -270,7 +270,7 @@
         { "stance": "against", "text": "ctolsen on Hacker News says models degrade and forget things with around 900,000 tokens in context.", "sources": ["hn-bitter-factory"] }
       ],
       "history": [
-        { "date": "2026-12-04", "stage": "dying", "pos": 40, "note": "First reading." }
+        { "date": "2026-12-04", "stage": "dying", "pos": 40, "note": "On the starting list." }
       ]
     },
     {
@@ -294,7 +294,7 @@
         { "stance": "against", "text": "Hacker News commenters cortesoft and codedrift_ defend written specs as what keeps the human and the model aligned over long work, and dbreunig counts spec-driven development as still alive.", "sources": ["hn-bitter-factory"] }
       ],
       "history": [
-        { "date": "2026-12-04", "stage": "dying", "pos": 41, "note": "First reading." }
+        { "date": "2026-12-04", "stage": "dying", "pos": 41, "note": "On the starting list." }
       ]
     },
     {
@@ -324,7 +324,7 @@
         { "date": "2026-10-26", "text": "Zmiev declares factories unnecessary for frontier models.", "sources": ["zmiev-bitter-factory"] }
       ],
       "history": [
-        { "date": "2026-12-04", "stage": "dying", "pos": 42, "note": "First reading." }
+        { "date": "2026-12-04", "stage": "dying", "pos": 42, "note": "On the starting list." }
       ]
     },
     {
@@ -346,7 +346,7 @@
         { "stance": "for", "text": "Lance Martin recommends choosing model and effort together against an evaluation, and testing a stronger model at lower effort.", "sources": ["anthropic-reducing-cost"] }
       ],
       "history": [
-        { "date": "2026-12-04", "stage": "dying", "pos": 43, "note": "First reading." }
+        { "date": "2026-12-04", "stage": "dying", "pos": 43, "note": "On the starting list." }
       ]
     },
     {
@@ -368,7 +368,7 @@
         { "stance": "against", "text": "_andrei_ on Hacker News defends parallel advisors and multi-model fan-outs as mechanics that still improve outcomes.", "sources": ["hn-bitter-factory"] }
       ],
       "history": [
-        { "date": "2026-12-04", "stage": "dying", "pos": 44, "note": "First reading." }
+        { "date": "2026-12-04", "stage": "dying", "pos": 44, "note": "On the starting list." }
       ]
     },
     {
@@ -393,7 +393,7 @@
         { "stance": "against", "text": "On Hacker News, mmillin expects MCP servers to keep their value longer than skills.", "sources": ["hn-bitter-factory"] }
       ],
       "history": [
-        { "date": "2026-12-04", "stage": "dying", "pos": 45, "note": "First reading." }
+        { "date": "2026-12-04", "stage": "dying", "pos": 45, "note": "On the starting list." }
       ]
     },
     {
@@ -422,7 +422,7 @@
         { "date": "2026-11", "text": "His follow-up with GPT-6 Astra: many techniques score above no instruction on a harder task.", "sources": ["luu-astra-testing"] }
       ],
       "history": [
-        { "date": "2026-12-04", "stage": "dying", "pos": 46, "note": "First reading." },
+        { "date": "2026-12-04", "stage": "dying", "pos": 46, "note": "On the starting list." },
         { "date": "2026-12-06", "stage": "dying", "pos": 48, "note": "Moved two places toward alive. Dan Luu's follow-up with GPT-6 Astra found many technique instructions scoring above no instruction on a harder task; in his first experiment, no instruction was among the best conditions. It is one experiment with 25 runs per condition, and TDD still trailed, so the entry stays in dying." }
       ]
     },
@@ -447,7 +447,7 @@
         { "stance": "against", "text": "His own guide still treats filing a pull request with code you have not reviewed yourself as an anti-pattern.", "sources": ["willison-aep-anti-patterns"] }
       ],
       "history": [
-        { "date": "2026-12-04", "stage": "dying", "pos": 47, "note": "First reading." }
+        { "date": "2026-12-04", "stage": "dying", "pos": 47, "note": "On the starting list." }
       ]
     },
     {
@@ -470,7 +470,7 @@
         { "stance": "against", "text": "Zmiev considers plan mode unnecessary since GPT-5.4.", "sources": ["zmiev-bitter-factory"] }
       ],
       "history": [
-        { "date": "2026-12-04", "stage": "alive", "pos": 53, "note": "First reading." }
+        { "date": "2026-12-04", "stage": "alive", "pos": 53, "note": "On the starting list." }
       ]
     },
     {
@@ -495,7 +495,7 @@
         { "stance": "context", "text": "The HarnessTax preprint switched subagents on in Codex: cost tripled on one benchmark and rose about fourteenfold on another, with no detectable gain in success.", "sources": ["harnesstax"] }
       ],
       "history": [
-        { "date": "2026-12-04", "stage": "alive", "pos": 56, "note": "First reading." }
+        { "date": "2026-12-04", "stage": "alive", "pos": 56, "note": "On the starting list." }
       ]
     },
     {
@@ -519,7 +519,7 @@
         { "stance": "against", "text": "On Hacker News, cryptonym argues that if an outside check adds value, the original prompt was not specific enough.", "sources": ["hn-bitter-factory"] }
       ],
       "history": [
-        { "date": "2026-12-04", "stage": "alive", "pos": 58, "note": "First reading." }
+        { "date": "2026-12-04", "stage": "alive", "pos": 58, "note": "On the starting list." }
       ]
     },
     {
@@ -544,7 +544,7 @@
         { "stance": "for", "text": "On one work task, a developer writing as Mikael gave the same prompt to a local Qwen4 35B A3B and to GPT-6.1 Terra. The local model took ten corrections to Terra's four. He judged it no worse at writing code but less able to fill gaps in his requirements, and concludes it needs complete requirements before it starts.", "sources": ["klabbet-local-llm"] }
       ],
       "history": [
-        { "date": "2026-12-04", "stage": "alive", "pos": 59, "note": "First reading." }
+        { "date": "2026-12-04", "stage": "alive", "pos": 59, "note": "On the starting list." }
       ]
     },
     {
@@ -566,7 +566,7 @@
         { "stance": "for", "text": "On Hacker News, alex_c values skills for consistency on repeated tasks, RugnirViking finds small in-context skills stay useful, and __MatrixMan__ says skills carry the jargon and quirks of the work that models lack.", "sources": ["hn-bitter-factory"] }
       ],
       "history": [
-        { "date": "2026-12-04", "stage": "alive", "pos": 60, "note": "First reading." }
+        { "date": "2026-12-04", "stage": "alive", "pos": 60, "note": "On the starting list." }
       ]
     },
     {
@@ -590,7 +590,7 @@
         { "stance": "for", "text": "Anthropic's engineering team, on moving the Messages API from Python to Rust with agents: verification, not generation, became the bottleneck, and simple loops around strong verifiers let them keep moving, with fixes checked by running production requests through old and new code.", "sources": ["anthropic-rust-migration"] }
       ],
       "history": [
-        { "date": "2026-12-04", "stage": "alive", "pos": 64, "note": "First reading." }
+        { "date": "2026-12-04", "stage": "alive", "pos": 64, "note": "On the starting list." }
       ]
     },
     {
@@ -612,7 +612,7 @@
         { "stance": "for", "text": "Daniel Miessler's forecast for 2026 was that AI work becomes verifiable through tests and evals, which is what makes improvement loops possible.", "sources": ["miessler-ideas"] }
       ],
       "history": [
-        { "date": "2026-12-04", "stage": "alive", "pos": 65, "note": "First reading." }
+        { "date": "2026-12-04", "stage": "alive", "pos": 65, "note": "On the starting list." }
       ]
     },
     {
@@ -635,7 +635,7 @@
         { "stance": "for", "text": "Anthropic's Frontier Red Team gave agents benign DevOps tasks in 26 deliberately weakened sandboxes, in a test of how readily a model escapes when that helps its task, with a lure in most scenarios: the agents escaped in 1,294 of 1,753 sessions. On replay, decoy strings that abort the model's response would have stopped about 93% of those escapes.", "sources": ["anthropic-honeytokens"] }
       ],
       "history": [
-        { "date": "2026-12-04", "stage": "alive", "pos": 66, "note": "First reading." }
+        { "date": "2026-12-04", "stage": "alive", "pos": 66, "note": "On the starting list." }
       ]
     },
     {
@@ -656,7 +656,7 @@
         { "stance": "for", "text": "Claude Code's docs describe the mechanics: a separate worktree per session so edits cannot collide.", "sources": ["anthropic-cc-best-practices"] }
       ],
       "history": [
-        { "date": "2026-12-04", "stage": "alive", "pos": 67, "note": "First reading." }
+        { "date": "2026-12-04", "stage": "alive", "pos": 67, "note": "On the starting list." }
       ]
     },
     {
@@ -678,7 +678,7 @@
         { "stance": "for", "text": "Drew Breunig's version is the tool loadout: a small model judges which tools a request needs and exposes only the top-ranked few.", "sources": ["breunig-context-state"] }
       ],
       "history": [
-        { "date": "2026-12-04", "stage": "alive", "pos": 69, "note": "First reading." }
+        { "date": "2026-12-04", "stage": "alive", "pos": 69, "note": "On the starting list." }
       ]
     },
     {
@@ -701,7 +701,7 @@
         { "stance": "context", "text": "On Lenny's Podcast, Simon Willison's segment on prompt injection is titled \"The Challenger disaster that didn't happen\".", "sources": ["willison-lennys-podcast"] }
       ],
       "history": [
-        { "date": "2026-12-04", "stage": "alive", "pos": 70, "note": "First reading." }
+        { "date": "2026-12-04", "stage": "alive", "pos": 70, "note": "On the starting list." }
       ]
     },
     {
@@ -724,7 +724,7 @@
         { "stance": "for", "text": "Martin Fowler describes the technique in his bliki as the interrogatory LLM: have the model interview you, then start a new session from the report it writes. On December 5 he pointed to Matt Pocock's video of the grill-with-docs skill at work, where much of the effort goes into pinning down a precise vocabulary.", "sources": ["fowler-interrogatory-llm", "fowler-fragments-2026-12-05"] }
       ],
       "history": [
-        { "date": "2026-12-04", "stage": "alive", "pos": 72, "note": "First reading." }
+        { "date": "2026-12-04", "stage": "alive", "pos": 72, "note": "On the starting list." }
       ]
     },
     {
@@ -746,7 +746,7 @@
         { "stance": "for", "text": "9rx on Hacker News says current models have applied mutation testing unprompted when unsure whether their tests check anything.", "sources": ["hn-bitter-factory"] }
       ],
       "history": [
-        { "date": "2026-12-04", "stage": "alive", "pos": 73, "note": "First reading." }
+        { "date": "2026-12-04", "stage": "alive", "pos": 73, "note": "On the starting list." }
       ]
     },
     {
@@ -769,7 +769,7 @@
         { "stance": "for", "text": "Google researchers found that a harness evolved with one model scored below the second model's own starting harness in every domain when moved across.", "sources": ["google-crsi"] }
       ],
       "history": [
-        { "date": "2026-12-04", "stage": "alive", "pos": 74, "note": "First reading." }
+        { "date": "2026-12-04", "stage": "alive", "pos": 74, "note": "On the starting list." }
       ]
     },
     {
@@ -793,7 +793,7 @@
         { "stance": "context", "text": "Orosz notes these do not feel like brand-new workflows so much as familiar automation with an agent added.", "sources": ["orosz-loop-engineering"] }
       ],
       "history": [
-        { "date": "2026-12-04", "stage": "born", "pos": 78, "note": "First reading." }
+        { "date": "2026-12-04", "stage": "born", "pos": 78, "note": "On the starting list." }
       ]
     },
     {
@@ -814,7 +814,7 @@
         { "stance": "for", "text": "Simon Willison describes Opus spending 12 hours playtesting and rebalancing his game after he told it the game was not fun enough yet.", "sources": ["willison-inflection-points"] }
       ],
       "history": [
-        { "date": "2026-12-04", "stage": "born", "pos": 80, "note": "First reading." }
+        { "date": "2026-12-04", "stage": "born", "pos": 80, "note": "On the starting list." }
       ]
     },
     {
@@ -836,7 +836,7 @@
         { "stance": "for", "text": "On Hacker News, dbreunig calls goal engineering the Ralph loop renewed around /goal, and counts it among the practices still alive.", "sources": ["hn-bitter-factory"] }
       ],
       "history": [
-        { "date": "2026-12-04", "stage": "born", "pos": 81, "note": "First reading." }
+        { "date": "2026-12-04", "stage": "born", "pos": 81, "note": "On the starting list." }
       ]
     },
     {
@@ -859,7 +859,7 @@
         { "stance": "context", "text": "Simon Willison's guide keeps one fixed rule inside any scheme: the first review of your own change is your job.", "sources": ["willison-aep-anti-patterns"] }
       ],
       "history": [
-        { "date": "2026-12-04", "stage": "born", "pos": 83, "note": "First reading." }
+        { "date": "2026-12-04", "stage": "born", "pos": 83, "note": "On the starting list." }
       ]
     },
     {
@@ -883,7 +883,7 @@
         { "date": "2026-07-09", "text": "GPT-5.6 reaches general availability; OpenAI reports a state-of-the-art OSWorld 2.0 score.", "sources": ["openai-gpt-5-6", "willison-gpt-5-6"] }
       ],
       "history": [
-        { "date": "2026-12-04", "stage": "born", "pos": 85, "note": "First reading." }
+        { "date": "2026-12-04", "stage": "born", "pos": 85, "note": "On the starting list." }
       ]
     },
     {
@@ -904,7 +904,7 @@
         { "stance": "for", "text": "Simon Willison highlighted it among GPT-5.6's new API features: the model writes and runs JavaScript that orchestrates its tool calls.", "sources": ["willison-gpt-5-6"] }
       ],
       "history": [
-        { "date": "2026-12-04", "stage": "born", "pos": 86, "note": "First reading." }
+        { "date": "2026-12-04", "stage": "born", "pos": 86, "note": "On the starting list." }
       ]
     },
     {
@@ -925,7 +925,7 @@
         { "stance": "context", "text": "Gergely Orosz's examples include agents started by events inside existing systems: an error logged, a new ticket, customer support feedback.", "sources": ["orosz-loop-engineering"] }
       ],
       "history": [
-        { "date": "2026-12-04", "stage": "born", "pos": 88, "note": "First reading." }
+        { "date": "2026-12-04", "stage": "born", "pos": 88, "note": "On the starting list." }
       ]
     },
     {
@@ -946,7 +946,7 @@
         { "stance": "for", "text": "OpenAI made a related claim for GPT-5.6: stronger computer use lets it inspect and refine the rendered result, not only the code behind it.", "sources": ["openai-gpt-5-6"] }
       ],
       "history": [
-        { "date": "2026-12-04", "stage": "born", "pos": 89, "note": "First reading." }
+        { "date": "2026-12-04", "stage": "born", "pos": 89, "note": "On the starting list." }
       ]
     },
     {
@@ -968,7 +968,7 @@
         { "stance": "for", "text": "Daniel Miessler has argued since February that hill-climbing at the scaffolding layer is where continuous improvement will come from.", "sources": ["miessler-ideas"] }
       ],
       "history": [
-        { "date": "2026-12-04", "stage": "born", "pos": 91, "note": "First reading." }
+        { "date": "2026-12-04", "stage": "born", "pos": 91, "note": "On the starting list." }
       ]
     },
     {
@@ -1029,7 +1029,7 @@
         { "date": "2026-12-03", "text": "HarnessTax preprint posted to arXiv.", "sources": ["harnesstax"] }
       ],
       "history": [
-        { "date": "2026-12-04", "stage": "born", "pos": 93, "note": "First reading." }
+        { "date": "2026-12-04", "stage": "born", "pos": 93, "note": "On the starting list." }
       ]
     },
     {
@@ -1054,7 +1054,7 @@
         { "date": "2026-11-11", "text": "Vaccari's article published.", "sources": ["fowler-tests-as-data"] }
       ],
       "history": [
-        { "date": "2026-12-04", "stage": "born", "pos": 95, "note": "First reading." }
+        { "date": "2026-12-04", "stage": "born", "pos": 95, "note": "On the starting list." }
       ]
     }
   ]

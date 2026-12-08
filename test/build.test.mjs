@@ -8,6 +8,7 @@ import { fileURLToPath } from 'node:url';
 
 import { checkLinks, render } from '../build.mjs';
 import { changeLabel } from '../src/changes.mjs';
+import { STAGE_ACTION } from '../src/color.mjs';
 import { loadData } from '../src/load.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -31,6 +32,17 @@ test('every workflow appears once on the timeline, with a cited verdict', () => 
     assert.match(article, /class="wf-verdict">[\s\S]*?class="cite"/, `${w.id} has no cited verdict`);
     const cites = article.split('class="cite"').length - 1;
     assert.ok(cites >= 1 + w.evidence.length, `${w.id}: every evidence item should carry a citation`);
+  }
+});
+
+test('every entry says what to do before it says why', () => {
+  const html = page('index.html');
+  for (const w of data.workflows.workflows) {
+    const article = html.slice(html.indexOf(`<article class="wf" id="${w.id}"`)).split('</article>')[0];
+    const todo = article.indexOf('<p class="wf-do"><span class="lead">What to do.</span>');
+    const why = article.indexOf('<p class="wf-verdict">');
+    const evidence = article.indexOf('<details class="wf-more">');
+    assert.ok(todo > 0 && todo < why && why < evidence, `${w.id}: what to do, then the call, then the evidence`);
   }
 });
 
@@ -109,8 +121,22 @@ test('every item in the daily log is labelled by what it did', () => {
     assert.ok(xml.includes(`&lt;strong&gt;${changeLabel(item)}.&lt;/strong&gt;`), `the feed lacks "${changeLabel(item)}"`);
   }
   assert.doesNotMatch(xml, /Signal\./);
-  // The log explains the labels a reader will meet.
-  assert.match(log, /which way it points/);
+});
+
+test('a log item about an entry ends with what to do about that entry', () => {
+  const log = page('log/index.html');
+  const home = page('index.html');
+  const byId = new Map(data.workflows.workflows.map((w) => [w.id, w]));
+  const named = data.changelog.entries.flatMap((entry) => entry.items ?? []).filter((item) => item.workflow);
+  assert.ok(named.length > 0);
+  for (const item of named) {
+    const w = byId.get(item.workflow);
+    assert.ok(log.includes(`<span class="chg-entry">${STAGE_ACTION[w.stage]}: <a href="../#${w.id}">`), `the log gives no action for ${w.id}`);
+  }
+  for (const item of (data.changelog.entries[0].items ?? []).filter((item) => item.workflow)) {
+    const w = byId.get(item.workflow);
+    assert.ok(home.includes(`<span class="chg-entry">${STAGE_ACTION[w.stage]}: <a href="#${w.id}">`), `the front page gives no action for ${w.id}`);
+  }
 });
 
 test('with a site address, pages get canonical links and a sitemap', async () => {

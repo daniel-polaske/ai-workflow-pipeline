@@ -220,7 +220,7 @@
     var focus = 100; // where it is centered now, 0 to 100
     var goal = 100; // where it is heading
     var index = order.length - 1; // the workflow in focus
-    var floor = 0; // the room kept for the card: it grows with the longest call shown, and never shrinks
+    var floor = 0; // the room kept for the card: it grows with the longest advice shown, and never shrinks
     var frameId = 0;
     var last = 0;
     var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -335,26 +335,27 @@
       redraw();
     };
 
-    // Fill the card from the workflow's entry in the list below, sources and all.
+    // Fill the card from the workflow's entry in the list below: what to do
+    // about it, sources and all. The reason and the evidence stay in the entry.
     var fill = function () {
       var w = order[index];
       var entry = document.getElementById(w.id);
       var place = index + 1 + ' of ' + order.length;
       var stage = part('.lens-stage');
-      var verdict = part('.lens-verdict');
+      var todo = part('.lens-do');
       part('.lens-count').textContent = place;
       part('.lens-name').textContent = w.name;
       part('.lens-link').setAttribute('href', w.href);
       stage.textContent = '';
-      verdict.textContent = '';
+      todo.textContent = '';
       if (entry) {
         var glyph = entry.querySelector('.wf-node .glyph');
-        var call = entry.querySelector('.wf-verdict');
+        var advice = entry.querySelector('.wf-do');
         var style = window.getComputedStyle(entry);
         if (glyph) stage.appendChild(glyph.cloneNode(true));
-        if (call) {
-          Array.prototype.forEach.call(call.childNodes, function (node) {
-            verdict.appendChild(node.cloneNode(true));
+        if (advice) {
+          Array.prototype.forEach.call(advice.childNodes, function (node) {
+            todo.appendChild(node.cloneNode(true));
           });
         }
         card.style.setProperty('--c0', style.getPropertyValue('--c0'));
@@ -363,7 +364,7 @@
       set(steps[0], 'aria-disabled', String(index === 0));
       set(steps[1], 'aria-disabled', String(index === order.length - 1));
       set(slider, 'aria-valuetext', w.name + ', ' + w.stage + ', ' + place);
-      // Keep room for the longest call shown so far, so the page below does
+      // Keep room for the longest advice shown so far, so the page below does
       // not jump about while the lens moves from one workflow to the next.
       if (box.offsetHeight > floor) {
         floor = box.offsetHeight;

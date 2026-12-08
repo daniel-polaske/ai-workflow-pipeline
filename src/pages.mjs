@@ -8,10 +8,13 @@ import { strip, stripStages } from './strip.mjs';
 import { sourceWhen } from './cite.mjs';
 
 // ---- wording ---------------------------------------------------------------
+//
+// The pages say what to do, and why, with sources. They do not describe how
+// the site is made: that belongs in the repository, not in front of a reader.
 
 export const STAGE_BLURB = {
   dead: 'Frontier models have made these unnecessary. Keeping them costs tokens, time or quality.',
-  dying: 'Still common, but the reason for them is going or gone. Where practitioners disagree, both sides are shown.',
+  dying: 'Still common, but the reason for them is going or gone.',
   alive: 'These earn their place with today’s frontier models.',
   born: 'New and promising, not yet proven. Test on low-risk work first.',
 };
@@ -23,11 +26,12 @@ export const CONFIDENCE_LABEL = {
   early: 'Early signal',
 };
 
+/** What a reader should do with a call at each level of confidence, and why. */
 export const CONFIDENCE_MEANING = {
-  settled: 'Independent sources agree and none of the sources read argues the other way.',
-  likely: 'The evidence points one way, with little or no pushback.',
-  contested: 'Credible people disagree. The entry shows both sides, and the call could move.',
-  early: 'New. One or two sources so far, and little experience outside them.',
+  settled: 'Act on it. Independent sources agree, and none argues the other way.',
+  likely: 'Act on it, and expect refinements. The evidence points one way, with little pushback.',
+  contested: 'Read both sides before you act. Credible people disagree, and the call could move.',
+  early: 'Test it on low-risk work first. One or two sources so far.',
 };
 
 const STANCE_LABEL = { for: 'For', against: 'Against', context: 'Context' };
@@ -119,17 +123,18 @@ export function generatedCss(workflows) {
 
 // ---- timeline page -------------------------------------------------------------
 
+/** One line of the daily log. An item about an entry ends with what to do about that entry today. */
 function changeItem(ctx, item, workflowsById) {
   const w = item.workflow ? workflowsById.get(item.workflow) : null;
   return html`<li class="chg"><span class="lead">${changeLabel(item)}.</span> ${prose(item.text)}${ctx.cite(item.sources)}${
-    w ? html` <span class="chg-entry">Entry: <a href="${ctx.link('/', w.id)}">${prose(w.name)}</a>.</span>` : ''
+    w ? html` <span class="chg-entry">${STAGE_ACTION[w.stage]}: <a href="${ctx.link('/', w.id)}">${prose(w.name)}</a>.</span>` : ''
   }</li>`;
 }
 
-function readingBlock(ctx, entry, workflowsById, { heading = 'h2', id = null } = {}) {
+function readingBlock(ctx, entry, workflowsById, { heading = 'h2', id = null, latest = false } = {}) {
   const open = raw(`<${heading}${id ? ` id="${esc(id)}"` : ''}>`);
   const close = raw(`</${heading}>`);
-  return html`${open}Reading for ${longDate(entry.date)}${close}
+  return html`${open}${latest ? 'Latest: ' : ''}${longDate(entry.date)}${close}
     <p class="reading-summary"><strong>${prose(entry.title)}.</strong> ${prose(entry.summary)}</p>
     ${entry.items?.length ? html`<ul class="changes">${entry.items.map((item) => changeItem(ctx, item, workflowsById))}</ul>` : ''}`;
 }
@@ -160,8 +165,8 @@ function workflowEntry(ctx, w, latestDate) {
     <h3 class="wf-name"><a href="${ctx.link('/', w.id)}">${prose(w.name)}</a></h3>
     ${w.also ? html`<p class="wf-also">${prose(w.also)}</p>` : ''}
     ${moved ? html`<p class="wf-moved">${moved}</p>` : ''}
-    <p class="wf-verdict"><span class="lead">${CONFIDENCE_LABEL[w.confidence]}.</span> ${prose(w.verdict)}${ctx.cite(w.verdictSources)}</p>
     <p class="wf-do"><span class="lead">What to do.</span> ${prose(w.advice)}${ctx.cite(w.adviceSources)}</p>
+    <p class="wf-verdict"><span class="lead">${CONFIDENCE_LABEL[w.confidence]}.</span> ${prose(w.verdict)}${ctx.cite(w.verdictSources)}</p>
     ${w.caveat ? html`<p class="wf-except"><span class="lead">Except.</span> ${prose(w.caveat)}${ctx.cite(w.caveatSources)}</p>` : ''}
     <details class="wf-more">
       <summary>Evidence: ${bits.join(', ')}</summary>
@@ -175,7 +180,7 @@ function workflowEntry(ctx, w, latestDate) {
           : ''
       }
       <h4>Placement</h4>
-      <ol class="dated">${w.history.map((h) => html`<li><time datetime="${h.date}">${shortDate(h.date)}</time> ${STAGE_LABEL[h.stage]}, position ${h.pos} of 100. ${prose(h.note)}</li>`)}</ol>
+      <ol class="dated">${w.history.map((h) => html`<li><time datetime="${h.date}">${shortDate(h.date)}</time> ${STAGE_LABEL[h.stage]}. ${prose(h.note)}</li>`)}</ol>
     </details>
   </article>`;
 }
@@ -185,7 +190,7 @@ function picksBlock(ctx, { heading = 'h2', linkToProfiles = true, byline = true 
   const open = raw(`<${heading}>`);
   const close = raw(`</${heading}>`);
   return html`${open}Which model for which job${close}
-    ${byline ? html`<p class="byline">Based on data from <a href="${m.attribution.url}">${m.attribution.name}</a>, read on ${shortDate(m.asOf)}, ${m.indexVersion}${ctx.cite(m.basisSources)}. These are levels, not their figures: follow the links for the numbers.</p>` : ''}
+    ${byline ? html`<p class="byline">Based on data from <a href="${m.attribution.url}">${m.attribution.name}</a>, read on ${shortDate(m.asOf)}${ctx.cite(m.basisSources)}.</p>` : ''}
     <dl class="picks">
       ${m.picks.map((p) => html`<div class="pick"><dt>${prose(p.job)}</dt><dd><strong>${prose(p.reach)}</strong> ${prose(p.why)}${ctx.cite(p.sources)}</dd></div>`)}
     </dl>
@@ -193,18 +198,19 @@ function picksBlock(ctx, { heading = 'h2', linkToProfiles = true, byline = true 
 }
 
 /**
- * The lens: a slider that magnifies part of the overview strip and shows the
- * call for the workflow in focus. It ships hidden, and src/client.js switches
- * it on, so a page without scripts shows nothing that does not work. The range
- * input is the keyboard and screen-reader control; on screen, the handle drawn
- * on the strip's baseline is what moves. The card is filled from the entry in
- * the list below, so a call and its sources are written in one place only.
+ * The lens: a slider that magnifies part of the overview strip and shows what
+ * to do about the workflow in focus. It ships hidden, and src/client.js
+ * switches it on, so a page without scripts shows nothing that does not work.
+ * The range input is the keyboard and screen-reader control; on screen, the
+ * handle drawn on the strip's baseline is what moves. The card is filled from
+ * the entry in the list below, so the advice and its sources are written in
+ * one place only.
  */
 function lensBlock(ctx, count) {
   const chevron = (d) => raw(`<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="${d}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`);
   return html`<div class="lens" hidden>
         <input class="lens-slider" type="range" min="1" max="${count}" step="1" value="${count}" aria-label="Lens on the timeline. Choose a workflow, from the longest dead to the newest." aria-describedby="lens-hint">
-        <p class="lens-hint" id="lens-hint">Drag the handle along the timeline, or pick any line, to magnify that part and read its call.</p>
+        <p class="lens-hint" id="lens-hint">Each line is a workflow. Drag the handle, or pick a line, to see what to do.</p>
         <div class="lens-card" hidden>
           <div class="lens-bar">
             <button type="button" class="lens-step" data-step="-1" aria-label="Previous workflow">${chevron('M10 3 5 8l5 5')}</button>
@@ -214,8 +220,8 @@ function lensBlock(ctx, count) {
           </div>
           <p class="lens-stage"></p>
           <p class="lens-name"></p>
-          <p class="lens-verdict"></p>
-          <p class="lens-go"><a class="lens-link" href="${ctx.link('/', 'top')}">Read the evidence</a></p>
+          <p class="lens-do"></p>
+          <p class="lens-go"><a class="lens-link" href="${ctx.link('/', 'top')}">See why</a></p>
         </div>
       </div>`;
 }
@@ -231,7 +237,7 @@ export function timelinePage(ctx) {
   const main = html`
     <section class="hero" id="top">
       <h1 class="headline">Which AI workflows are <span class="hw hw-dead">dead</span>, <span class="hw hw-dying">dying</span>, <span class="hw hw-alive">alive</span> and <span class="hw hw-born">being born</span></h1>
-      <p class="lede">A daily reading of which AI engineering workflows frontier models have made unnecessary, which still earn their keep and which are arriving. Every call cites its sources, and the contested ones show both sides.</p>
+      <p class="lede">Stop what is dead, wind down what is dying, keep what is alive and try what is being born.</p>
     </section>
 
     <section class="strip" id="strip">
@@ -242,12 +248,11 @@ export function timelinePage(ctx) {
         <a class="strip-tip" href="${ctx.link('/', 'top')}" hidden></a>
       </div>
       ${lensBlock(ctx, workflows.length)}
-      <p class="strip-note">Each line is one workflow. New ones enter at the right and drift left as models absorb them. Where a workflow sits is a judgment, argued below with sources, not a measurement.</p>
     </section>
 
     <section class="reading" id="today">
-      ${readingBlock(ctx, latest, byId)}
-      <p class="more"><a href="${ctx.link('/log/')}">All daily readings</a></p>
+      ${readingBlock(ctx, latest, byId, { latest: true })}
+      <p class="more"><a href="${ctx.link('/log/')}">The daily log</a></p>
     </section>
 
     <div class="tl-wrap">
@@ -286,18 +291,13 @@ export function timelinePage(ctx) {
 
 // ---- models page ---------------------------------------------------------------
 
-/** One sentence on how fresh the levels are, and by which route they arrived. */
+/** When the levels were read: one date, or two once some levels are refreshed more often than the rest. */
 function refreshLine(m) {
   if (!m.automatedRefresh) return `Read on ${shortDate(m.asOf)}.`;
   const names = (mode) => Object.values(m.scales).filter((scale) => scale.refresh === mode).map((scale) => scale.label.toLowerCase());
   const list = (items) => (items.length > 1 ? `${items.slice(0, -1).join(', ')} and ${items.at(-1)}` : items[0]);
-  return `The ${list(names('api'))} levels come through their API, last on ${shortDate(m.asOf)}. The ${list(names('manual'))} levels are read from their published pages, last on ${shortDate(m.manualAsOf)}.`;
-}
-
-/** Where one scale's levels come from. Said only once the two routes differ. */
-function scaleNote(m, scale) {
-  if (!m.automatedRefresh) return '';
-  return scale.refresh === 'api' ? ' Refreshed through their API.' : ' Read from their published pages.';
+  const often = list(names('api'));
+  return `${often.charAt(0).toUpperCase()}${often.slice(1)} read on ${shortDate(m.asOf)}; ${list(names('manual'))} on ${shortDate(m.manualAsOf)}.`;
 }
 
 function licenseText(model) {
@@ -310,9 +310,8 @@ export function modelsPage(ctx) {
   const main = html`
     <section class="page-head">
       <h1>Model digest</h1>
-      <p class="lede">What each leading model is and is not good for.</p>
-      <p class="byline">Based on data from <a href="${m.attribution.url}">${m.attribution.name}</a>. ${prose(m.note)}</p>
-      <p class="byline">${refreshLine(m)} ${m.indexVersion}${ctx.cite(m.basisSources)}. This digest is an independent reading and does not represent the views or endorsement of ${m.attribution.name}.</p>
+      <p class="lede">What to use each leading model for, and what to avoid. Test on your own tasks before you commit: benchmarks are not your workload.</p>
+      <p class="byline">Based on data from <a href="${m.attribution.url}">${m.attribution.name}</a>. ${refreshLine(m)} ${m.indexVersion}${ctx.cite(m.basisSources)}. ${prose(m.note)} This digest is an independent reading and does not represent their views or endorsement.</p>
     </section>
 
     <section class="digest">
@@ -332,9 +331,9 @@ export function modelsPage(ctx) {
         </table>
       </div>
       <details class="rules">
-        <summary>How the levels are assigned</summary>
+        <summary>What the levels mean</summary>
         <dl>
-          ${scaleKeys.map((k) => html`<div><dt>${m.scales[k].label}</dt><dd>${prose(m.scales[k].basis)}${ctx.cite([m.scales[k].source])}. ${prose(m.scales[k].rule)}${scaleNote(m, m.scales[k])}</dd></div>`)}
+          ${scaleKeys.map((k) => html`<div><dt>${m.scales[k].label}</dt><dd>${prose(m.scales[k].basis)}${ctx.cite([m.scales[k].source])}. ${prose(m.scales[k].rule)}</dd></div>`)}
         </dl>
       </details>
     </section>
@@ -361,7 +360,7 @@ export function modelsPage(ctx) {
     path: '/models/',
     slug: 'models',
     title: 'Model digest',
-    description: `What each leading model is and is not good for, read from ${m.attribution.name} on ${shortDate(m.asOf)}.`,
+    description: `What to use each leading model for and what to avoid, based on data from ${m.attribution.name} read on ${shortDate(m.asOf)}.`,
     main,
   };
 }
@@ -374,15 +373,14 @@ export function logPage(ctx) {
   const main = html`
     <section class="page-head">
       <h1>Daily log</h1>
-      <p class="lede">What changed on the timeline and in the model digest, day by day. A workflow moves only when a source gives a reason, and the reason is recorded here.</p>
-      <p class="byline">A reading that moves nothing still says which way it points: it supports the entry’s call, goes against it, cuts both ways, or only adds context.</p>
+      <p class="lede">What changed each day, and what to do about it.</p>
     </section>
     ${data.changelog.entries.map((entry) => html`<article class="reading" id="d-${entry.date}">${readingBlock(ctx, entry, byId)}</article>`)}`;
   return {
     path: '/log/',
     slug: 'log',
     title: 'Daily log',
-    description: 'What changed on the timeline and in the model digest, day by day.',
+    description: 'What changed each day on the timeline and in the model digest, and what to do about it.',
     main,
   };
 }
@@ -400,7 +398,7 @@ export function sourcesPage(ctx) {
   const main = html`
     <section class="page-head">
       <h1>Sources and method</h1>
-      <p class="lede">How a workflow gets its place on the timeline, where the daily update looks, and every source cited, with a note on why it is worth reading.</p>
+      <p class="lede">Check a call’s sources before you rely on it. This is one reader’s judgment, drafted by an AI agent and reviewed by a person, and it will be wrong sometimes.</p>
     </section>
 
     <section class="method" id="method">
@@ -408,7 +406,7 @@ export function sourcesPage(ctx) {
       <dl class="defs">
         ${STAGES.map((s) => html`<div><dt>${glyph(s)} ${STAGE_LABEL[s]}</dt><dd><strong>${STAGE_ACTION[s]}.</strong> ${STAGE_BLURB[s]}</dd></div>`)}
       </dl>
-      <p>${prose(data.workflows.scope)} Position within a stage is an order, not a measurement: further left is nearer dead, further right is newer.</p>
+      <p>${prose(data.workflows.scope)} Within a stage, further left is nearer dead and further right is newer.</p>
 
       <h2>How sure each call is</h2>
       <dl class="defs">
@@ -417,23 +415,16 @@ export function sourcesPage(ctx) {
 
       <h2>The rules</h2>
       <ol class="rules-list">
-        <li>Every statement cites at least one source. The site will not build if one does not.</li>
-        <li>A call never rests on a community thread alone. Threads are quoted for pushback, by handle.</li>
-        <li>A settled call needs support from at least two independent sites and no evidence against. A contested call has to show the other side.</li>
-        <li>Vendors are cited on how their own products behave, and labeled as vendors. They are not neutral on what to buy.</li>
-        <li>Sources are paraphrased, briefly. Quotations are kept to a few words.</li>
-        <li>A workflow moves only when a source gives a reason. Each move is dated in the entry and in the daily log.</li>
-        <li>What to do is this page’s advice. Where it comes from a source, the source is cited.</li>
+        <li>Every statement cites at least one source. What to do is this site’s advice, cited where it comes from a source.</li>
+        <li>A settled call has support from two independent sites and no evidence against. A contested call shows the other side.</li>
+        <li>Vendors are cited on their own products and labeled as vendors. Threads are cited only for pushback, by handle.</li>
+        <li>A workflow moves only when a source gives a reason, and each move is dated in the daily log.</li>
       </ol>
-
-      <h2>How the daily update runs</h2>
-      <p>Each day an AI agent reads the sources on the watchlist below, checks them against the timeline and proposes any change as a pull request. A person reviews it, and the site republishes when it is merged. The procedure is ${playbook}.</p>
-      <p>The model digest is based on data from ${data.models.attribution.name}. Their figures stay on their site: this one gives levels, assigned by the rules on the <a href="${ctx.link('/models/')}">models page</a>, and links to each model’s page there. It is an independent reading and does not represent their views or endorsement.</p>
-      <p>This is one reader’s judgment, drafted with an AI model and checked by a person. It will be wrong sometimes. The sources are there so you can check.</p>
+      <p>The daily procedure is ${playbook}.</p>
     </section>
 
     <section class="watch" id="watchlist">
-      <h2>Where the daily update looks</h2>
+      <h2>Sources checked daily</h2>
       <ul class="watchlist">
         ${data.watchlist.sources.map((item) => html`<li><a href="${item.url}">${prose(item.name)}</a>. ${prose(item.why)}</li>`)}
       </ul>
@@ -457,7 +448,7 @@ export function sourcesPage(ctx) {
     path: '/sources/',
     slug: 'sources',
     title: 'Sources and method',
-    description: 'How a workflow gets its place on the timeline, where the daily update looks, and every source cited.',
+    description: 'What the stages and confidence labels mean, the rules behind every call, and every source cited.',
     main,
   };
 }
@@ -488,8 +479,8 @@ function footer(ctx) {
   const { site, models, changelog } = ctx.data;
   const repo = site.repository;
   return html`<footer class="site-foot">
-    <p>Drafted each day by an AI agent from the sources cited, then reviewed and merged by ${site.maintainer.url ? html`<a href="${site.maintainer.url}">${site.maintainer.name}</a>` : site.maintainer.name}. Latest reading: ${shortDate(changelog.entries[0].date)}.</p>
-    <p>The model digest is based on data from <a href="${models.attribution.url}">${models.attribution.name}</a>. It is an independent reading: it gives levels, not their figures, and does not represent their views or endorsement.</p>
+    <p>Drafted by an AI agent and reviewed by ${site.maintainer.url ? html`<a href="${site.maintainer.url}">${site.maintainer.name}</a>` : site.maintainer.name}. Updated ${shortDate(changelog.entries[0].date)}.</p>
+    <p>The model digest is an independent reading based on data from <a href="${models.attribution.url}">${models.attribution.name}</a>, and does not represent their views or endorsement.</p>
     <p class="foot-links"><a href="${ctx.link('/sources/')}">Sources and method</a>${ctx.single ? '' : html` <a href="${ctx.asset('feed.xml')}">Feed</a>`}${repo?.public && repo.url ? html` <a href="${repo.url}">Source</a>` : ''}</p>
   </footer>`;
 }

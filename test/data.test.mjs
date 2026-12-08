@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 
 import { stringify } from '../scripts/format-data.mjs';
 import { DATA_FILES, loadData } from '../src/load.mjs';
-import { MAX_QUOTED_WORDS, MAX_STATEMENT_WORDS, siteOf, validate } from '../src/validate.mjs';
+import { MAX_QUOTED_WORDS, MAX_STATEMENT_WORDS, PROCESS_TALK, siteOf, validate } from '../src/validate.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const fresh = async () => structuredClone(await loadData(root));
@@ -22,7 +22,7 @@ const expectError = (data, pattern) => {
 test('the data files pass every rule', async () => {
   const { errors, warnings } = validate(await fresh());
   assert.deepEqual(errors, []);
-  assert.deepEqual(warnings, [], 'every source should be cited somewhere, and every note that names an entry should have a stance');
+  assert.deepEqual(warnings, [], 'every source should be cited somewhere, every note that names an entry should have a stance, and the log should not describe how the site is made');
 });
 
 test('the data files are in the house layout', async () => {
@@ -154,6 +154,42 @@ test('a note left without a stance still publishes, with a warning', async () =>
   delete note.workflow;
   delete note.stance;
   assert.deepEqual(validate(general), { errors: [], warnings: [] });
+});
+
+test('a log entry that describes how the site is made still publishes, with a warning', async () => {
+  const told = [
+    ['summary', 'The whole watchlist was checked. Nothing moved.', /summary: describes how the site is made \("watchlist"\)/],
+    ['summary', 'The model digest was not refreshed and still reads as of December 4.', /summary: describes how the site is made \("not refreshed"\)/],
+    ['title', 'No moves: two posts read today', /title: describes how the site is made \("read today"\)/],
+  ];
+  for (const [field, text, pattern] of told) {
+    const data = await fresh();
+    data.changelog.entries[0][field] = text;
+    const { errors, warnings } = validate(data);
+    assert.deepEqual(errors, [], 'it must not stop the build');
+    assert.equal(warnings.length, 1, text);
+    assert.match(warnings[0], pattern);
+  }
+  const items = [
+    'The page would not open in our reader, so nothing is drawn from it yet.',
+    'Found today, though published in October: a harness took a cheap model from three passes in ten to ten.',
+    'The preprint is now cited in four entries; no positions change.',
+    'An essay which two earlier readings could not reach says local models handle most of his work.',
+  ];
+  for (const text of items) {
+    const data = await fresh();
+    logItems(data)[0].text = text;
+    const { errors, warnings } = validate(data);
+    assert.deepEqual(errors, []);
+    assert.equal(warnings.length, 1, text);
+    assert.match(warnings[0], /items\[0\]: describes how the site is made/);
+  }
+  // What a source found, said plainly, draws no warning, and neither does a correction.
+  const plain = await fresh();
+  logItems(plain)[0].text = 'A preprint found that the harness barely changes the success rate but changes cost a lot.';
+  plain.changelog.entries[0].summary = 'Nothing changes what to do today.';
+  assert.deepEqual(validate(plain), { errors: [], warnings: [] });
+  for (const pattern of PROCESS_TALK) assert.ok(pattern instanceof RegExp && pattern.flags.includes('i'));
 });
 
 test('a change of confidence must name its entry', async () => {

@@ -4,6 +4,7 @@
 // document, it hands over the lens arithmetic on globalThis and stops.
 
 import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
@@ -122,9 +123,9 @@ test('the timeline page ships the lens switched off, and only that page has it',
   assert.match(home, /<p class="lens-hint" id="lens-hint">/);
   assert.match(home, /<div class="lens-card" hidden>/);
   assert.equal(home.split('class="lens-step"').length - 1, 2);
-  for (const part of ['lens-count', 'lens-stage', 'lens-name', 'lens-verdict', 'lens-link', 'lens-close']) assert.ok(home.includes(`class="${part}"`), part);
+  for (const part of ['lens-count', 'lens-stage', 'lens-name', 'lens-do', 'lens-link', 'lens-close']) assert.ok(home.includes(`class="${part}"`), part);
   // the card is filled from the entries, so every line needs an entry to read from,
-  // and each entry needs the parts the page script copies: its glyph and its verdict
+  // and each entry needs the parts the page script copies: its glyph and what to do
   const ticks = [...home.matchAll(/class="strip-tick" href="#([^"]+)"/g)].map((m) => m[1]);
   assert.equal(new Set(ticks).size, count, 'one line per workflow in each drawing');
   for (const id of new Set(ticks)) {
@@ -132,8 +133,11 @@ test('the timeline page ships the lens switched off, and only that page has it',
     assert.ok(at > 0, `no entry for ${id}`);
     const entry = home.slice(at).split('</article>')[0];
     assert.match(entry, /<span class="wf-node"><svg class="glyph /, `${id}: the lens card copies the entry's glyph`);
-    assert.match(entry, /<p class="wf-verdict">/, `${id}: the lens card copies the entry's verdict`);
+    assert.match(entry, /<p class="wf-do"><span class="lead">What to do\.<\/span>/, `${id}: the lens card copies what to do from the entry`);
   }
+  // and the page script reads the part the entries carry
+  const client = await readFile(path.join(root, 'src', 'client.js'), 'utf8');
+  assert.ok(client.includes("entry.querySelector('.wf-do')") && client.includes("part('.lens-do')"));
   for (const file of ['models/index.html', 'log/index.html', 'sources/index.html', '404.html']) {
     assert.ok(!String(site.files.get(file)).includes('class="lens"'), `${file} should not carry the lens`);
   }

@@ -14,10 +14,16 @@ The whole site is built from six JSON files by one script with no
 dependencies. A change to the data is a pull request; merging it publishes the
 site on Cloudflare Workers.
 
+The pages are written for someone deciding what to do. Each entry says what to
+do first, then why, then shows the evidence, and each day's log leads with
+what to do differently. Nothing on the pages describes how the site is made:
+that lives here and in each day's pull request.
+
 The strip at the top of the timeline has a lens. Drag its handle, pick a line,
-or use the arrow keys, and the lines under the glass spread apart while the
-call for the one in focus appears below, with its sources. The lens only moves
-lines on screen: where a workflow sits is still set in `data/workflows.json`.
+or use the arrow keys, and the lines under the glass spread apart while what
+to do about the one in focus appears below, with its sources. The lens only
+moves lines on screen: where a workflow sits is still set in
+`data/workflows.json`.
 
 The type is set for reading and nothing else: one typeface, Atkinson
 Hyperlegible Next, in two weights and six sizes, with nothing under 16px and
@@ -164,9 +170,12 @@ refreshed.
 - every model level comes from its scale, and every use or avoid line is cited;
 - every internal link and anchor on the built pages resolves.
 
-It warns, without stopping the build, when a source is cited nowhere or when a
-note in the daily log names an entry without saying which way it points. The
-site still publishes; `npm test` fails until the warning is dealt with.
+It warns, without stopping the build, when a source is cited nowhere, when a
+note in the daily log names an entry without saying which way it points, or
+when the daily log describes how the site is made (what was checked, what
+would not open, when something was found) where it should say what changed
+for a reader. The site still publishes; `npm test` fails until the warning is
+dealt with.
 
 ## The model digest and Artificial Analysis
 
@@ -306,6 +315,9 @@ page puts under the Commercial plan: ask them first.
   Cuts both ways or Context. A note that bears on no entry is labelled Noted.
 - **Change how sure a call is:** change `confidence`, and add a `confidence`
   item to today's changelog entry saying from what to what, and why.
+- **Word it for a reader:** write `advice` as an instruction someone could
+  follow today. A day's `title` and `summary` in the changelog say what to do
+  differently, or that nothing changes. Leave out how the reading was done.
 
 Then `npm run format && npm test`.
 
