@@ -202,9 +202,10 @@ is no key: you sign in once.
 2. Make sure the scheduled task has the connector. A task carries the
    connectors its session had when the task was made, so a task made before
    step 1 has to be made again, or have the connector added in its settings.
-3. Read "Their terms" below, then set `automatedRefresh` to `true` in
-   `data/models.json` when you want the daily run to write the levels it
-   derives. Until then it only reports.
+3. Leave `automatedRefresh` set to `false` in `data/models.json` unless your
+   plan with them covers publishing what the run derives: see "Their terms"
+   below. While it is `false`, the run reports what would change and writes
+   nothing.
 
 One result from the connector cannot hold a page of the list, so the script
 lays out the calls to make, three for each page, and joins the parts:
@@ -250,21 +251,44 @@ site is not that kind of task.
 
 ### Their terms
 
-Read them yourself; this is a summary, not legal advice.
+Read them yourself; this is a summary, not legal advice. Their
+[plans page](https://artificialanalysis.ai/data-api) makes use of the API
+subject to their website's Terms of Use and to their
+[Data Platform Terms](https://artificialanalysiscdn.com/legal/ProDataPlatformTerms.pdf).
+The points below were read from version 1.1 of those terms, revised August 19,
+2026, and from the plans page in December 2026.
 
-- The free plan allows 100 API requests in each 24-hour window. Through the
-  API a run uses one per page of the list. Through the connector, signed in,
-  a call counts for half a request, and a run makes three per page.
-- Credit is required whenever their API data is displayed or shared. The site
-  does that on every page that shows the digest.
-- Their plans page describes the free key as for internal use, with no
-  redistribution, and sends requests for redistribution rights to their team.
-  This site publishes levels derived from their data, never the data itself.
-  Whether that sits inside the free plan is their call to make, which is why
-  `automatedRefresh` ships switched off. Ask them, or take a paid plan, if you
-  want it in writing.
-- If you want their figures themselves on the page, that is redistribution:
-  ask them first.
+- **Requests.** The free plan allows 100 API requests in each 24-hour window.
+  Through the API a run uses one per page of the list. Through the connector,
+  signed in, a call counts for half a request, and a run makes three per page.
+- **Credit.** Every plan requires it whenever their data is displayed or
+  shared. The site gives it on every page that shows the digest, in the form
+  the terms ask of derived data: "Based on data from Artificial Analysis",
+  with a line saying the digest is an independent reading and not their view
+  or endorsement.
+- **What a free key is for.** Internal use: the data serves your own
+  organization's work and stays inside it. The plans page puts it as
+  "Internal use only; no redistribution."
+- **What any plan may make public, with credit.** Charts, and brief citations
+  of single data points, so long as the citations do not add up to a table or
+  a machine-readable copy.
+- **What takes a Pro or Commercial plan.** Distributing derived data outside
+  your organization. That is the terms' name for work of your own built on
+  their data, such as a summary, a chart or an index, from which none of
+  their individual figures, scores or rankings can be read back. On a plain
+  reading, the levels this site derives are derived data.
+- **Going past a plan.** The terms let them require an upgrade, suspend
+  access or end the license.
+
+So `automatedRefresh` ships switched off, and on a free key it should stay
+off. With it off, the daily run reads the list and tells you, in its closing
+message, how many levels would change. That is internal use: nothing read
+from the API reaches the data files, a pull request or the site. To publish
+the levels the run derives, first take a Pro plan or get their agreement in
+writing, then switch it on.
+
+A table of their figures on the page would be redistribution, which the plans
+page puts under the Commercial plan: ask them first.
 
 ## Editing by hand
 
