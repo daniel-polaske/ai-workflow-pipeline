@@ -270,6 +270,8 @@ Read them yourself; this is a summary, not legal advice.
   way the reading points in `stance`: `for`, `against`, `both` or `context`.
   The log shows that as the item's label: Supports the call, Against the call,
   Cuts both ways or Context. A note that bears on no entry is labelled Noted.
+- **Change how sure a call is:** change `confidence`, and add a `confidence`
+  item to today's changelog entry saying from what to what, and why.
 
 Then `npm run format && npm test`.
 

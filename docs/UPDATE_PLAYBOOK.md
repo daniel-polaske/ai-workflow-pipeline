@@ -121,6 +121,7 @@ you read changes nothing. That is a normal result.
 | --- | --- |
 | New evidence for or against an existing entry | Add an evidence item. Keep an entry to about six items: replace the weakest rather than piling on. If it is worth a line in the log, add a `note` item (see "Notes in the log"). |
 | A reason to move an entry | Change `pos` (and `stage` if it crosses a boundary), add a `history` entry dated today with the reason, and add a `moved` item to the changelog. |
+| A reason to be more or less sure of a call, without moving it | Change `confidence`, and add a `confidence` item to the changelog that names the entry and says from what to what, and why. |
 | A practice not on the timeline yet | Add an entry, usually in `born`, with a first `history` entry, and a `new` item in the changelog. |
 | A dated event in an entry's story | Add a `milestones` item. |
 | A correction to something we got wrong | Fix it and add a `correction` item to the changelog saying what was wrong. |
@@ -170,6 +171,8 @@ stance as the item's label.
   labelled "Noted".
 - The stance records that day's reading. Do not go back and change it when an
   entry later moves or its evidence is replaced.
+- A change of confidence is not a note. It gets a `confidence` item, as the
+  table above says.
 
 Example:
 

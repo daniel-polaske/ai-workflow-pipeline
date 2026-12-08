@@ -6,15 +6,15 @@
 // written: it is not derived from the entry, which may change later.
 
 /** What an item in the daily log can record. */
-export const CHANGE_TYPES = ['moved', 'new', 'retired', 'note', 'model', 'correction'];
+export const CHANGE_TYPES = ['moved', 'new', 'retired', 'confidence', 'note', 'model', 'correction'];
 
 /** The types that are about one entry, and so must name it. */
-export const TYPES_THAT_NAME_AN_ENTRY = ['moved', 'new', 'retired'];
+export const TYPES_THAT_NAME_AN_ENTRY = ['moved', 'new', 'retired', 'confidence'];
 
 /** Which way a note points, relative to the call of the entry it names. */
 export const NOTE_STANCES = ['for', 'against', 'both', 'context'];
 
-const TYPE_LABEL = { moved: 'Moved', new: 'New', retired: 'Retired', model: 'Models', correction: 'Correction' };
+const TYPE_LABEL = { moved: 'Moved', new: 'New', retired: 'Retired', confidence: 'Confidence', model: 'Models', correction: 'Correction' };
 const NOTE_LABEL = { for: 'Supports the call', against: 'Against the call', both: 'Cuts both ways', context: 'Context' };
 
 /** A note with no stance: one that bears on no entry. */

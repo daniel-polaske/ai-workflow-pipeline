@@ -65,6 +65,7 @@ test('a log item is labelled by what it did, and a note by which way it points',
   assert.equal(changeLabel({ type: 'moved' }), 'Moved');
   assert.equal(changeLabel({ type: 'new' }), 'New');
   assert.equal(changeLabel({ type: 'retired' }), 'Retired');
+  assert.equal(changeLabel({ type: 'confidence' }), 'Confidence');
   assert.equal(changeLabel({ type: 'model' }), 'Models');
   assert.equal(changeLabel({ type: 'correction' }), 'Correction');
   assert.equal(changeLabel({ type: 'note', workflow: 'x', stance: 'for' }), 'Supports the call');

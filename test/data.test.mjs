@@ -156,6 +156,22 @@ test('a note left without a stance still publishes, with a warning', async () =>
   assert.deepEqual(validate(general), { errors: [], warnings: [] });
 });
 
+test('a change of confidence must name its entry', async () => {
+  const data = await fresh();
+  const item = firstNoteNaming(data);
+  item.type = 'confidence';
+  delete item.stance;
+  delete item.workflow;
+  expectError(data, /a "confidence" item must name its workflow/);
+
+  // With its entry named, a change of confidence is accepted.
+  const named = await fresh();
+  const note = firstNoteNaming(named);
+  note.type = 'confidence';
+  delete note.stance;
+  assert.deepEqual(errorsOf(named), []);
+});
+
 test('the log runs newest first, one entry a day', async () => {
   const data = await fresh();
   data.changelog.entries.push({ ...structuredClone(data.changelog.entries[0]), date: '2027-01-01' });
