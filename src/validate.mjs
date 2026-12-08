@@ -17,6 +17,27 @@ export const MAX_QUOTED_WORDS = 14;
 /** Longest single statement, in words. Keeps each paraphrase short. */
 export const MAX_STATEMENT_WORDS = 60;
 
+/**
+ * Phrases that describe how the site is made: what was checked, what would
+ * not open, when something was found, how many entries cite a source. The
+ * daily log is for readers, who want to know what changed and what to do
+ * about it. The story of a day's reading belongs in its pull request.
+ */
+export const PROCESS_TALK = [
+  /\bwatchlist\b/i,
+  /\bour reader\b/i,
+  /\breader['’]s (?:stored )?cop(?:y|ies)\b/i,
+  /\b(?:would|could|did) not open\b/i,
+  /\bcould not be (?:opened|reached|read)\b/i,
+  /\bnot refreshed\b/i,
+  /\b(?:read|found|opened) today\b/i,
+  /\b(?:first|second|earlier) readings?\b/i,
+  /\bno positions? changes?\b/i,
+  /\bcited in \w+ entr(?:y|ies)\b/i,
+  /\bnothing is drawn from\b/i,
+  /\bread for pushback\b/i,
+];
+
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
 /** Element ids the pages use for themselves; a workflow id becomes an element id too. */
@@ -268,6 +289,13 @@ export function validate(data) {
   const entries = Array.isArray(data.changelog?.entries) ? data.changelog.entries : [];
   if (!entries.length) err('changelog.json', 'has no entries');
   const entryDates = new Set();
+  // The log tells a reader what changed and what to do about it. Text about
+  // the day's reading itself is only a warning, so the site still publishes.
+  const checkForReaders = (where, text) => {
+    if (!isText(text)) return;
+    const found = PROCESS_TALK.map((pattern) => text.match(pattern)).find(Boolean);
+    if (found) warn(where, `describes how the site is made ("${found[0]}"); say what changed for a reader, and put the rest in the pull request`);
+  };
   entries.forEach((entry, i) => {
     const where = `changelog.json ${entry?.date ?? `[${i}]`}`;
     if (!isFullDate(entry.date)) err(where, 'date must be YYYY-MM-DD');
@@ -275,11 +303,14 @@ export function validate(data) {
     entryDates.add(entry.date);
     if (i > 0 && sortKey(entry.date) >= sortKey(entries[i - 1].date)) err(where, 'entries must run newest first');
     if (!isText(entry.title)) err(where, 'missing title');
+    checkForReaders(`${where} title`, entry.title);
     checkProse(`${where} summary`, entry.summary);
+    checkForReaders(`${where} summary`, entry.summary);
     (entry.items ?? []).forEach((item, k) => {
       const at = `${where} items[${k}]`;
       if (!CHANGE_TYPES.includes(item.type)) err(at, `unknown type "${item.type}"`);
       checkProse(at, item.text);
+      checkForReaders(at, item.text);
       checkSources(at, item.sources);
       if (item.workflow !== undefined && !workflowIds.has(item.workflow)) err(at, `names unknown workflow "${item.workflow}"`);
       if (TYPES_THAT_NAME_AN_ENTRY.includes(item.type) && item.workflow === undefined) err(at, `a "${item.type}" item must name its workflow`);

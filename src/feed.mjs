@@ -1,8 +1,8 @@
-// An Atom feed of the daily readings, so the page can be followed from a reader.
+// An Atom feed of the daily log, so the page can be followed from a reader.
 
 import { changeLabel } from './changes.mjs';
 import { esc } from './html.mjs';
-import { feedTimestamp, longDate } from './dates.mjs';
+import { feedTimestamp } from './dates.mjs';
 import { sourceWhen } from './cite.mjs';
 
 /** Atom XML for the changelog. Uses absolute links when the site has a URL, and URN ids when it does not. */
@@ -31,7 +31,7 @@ export function feed(data, { limit = 30 } = {}) {
     const body = `<p>${esc(entry.summary)}</p>${items ? `<ul>${items}</ul>` : ''}`;
     return [
       '  <entry>',
-      `    <title>${esc(`Reading for ${longDate(entry.date)}: ${entry.title}`)}</title>`,
+      `    <title>${esc(entry.title)}</title>`,
       `    <id>${esc(entryId(entry.date))}</id>`,
       `    <link href="${esc(entryLink(entry.date))}"/>`,
       `    <updated>${feedTimestamp(entry.date)}</updated>`,

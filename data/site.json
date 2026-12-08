@@ -1,7 +1,7 @@
 {
   "title": "AI Workflow Pipeline",
   "tagline": "Which AI workflows are dead, dying, alive and being born",
-  "description": "A daily reading of which AI engineering workflows frontier models have made unnecessary, which still earn their keep and which are arriving, with every call cited. Plus a digest of what each leading model is and is not good for.",
+  "description": "Which AI engineering workflows to stop, wind down, keep and try with frontier models, updated daily with sources. Plus what to use each leading model for, and what to avoid.",
   "url": "",
   "language": "en",
   "maintainer": { "name": "Daniel Polaske", "url": "https://github.com/daniel-polaske" },

@@ -417,12 +417,6 @@ strong,
   line-height: var(--lh-label);
 }
 
-.strip-note {
-  color: var(--ink-2);
-  max-width: var(--measure);
-  font-size: var(--size-small);
-}
-
 /* ---- the lens ---------------------------------------------------------- */
 
 /* A pane of glass over the curve and a handle on the baseline. Both are part
@@ -619,7 +613,7 @@ strong,
   line-height: var(--lh-head);
 }
 
-.lens-verdict {
+.lens-do {
   margin-top: 0.45rem;
 }
 

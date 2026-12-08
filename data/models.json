@@ -4,7 +4,7 @@
   "indexVersion": "Intelligence Index v5.0.2",
   "basisSources": ["aa-methodology", "aa-home"],
   "attribution": { "name": "Artificial Analysis", "url": "https://artificialanalysis.ai/" },
-  "note": "Each model is read at its highest reasoning effort. Their figures stay on their site: follow the links for the numbers. Benchmarks are not your workload, so test on your own tasks before committing.",
+  "note": "Each model is read at its highest reasoning effort.",
   "automatedRefresh": false,
   "scales": {
     "capability": {

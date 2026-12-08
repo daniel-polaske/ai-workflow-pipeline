@@ -14,6 +14,10 @@ npm run levels -- --connector-plan   # the connector calls that fetch the same l
 
 - The content lives in `data/*.json`. The rules it must satisfy are in
   `src/validate.mjs`, and `npm test` enforces them. Fix the data, not the rule.
+- The pages are for a reader deciding what to do. They say what to do first,
+  then why, with sources. Keep anything about how the site is made (what was
+  checked, what would not open, how a page was read) out of `data/` and out
+  of the page templates: it goes in the pull request.
 - The daily reading follows `docs/UPDATE_PLAYBOOK.md` exactly. A daily pull
   request changes files under `data/` only, on a branch named
   `daily/YYYY-MM-DD`.
