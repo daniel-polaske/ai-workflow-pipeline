@@ -22,7 +22,31 @@ import * as pages from './src/pages.mjs';
 import { validate } from './src/validate.mjs';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
-const FONT_FILE = 'archivo-latin-wdth-normal.woff2';
+
+// One typeface for the whole site: Atkinson Hyperlegible Next, a variable font
+// with a weight axis. It comes in two files. A browser fetches the second only
+// for a page that uses a letter outside the first, such as the s in Cieslak
+// written with its accent. The ranges are the ones the files were cut to.
+const FONT_FAMILY = 'Atkinson Hyperlegible Next';
+const FONTS = [
+  {
+    name: 'atkinson-hyperlegible-next-latin',
+    range: 'U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD',
+    preload: true,
+  },
+  {
+    name: 'atkinson-hyperlegible-next-latin-ext',
+    range: 'U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF',
+    preload: false,
+  },
+];
+
+/** The @font-face rules, given the font files and where each can be fetched from. */
+const fontFaces = (fonts, urlOf) =>
+  fonts.map(
+    (font) =>
+      `@font-face {\n  font-family: "${FONT_FAMILY}";\n  src: url("${urlOf(font)}") format("woff2");\n  font-weight: 200 800;\n  font-style: normal;\n  font-display: swap;\n  unicode-range: ${font.range};\n}`,
+  ).join('\n\n');
 
 const PAGES = [
   { render: pages.timelinePage, file: 'index.html', depth: 0 },
@@ -122,11 +146,12 @@ export async function render({ root = ROOT, single = false, siteUrl = process.en
   if (errors.length) return { files: new Map(), errors, warnings, summary };
 
   const { cite, byId } = makeCiter(data.sources.sources);
-  const font = await readFile(path.join(root, 'static', 'fonts', FONT_FILE));
+  const fonts = await Promise.all(FONTS.map(async (font) => ({ ...font, bytes: await readFile(path.join(root, 'static', 'fonts', `${font.name}.woff2`)) })));
   const license = await readFile(path.join(root, 'static', 'fonts', 'OFL.txt'));
   const baseCss = await readFile(path.join(root, 'src', 'styles.css'), 'utf8');
   const js = await readFile(path.join(root, 'src', 'client.js'), 'utf8');
-  const css = (fontUrl) => `${baseCss.replace('__FONT_URL__', fontUrl)}\n/* generated from the data */\n${pages.generatedCss(data.workflows.workflows)}\n`;
+  if (!baseCss.includes('/* __FONT_FACES__ */')) throw new Error('src/styles.css has lost its /* __FONT_FACES__ */ marker');
+  const css = (urlOf) => `${baseCss.replace('/* __FONT_FACES__ */', fontFaces(fonts, urlOf))}\n/* generated from the data */\n${pages.generatedCss(data.workflows.workflows)}\n`;
   const files = new Map();
 
   if (single) {
@@ -137,7 +162,7 @@ export async function render({ root = ROOT, single = false, siteUrl = process.en
       link: makeLinker({ single: true }),
       single: true,
       asset: () => '#page-home',
-      headAssets: raw(`<style>${css(`data:font/woff2;base64,${font.toString('base64')}`)}</style>`),
+      headAssets: raw(`<style>${css((font) => `data:font/woff2;base64,${font.bytes.toString('base64')}`)}</style>`),
       bodyEnd: raw(`<script>${js}</script>`),
     };
     const rendered = PAGES.filter((p) => !p.absolute).map((p) => p.render(ctx));
@@ -145,11 +170,11 @@ export async function render({ root = ROOT, single = false, siteUrl = process.en
     return { files, errors, warnings, summary };
   }
 
-  const fontPath = `fonts/archivo.${hashOf(font)}.woff2`;
-  const siteCss = css(`../${fontPath}`);
+  for (const font of fonts) font.path = `fonts/${font.name}.${hashOf(font.bytes)}.woff2`;
+  const siteCss = css((font) => `../${font.path}`);
   const cssPath = `assets/site.${hashOf(siteCss)}.css`;
   const jsPath = `assets/site.${hashOf(js)}.js`;
-  files.set(fontPath, font);
+  for (const font of fonts) files.set(font.path, font.bytes);
   files.set('fonts/OFL.txt', license);
   files.set(cssPath, siteCss);
   files.set(jsPath, js);
@@ -170,7 +195,7 @@ export async function render({ root = ROOT, single = false, siteUrl = process.en
       asset,
       headAssets: raw(
         [
-          `<link rel="preload" href="${asset(fontPath)}" as="font" type="font/woff2" crossorigin>`,
+          ...fonts.filter((font) => font.preload).map((font) => `<link rel="preload" href="${asset(font.path)}" as="font" type="font/woff2" crossorigin>`),
           `<link rel="stylesheet" href="${asset(cssPath)}">`,
           `<link rel="alternate" type="application/atom+xml" title="${data.site.title}: daily readings" href="${asset('feed.xml')}">`,
           `<link rel="icon" href="${asset('favicon.svg')}" type="image/svg+xml">`,

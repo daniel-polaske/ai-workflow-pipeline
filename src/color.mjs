@@ -8,7 +8,7 @@
 // least 3:1 contrast with the page. "dead" is gray on purpose, so it is the one
 // color that fails a chroma floor; lightness sets it apart from the others.
 // If you change an anchor, check it again. Hue alone never carries a stage
-// here: every mark also has a glyph, a label and a type weight.
+// here: every mark also has a glyph and a label.
 
 export const STAGES = ['dead', 'dying', 'alive', 'born'];
 
@@ -89,29 +89,6 @@ export function stageOf(pos) {
   if (pos < 50) return 'dying';
   if (pos < 75) return 'alive';
   return 'born';
-}
-
-function along(points, pos) {
-  const p = clamp(pos);
-  for (let i = 0; i < points.length - 1; i += 1) {
-    const [x0, y0] = points[i];
-    const [x1, y1] = points[i + 1];
-    if (p >= x0 && p <= x1) return y0 + ((p - x0) / (x1 - x0)) * (y1 - y0);
-  }
-  return points.at(-1)[1];
-}
-
-/**
- * Type weight for a workflow name: strength now, not age. It rises from birth,
- * peaks in mid-life and thins out towards death, so the list reads by mass.
- */
-export function weightAt(pos) {
-  return Math.round(along([[0, 270], [25, 340], [50, 480], [62, 760], [75, 640], [100, 430]], pos));
-}
-
-/** Type width (percent) for a workflow name: narrow when dead, widest in mid-life. */
-export function widthAt(pos) {
-  return Math.round(along([[0, 74], [25, 84], [50, 99], [62, 112], [75, 106], [100, 96]], pos));
 }
 
 /** Height of the lifecycle curve at a position, 0..1: low at birth, cresting in mid-life, long decay. */

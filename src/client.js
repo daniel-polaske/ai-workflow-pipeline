@@ -357,9 +357,7 @@
             verdict.appendChild(node.cloneNode(true));
           });
         }
-        ['--c0', '--wg', '--wd'].forEach(function (key) {
-          card.style.setProperty(key, style.getPropertyValue(key));
-        });
+        card.style.setProperty('--c0', style.getPropertyValue('--c0'));
       }
       stage.appendChild(document.createTextNode(w.stage));
       set(steps[0], 'aria-disabled', String(index === 0));

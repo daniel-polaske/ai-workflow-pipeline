@@ -23,5 +23,10 @@ npm run levels -- --fetch   # report the model levels Artificial Analysis's API 
   Their figures never go into the data files, the changelog or a pull request.
 - The built pages have no inline styles or scripts, so the content security
   policy in `dist/_headers` can stay strict. Keep it that way.
+- The type follows the rules at the top of `src/styles.css`: one typeface, two
+  weights, and sizes and leading taken only from the named variables, with
+  nothing smaller than `--size-small`. `test/type.test.mjs` enforces this. Do
+  not add a one-off size, weight, width or letter-spacing, and do not draw
+  text inside an SVG, where it shrinks with the picture.
 - The site deploys as a Cloudflare Worker with static assets
   (`wrangler.jsonc`). There is no Worker script; do not add one.
