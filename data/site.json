@@ -2,7 +2,7 @@
   "title": "AI Workflow Pipeline",
   "tagline": "Which AI workflows are dead, dying, alive and being born",
   "description": "Which AI engineering workflows to stop, wind down, keep and try with frontier models, updated daily with sources. Plus what to use each leading model for, and what to avoid.",
-  "url": "",
+  "url": "https://ai-workflow-pipeline.moonflower.workers.dev",
   "language": "en",
   "maintainer": { "name": "Daniel Polaske", "url": "https://github.com/daniel-polaske" },
   "repository": { "url": "https://github.com/daniel-polaske/ai-workflow-pipeline", "public": true },

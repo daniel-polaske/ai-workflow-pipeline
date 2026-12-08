@@ -4,6 +4,8 @@ A daily reading of which AI engineering workflows are **dead**, **dying**,
 **alive** and **being born**, with a digest of what each leading model is and
 is not good for. Every statement cites its source inline.
 
+Live at <https://ai-workflow-pipeline.moonflower.workers.dev/>.
+
 It started from Stanislav Zmiev's essay
 [The Bitter Lesson Ate Your AI Factory](https://zmievsa.org/posts/the-bitter-lesson-ate-your-ai-factory/)
 and the [Hacker News thread](https://news.ycombinator.com/item?id=50727922)
