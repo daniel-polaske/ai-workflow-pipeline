@@ -163,6 +163,10 @@ the model digest was not refreshed.
 - every model level comes from its scale, and every use or avoid line is cited;
 - every internal link and anchor on the built pages resolves.
 
+It warns, without stopping the build, when a source is cited nowhere or when a
+note in the daily log names an entry without saying which way it points. The
+site still publishes; `npm test` fails until the warning is dealt with.
+
 ## The model digest and Artificial Analysis
 
 The digest is based on data from
@@ -261,6 +265,13 @@ Read them yourself; this is a summary, not legal advice.
   `id`, and cite every statement. Add its sources to `data/sources.json` first.
 - **Add evidence:** one item, one or two sentences, with its `stance` (`for`,
   `against` or `context`) and `sources`.
+- **Log a reading that moved nothing:** a `note` item in today's changelog
+  entry. If it bears on an entry, name the entry in `workflow` and say which
+  way the reading points in `stance`: `for`, `against`, `both` or `context`.
+  The log shows that as the item's label: Supports the call, Against the call,
+  Cuts both ways or Context. A note that bears on no entry is labelled Noted.
+- **Change how sure a call is:** change `confidence`, and add a `confidence`
+  item to today's changelog entry saying from what to what, and why.
 
 Then `npm run format && npm test`.
 

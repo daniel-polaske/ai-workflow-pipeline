@@ -7,6 +7,7 @@ import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 
 import { checkLinks, render } from '../build.mjs';
+import { changeLabel } from '../src/changes.mjs';
 import { loadData } from '../src/load.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -90,6 +91,26 @@ test('the feed lists every reading', () => {
   assert.equal(xml.split('<entry>').length - 1, Math.min(30, data.changelog.entries.length));
   assert.doesNotMatch(xml, /&(?!amp;|lt;|gt;|quot;|#39;)/, 'unescaped ampersand in the feed');
   assert.ok(xml.includes(`<updated>${data.changelog.entries[0].date}T12:00:00Z</updated>`));
+});
+
+test('every item in the daily log is labelled by what it did', () => {
+  const log = page('log/index.html');
+  const expected = new Map();
+  for (const entry of data.changelog.entries) for (const item of entry.items ?? []) expected.set(changeLabel(item), (expected.get(changeLabel(item)) ?? 0) + 1);
+  const shown = new Map();
+  for (const match of log.matchAll(/<li class="chg"><span class="lead">([^<]+)\.<\/span>/g)) shown.set(match[1], (shown.get(match[1]) ?? 0) + 1);
+  assert.deepEqual([...shown].sort(), [...expected].sort());
+  assert.ok(!shown.has('Signal'));
+  // The front page carries the latest reading under the same labels, and so does the feed.
+  const home = page('index.html');
+  const xml = page('feed.xml');
+  for (const item of data.changelog.entries[0].items ?? []) {
+    assert.ok(home.includes(`<span class="lead">${changeLabel(item)}.</span>`), `the front page lacks "${changeLabel(item)}"`);
+    assert.ok(xml.includes(`&lt;strong&gt;${changeLabel(item)}.&lt;/strong&gt;`), `the feed lacks "${changeLabel(item)}"`);
+  }
+  assert.doesNotMatch(xml, /Signal\./);
+  // The log explains the labels a reader will meet.
+  assert.match(log, /which way it points/);
 });
 
 test('with a site address, pages get canonical links and a sitemap', async () => {
