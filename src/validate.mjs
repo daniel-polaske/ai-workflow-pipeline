@@ -47,6 +47,35 @@ const RESERVED_PREFIXES = ['stage-', 'page-', 'lifecycle-', 'lens-', 'm-', 'd-',
 const isText = (v) => typeof v === 'string' && v.trim().length > 0;
 const words = (s) => s.trim().split(/\s+/).filter(Boolean);
 
+/** Words too common to show that a call names its workflow. */
+const COMMON_WORDS = new Set(
+  'the and for with you your that this into from every each one when only more most than what which does its are has have not but all any can way main use own once first before around inside already actually'.split(' '),
+);
+
+/** The words that carry a name, each cut to a stem so that "loops" matches "loop". */
+function nameStems(text) {
+  return new Set(
+    String(text)
+      .toLowerCase()
+      .split(/[^a-z0-9]+/)
+      .filter((word) => word.length >= 3 && !COMMON_WORDS.has(word))
+      .map((word) => word.slice(0, 4)),
+  );
+}
+
+/**
+ * Whether a call names its workflow: it uses most of the words in the name.
+ * The page shows a call under "What to do", away from the entry's heading, so
+ * "these" and "it" have nothing to point at. The call has to say what it is
+ * about.
+ */
+export function namesWorkflow(name, call) {
+  const wanted = nameStems(name);
+  const found = nameStems(call);
+  const shared = [...wanted].filter((stem) => found.has(stem)).length;
+  return shared >= Math.ceil(wanted.size * 0.6);
+}
+
 /** The registrable part of a host, near enough to tell one publisher from another. */
 export function siteOf(url) {
   try {
@@ -160,6 +189,9 @@ export function validate(data) {
     if (!CONFIDENCE.includes(w.confidence)) err(where, `unknown confidence "${w.confidence}"`);
 
     checkProse(`${where} verdict`, w.verdict);
+    if (isText(w.name) && isText(w.verdict) && !namesWorkflow(w.name, w.verdict)) {
+      warn(`${where} verdict`, `does not name the workflow; say "${w.name}" in it, so that the call makes sense away from its heading`);
+    }
     const verdictSources = checkSources(`${where} verdict`, w.verdictSources);
     if (verdictSources.length && verdictSources.every((s) => s.kind === 'thread')) {
       err(`${where} verdict`, 'rests only on community threads; a call needs a source that shows its work');

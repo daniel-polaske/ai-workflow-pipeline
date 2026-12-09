@@ -212,9 +212,14 @@ Wording rules, which the validator enforces where it can:
 - Say what the evidence is: a preprint, one person's experience, a ten-task
   pilot, a vendor on its own product.
 - No hype and no hedging words. If you are unsure, lower the confidence.
-- `verdict` is the call in one or two sentences. `advice` is what a reader
-  should do about it, written as an instruction they could follow today; cite
-  a source when the advice comes from one. The page shows the advice first.
+- `verdict` is the call in one or two sentences. It names the workflow,
+  because the page shows it under the advice and away from the heading:
+  write "Ralph loops are fading", never "These are fading" or "It is
+  fading". The validator warns when a call leaves out most of the words in
+  the entry's `name`.
+- `advice` is what a reader should do about it, written as an instruction
+  they could follow today; cite a source when the advice comes from one. The
+  page shows the advice first.
 - Nothing in `data/` describes how the site is made: what was checked, what
   would not open, when something was found, how a page was read, how many
   entries cite a source, whether the model digest was refreshed. The

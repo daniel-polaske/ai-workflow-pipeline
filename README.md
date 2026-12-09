@@ -183,11 +183,11 @@ refreshed.
 - every internal link and anchor on the built pages resolves.
 
 It warns, without stopping the build, when a source is cited nowhere, when a
-note in the daily log names an entry without saying which way it points, or
-when the daily log describes how the site is made (what was checked, what
-would not open, when something was found) where it should say what changed
-for a reader. The site still publishes; `npm test` fails until the warning is
-dealt with.
+note in the daily log names an entry without saying which way it points, when
+the daily log describes how the site is made (what was checked, what would
+not open, when something was found) where it should say what changed for a
+reader, or when an entry's call does not name its workflow. The site still
+publishes; `npm test` fails until the warning is dealt with.
 
 ## The model digest and Artificial Analysis
 
@@ -328,8 +328,10 @@ page puts under the Commercial plan: ask them first.
 - **Change how sure a call is:** change `confidence`, and add a `confidence`
   item to today's changelog entry saying from what to what, and why.
 - **Word it for a reader:** write `advice` as an instruction someone could
-  follow today. A day's `title` and `summary` in the changelog say what to do
-  differently, or that nothing changes. Leave out how the reading was done.
+  follow today. Name the workflow in its `verdict`, which is read away from
+  the heading: "Ralph loops are fading", not "These are fading". A day's
+  `title` and `summary` in the changelog say what to do differently, or that
+  nothing changes. Leave out how the reading was done.
 
 Then `npm run format && npm test`.
 
