@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 
 import { stringify } from '../scripts/format-data.mjs';
 import { DATA_FILES, loadData } from '../src/load.mjs';
-import { MAX_QUOTED_WORDS, MAX_STATEMENT_WORDS, PROCESS_TALK, siteOf, validate } from '../src/validate.mjs';
+import { MAX_QUOTED_WORDS, MAX_STATEMENT_WORDS, PROCESS_TALK, namesWorkflow, siteOf, validate } from '../src/validate.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const fresh = async () => structuredClone(await loadData(root));
@@ -22,7 +22,7 @@ const expectError = (data, pattern) => {
 test('the data files pass every rule', async () => {
   const { errors, warnings } = validate(await fresh());
   assert.deepEqual(errors, []);
-  assert.deepEqual(warnings, [], 'every source should be cited somewhere, every note that names an entry should have a stance, and the log should not describe how the site is made');
+  assert.deepEqual(warnings, [], 'every source should be cited somewhere, every note that names an entry should have a stance, the log should not describe how the site is made, and every call should name its workflow');
 });
 
 test('the data files are in the house layout', async () => {
@@ -192,6 +192,66 @@ test('a log entry that describes how the site is made still publishes, with a wa
   plain.changelog.entries[0].summary = 'Nothing changes what to do today.';
   assert.deepEqual(validate(plain), { errors: [], warnings: [] });
   for (const pattern of PROCESS_TALK) assert.ok(pattern instanceof RegExp && pattern.flags.includes('i'));
+});
+
+test('a call that does not name its workflow still publishes, with a warning', async () => {
+  const data = await fresh();
+  const w = data.workflows.workflows[0];
+  w.verdict = '[[Its creator]] has moved on, and the useful part has been absorbed elsewhere.';
+  const { errors, warnings } = validate(data);
+  assert.deepEqual(errors, [], 'it must not stop the build');
+  assert.equal(warnings.length, 2);
+  assert.match(warnings[0], /verdict: does not name the workflow/);
+  assert.ok(warnings[0].includes(`"${w.name}"`), 'the warning says which name to use');
+  assert.match(warnings[1], /verdict: marks "Its creator", which is not the workflow's name/);
+});
+
+test('every call marks its workflow, once, for the page to highlight', async () => {
+  const marked = /\[\[(.+?)\]\]/g;
+  const clean = await fresh();
+  for (const w of clean.workflows.workflows) {
+    assert.equal([...w.verdict.matchAll(marked)].length, 1, `${w.id}: one phrase in double square brackets`);
+    for (const field of ['name', 'also', 'advice', 'caveat']) assert.ok(!/\[\[|\]\]/.test(w[field] ?? ''), `${w.id} ${field}: no brackets outside the call`);
+  }
+
+  // No mark, or more than one: the page still builds, and the tests say so.
+  const none = await fresh();
+  const first = none.workflows.workflows[0];
+  first.verdict = first.verdict.replace(marked, '$1');
+  let result = validate(none);
+  assert.deepEqual(result.errors, []);
+  assert.equal(result.warnings.length, 1);
+  assert.match(result.warnings[0], /verdict: marks 0 phrases; put double square brackets around the workflow's name, once/);
+
+  const two = await fresh();
+  two.workflows.workflows[0].verdict += ' [[Again]] it is marked.';
+  result = validate(two);
+  assert.deepEqual(result.errors, []);
+  assert.match(result.warnings.join('\n'), /verdict: marks 2 phrases/);
+
+  // Brackets that do not pair up, or that turn up outside a call, are mistakes the page would show.
+  const open = await fresh();
+  open.workflows.workflows[0].verdict = open.workflows.workflows[0].verdict.replace(']]', '');
+  expectError(open, /verdict: has unmatched double square brackets/);
+
+  const elsewhere = await fresh();
+  elsewhere.workflows.workflows[0].advice = `[[Marked]] ${elsewhere.workflows.workflows[0].advice}`;
+  expectError(elsewhere, /advice: has double square brackets; they mark the workflow in a call/);
+
+  const inLog = await fresh();
+  logItems(inLog)[0].text = `[[Marked]] ${logItems(inLog)[0].text}`;
+  expectError(inLog, /has double square brackets/);
+});
+
+test('a call names its workflow when it uses most of the words in the name', () => {
+  assert.ok(namesWorkflow('Ralph loops', 'The creator of the Ralph loop has moved on.'));
+  assert.ok(!namesWorkflow('Ralph loops', 'Its creator has moved on.'));
+  assert.ok(!namesWorkflow('Ralph loops', 'The loop grew up into ordinary automation.'), 'one word of two is not the name');
+  assert.ok(namesWorkflow('Prompt incantations', 'Reasoning models made prompt incantations unnecessary.'));
+  assert.ok(!namesWorkflow('Prompt incantations', 'Reasoning models made these unnecessary.'));
+  assert.ok(namesWorkflow('A fresh-context or cross-model reviewer', 'A fresh-context reviewer keeps finding real problems.'), 'a short form that keeps most of the name will do');
+  assert.ok(namesWorkflow('Minimal "decide-less" harnesses', 'Minimal decide-less harnesses hold their own.'), 'quotation marks and plurals do not matter');
+  assert.ok(!namesWorkflow('Programmatic tool calling', 'Cuts round trips and keeps intermediate data out of context.'));
 });
 
 test('a change of confidence must name its entry', async () => {

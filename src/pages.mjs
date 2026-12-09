@@ -1,6 +1,6 @@
 // Page templates. Everything here is a pure function of the data.
 
-import { html, raw, esc, prose } from './html.mjs';
+import { html, raw, esc, prose, markedProse } from './html.mjs';
 import { changeLabel } from './changes.mjs';
 import { STAGES, STAGE_LABEL, STAGE_ACTION, STAGE_RANGE, colorAt, gradientStops, stageColor } from './color.mjs';
 import { longDate, shortDate, sortKey } from './dates.mjs';
@@ -167,7 +167,7 @@ function workflowEntry(ctx, w, latestDate) {
     ${w.also ? html`<p class="wf-also">${prose(w.also)}</p>` : ''}
     ${moved ? html`<p class="wf-moved">${moved}</p>` : ''}
     <p class="wf-do"><span class="lead">What to do.</span> ${prose(w.advice)}${ctx.cite(w.adviceSources)}</p>
-    <p class="wf-verdict"><span class="lead">${CONFIDENCE_LABEL[w.confidence]}.</span> ${prose(w.verdict)}${ctx.cite(w.verdictSources)}</p>
+    <p class="wf-verdict"><span class="lead">${CONFIDENCE_LABEL[w.confidence]}.</span> ${markedProse(w.verdict)}${ctx.cite(w.verdictSources)}</p>
     ${w.caveat ? html`<p class="wf-except"><span class="lead">Except.</span> ${prose(w.caveat)}${ctx.cite(w.caveatSources)}</p>` : ''}
     <details class="wf-more">
       <summary>Evidence: ${bits.join(', ')}</summary>
@@ -486,7 +486,7 @@ export function startPage(ctx) {
       <p>Open any entry on the timeline and read it from the top:</p>
       <ol class="rules-list">
         <li><strong>What to do.</strong> The action to take. If you read one line, read this one.</li>
-        <li><strong>The call.</strong> Why, in a sentence or two. It opens with how sure the call is.</li>
+        <li><strong>The call.</strong> Why, in a sentence or two. It opens with how sure the call is, and the highlighted words are the workflow it is about.</li>
         <li><strong>Except.</strong> When the advice does not apply. Check whether that is you.</li>
         <li><strong>Evidence.</strong> The sources for and against, each one linked. Open it before a change that is hard to undo.</li>
       </ol>

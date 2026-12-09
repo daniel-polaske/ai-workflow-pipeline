@@ -18,8 +18,10 @@ site on Cloudflare Workers.
 
 The pages are written for someone deciding what to do. Each entry says what to
 do first, then why, then shows the evidence, and each day's log leads with
-what to do differently. Nothing on the pages describes how a day's reading was
-done: that lives here and in each day's pull request.
+what to do differently. In the line that says why, the workflow's name is
+washed in the entry's color so that it can be found at a glance; bold is kept
+for the label that opens a line. Nothing on the pages describes how a day's
+reading was done: that lives here and in each day's pull request.
 
 Explanation has one home: the **Start here** page, written for a newcomer. It
 says what the site is for, how to read an entry, how to act on what it says,
@@ -183,11 +185,12 @@ refreshed.
 - every internal link and anchor on the built pages resolves.
 
 It warns, without stopping the build, when a source is cited nowhere, when a
-note in the daily log names an entry without saying which way it points, or
-when the daily log describes how the site is made (what was checked, what
-would not open, when something was found) where it should say what changed
-for a reader. The site still publishes; `npm test` fails until the warning is
-dealt with.
+note in the daily log names an entry without saying which way it points, when
+the daily log describes how the site is made (what was checked, what would
+not open, when something was found) where it should say what changed for a
+reader, or when an entry's call does not name its workflow or does not mark
+that name for the page to highlight. The site still publishes; `npm test`
+fails until the warning is dealt with.
 
 ## The model digest and Artificial Analysis
 
@@ -328,8 +331,11 @@ page puts under the Commercial plan: ask them first.
 - **Change how sure a call is:** change `confidence`, and add a `confidence`
   item to today's changelog entry saying from what to what, and why.
 - **Word it for a reader:** write `advice` as an instruction someone could
-  follow today. A day's `title` and `summary` in the changelog say what to do
-  differently, or that nothing changes. Leave out how the reading was done.
+  follow today. Name the workflow in its `verdict`, which is read away from
+  the heading, and put the name in double square brackets so the page can
+  highlight it: `[[Ralph loops]] are fading`, not "These are fading". A day's
+  `title` and `summary` in the changelog say what to do differently, or that
+  nothing changes. Leave out how the reading was done.
 
 Then `npm run format && npm test`.
 

@@ -5,7 +5,7 @@ import { CHANGE_TYPES, NOTE_STANCES, changeLabel } from '../src/changes.mjs';
 import { makeCiter } from '../src/cite.mjs';
 import { STAGES, STAGE_RANGE, colorAt, gradientStops, stageColor, stageOf, vitalityAt } from '../src/color.mjs';
 import { feedTimestamp, isDate, isFullDate, longDate, parseDate, shortDate, sortKey } from '../src/dates.mjs';
-import { esc, html, prose, raw, typo } from '../src/html.mjs';
+import { esc, html, markedProse, prose, raw, typo } from '../src/html.mjs';
 import { strip, stripStages } from '../src/strip.mjs';
 
 test('dates parse at three precisions and reject impossible ones', () => {
@@ -30,6 +30,14 @@ test('dates format for readers', () => {
 test('templates escape by default', () => {
   assert.equal(esc('<a href="x">&</a>'), '&lt;a href=&quot;x&quot;&gt;&amp;&lt;/a&gt;');
   assert.equal(String(html`<p>${'<b>'}${raw('<i>ok</i>')}${[html`<u>${'&'}</u>`, 'x']}${null}${false}</p>`), '<p>&lt;b&gt;<i>ok</i><u>&amp;</u>x</p>');
+});
+
+test('a phrase in double square brackets is highlighted, and everything is still escaped', () => {
+  assert.equal(String(markedProse('The creator of the [[Ralph loop]] has moved on.')), 'The creator of the <mark>Ralph loop</mark> has moved on.');
+  assert.equal(String(markedProse('[[Tests & data]] are <fine>')), '<mark>Tests &amp; data</mark> are &lt;fine&gt;');
+  assert.equal(String(markedProse("[[Last year's \"factories\"]] constrain this year's.")), '<mark>Last year’s “factories”</mark> constrain this year’s.');
+  assert.equal(String(markedProse('No mark here.')), 'No mark here.');
+  assert.equal(String(prose('[[Left alone]] outside a call')), '[[Left alone]] outside a call');
 });
 
 test('prose gets typographic quotes', () => {

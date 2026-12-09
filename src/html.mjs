@@ -53,3 +53,9 @@ export function typo(text) {
 
 /** Escaped prose with typographic punctuation. */
 export const prose = (text) => raw(esc(typo(text)));
+
+/** How the data marks a phrase for the page to highlight: [[double square brackets]]. */
+export const MARKED = /\[\[(.+?)\]\]/g;
+
+/** Escaped prose in which a phrase in [[double square brackets]] is wrapped in <mark>. */
+export const markedProse = (text) => raw(esc(typo(text)).replace(MARKED, '<mark>$1</mark>'));

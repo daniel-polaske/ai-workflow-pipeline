@@ -4,6 +4,7 @@
 //   2. a call marked "contested" shows the other side, and "settled" has independent backing;
 //   3. the page paraphrases its sources: no long quotations, no long retellings.
 
+import { MARKED } from './html.mjs';
 import { CHANGE_TYPES, NOTE_STANCES, NOTE_LABEL_WITHOUT_STANCE, TYPES_THAT_NAME_AN_ENTRY } from './changes.mjs';
 import { STAGES, stageOf } from './color.mjs';
 import { isDate, isFullDate, sortKey } from './dates.mjs';
@@ -46,6 +47,41 @@ const RESERVED_PREFIXES = ['stage-', 'page-', 'lifecycle-', 'lens-', 'm-', 'd-',
 
 const isText = (v) => typeof v === 'string' && v.trim().length > 0;
 const words = (s) => s.trim().split(/\s+/).filter(Boolean);
+
+/** Words too common to show that a call names its workflow. */
+const COMMON_WORDS = new Set(
+  'the and for with you your that this into from every each one when only more most than what which does its are has have not but all any can way main use own once first before around inside already actually'.split(' '),
+);
+
+/** The words that carry a name, each cut to a stem so that "loops" matches "loop". */
+function nameStems(text) {
+  return new Set(
+    String(text)
+      .toLowerCase()
+      .split(/[^a-z0-9]+/)
+      .filter((word) => word.length >= 3 && !COMMON_WORDS.has(word))
+      .map((word) => word.slice(0, 4)),
+  );
+}
+
+/**
+ * Whether a call names its workflow: it uses most of the words in the name.
+ * The page shows a call under "What to do", away from the entry's heading, so
+ * "these" and "it" have nothing to point at. The call has to say what it is
+ * about.
+ */
+export function namesWorkflow(name, call) {
+  const wanted = nameStems(name);
+  const found = nameStems(call);
+  const shared = [...wanted].filter((stem) => found.has(stem)).length;
+  return shared >= Math.ceil(wanted.size * 0.6);
+}
+
+/** Whether a phrase uses at least one of the words in a name. */
+function sharesWord(name, phrase) {
+  const found = nameStems(phrase);
+  return [...nameStems(name)].some((stem) => found.has(stem));
+}
 
 /** The registrable part of a host, near enough to tell one publisher from another. */
 export function siteOf(url) {
@@ -119,11 +155,12 @@ export function validate(data) {
   };
 
   /** Check a statement's wording: present, short, and free of long quotations. */
-  const checkProse = (where, text, { optional = false } = {}) => {
+  const checkProse = (where, text, { optional = false, marks = false } = {}) => {
     if (!isText(text)) {
       if (!optional) err(where, 'is empty');
       return;
     }
+    if (!marks && /\[\[|\]\]/.test(text)) err(where, 'has double square brackets; they mark the workflow in a call and belong only in a verdict');
     if (words(text).length > MAX_STATEMENT_WORDS) {
       err(where, `runs to ${words(text).length} words; keep statements to ${MAX_STATEMENT_WORDS} or fewer`);
     }
@@ -159,7 +196,22 @@ export function validate(data) {
     }
     if (!CONFIDENCE.includes(w.confidence)) err(where, `unknown confidence "${w.confidence}"`);
 
-    checkProse(`${where} verdict`, w.verdict);
+    checkProse(`${where} verdict`, w.verdict, { marks: true });
+    if (isText(w.name) && isText(w.verdict)) {
+      const at = `${where} verdict`;
+      if (!namesWorkflow(w.name, w.verdict)) {
+        warn(at, `does not name the workflow; say "${w.name}" in it, so that the call makes sense away from its heading`);
+      }
+      // The page highlights the workflow's name inside its call. The data says where it is.
+      const marked = [...w.verdict.matchAll(MARKED)].map((match) => match[1]);
+      const brackets = (w.verdict.match(/\[\[|\]\]/g) ?? []).length;
+      if (brackets !== marked.length * 2) err(at, 'has unmatched double square brackets');
+      else if (marked.length !== 1) {
+        warn(at, `marks ${marked.length} phrases; put double square brackets around the workflow's name, once, as in "[[Ralph loops]] are fading"`);
+      } else if (!sharesWord(w.name, marked[0])) {
+        warn(at, `marks "${marked[0]}", which is not the workflow's name; mark the words that name "${w.name}"`);
+      }
+    }
     const verdictSources = checkSources(`${where} verdict`, w.verdictSources);
     if (verdictSources.length && verdictSources.every((s) => s.kind === 'thread')) {
       err(`${where} verdict`, 'rests only on community threads; a call needs a source that shows its work');
