@@ -50,6 +50,7 @@ const fontFaces = (fonts, urlOf) =>
 
 const PAGES = [
   { render: pages.timelinePage, file: 'index.html', depth: 0 },
+  { render: pages.startPage, file: 'start/index.html', depth: 1 },
   { render: pages.modelsPage, file: 'models/index.html', depth: 1 },
   { render: pages.logPage, file: 'log/index.html', depth: 1 },
   { render: pages.sourcesPage, file: 'sources/index.html', depth: 1 },
