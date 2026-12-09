@@ -313,7 +313,8 @@
       "evidence": [
         { "stance": "for", "text": "Zmiev argues factories needlessly constrain frontier models and that Opus 5.5 made them unnecessary.", "sources": ["zmiev-bitter-factory"] },
         { "stance": "for", "text": "Thoughtworks says one agent is enough for an unattended overnight build, without a swarm of coding agents.", "sources": ["tw-unattended-overnight-builds"] },
-        { "stance": "context", "text": "Simon Willison records StrongDM's Software Factory, whose two rules were that humans neither write nor review code, and says the review question stayed a huge topic for much of the year.", "sources": ["willison-2026-so-far"] },
+        { "stance": "for", "text": "Dex Horthy, the engineer who coined \"context engineering\", spent much of a year trying to build a dark factory, Gergely Orosz reports from a July episode of his podcast. It worked for a few months, until the codebase grew too complex to understand and bugs could not be fixed, and he threw it away.", "sources": ["orosz-software-factory"] },
+        { "stance": "context", "text": "Gergely Orosz calls software factory 2026's software engineering phrase of the year, though nobody is building fully autonomous ones. Looking closely at what OpenAI, Ramp, Stripe, Uber and others have built, he found superior tooling and more automation: improved developer tooling, impressive in itself, which leaves developers much more code to review.", "sources": ["orosz-software-factory"] },
         { "stance": "context", "text": "Chris Ford, quoted by Martin Fowler, says most of what he reads about scaling agentic engineering involves generic software factories, while teams that reach substantial autonomous development usually run sophisticated harnesses specific to their problem. His advice: turn the qualities you care about into feedback an agent can read.", "sources": ["fowler-fragments-2026-12-05"] },
         { "stance": "against", "text": "On Hacker News, janee, six months into building a browser with agents, says long-horizon work still needs a custom harness, and colek42 that a factory's real value is verification, trust and provenance.", "sources": ["hn-bitter-factory"] },
         { "stance": "against", "text": "In a Hacker News thread titled \"After a year of tinkering, my factory is finally running smoothly\", on a post by Steve Yegge, theptip answers the charge that factories are waterfall by calling them dynamic and just-in-time, and nl says a factory is better described as an automated Kanban board.", "sources": ["hn-yegge-factory"] }
@@ -321,6 +322,7 @@
       "milestones": [
         { "date": "2026-01-23", "text": "Dan Shapiro names the Dark Factory: the fifth of his five levels, a black box that turns specs into software.", "sources": ["shapiro-five-levels"] },
         { "date": "2026-02", "text": "StrongDM describes its Software Factory.", "sources": ["willison-2026-so-far"] },
+        { "date": "2026-07", "text": "Dex Horthy tells The Pragmatic Engineer's podcast about the dark factory he tried to build and threw away.", "sources": ["orosz-software-factory"] },
         { "date": "2026-10-26", "text": "Zmiev declares factories unnecessary for frontier models.", "sources": ["zmiev-bitter-factory"] }
       ],
       "history": [
@@ -343,7 +345,8 @@
       "evidence": [
         { "stance": "for", "text": "Thoughtworks puts blanket frontier model usage under Caution and says routine work like exploration, simple edits and summarizing is often better handled by smaller or open-weight models.", "sources": ["tw-blanket-frontier-model-usage"] },
         { "stance": "for", "text": "On Artificial Analysis's leaderboard the top-ranked model costs more than a hundred times as much per benchmark task as the cheapest model profiled in the digest.", "sources": ["aa-leaderboard"] },
-        { "stance": "for", "text": "Lance Martin recommends choosing model and effort together against an evaluation, and testing a stronger model at lower effort.", "sources": ["anthropic-reducing-cost"] }
+        { "stance": "for", "text": "Lance Martin recommends choosing model and effort together against an evaluation, and testing a stronger model at lower effort.", "sources": ["anthropic-reducing-cost"] },
+        { "stance": "for", "text": "GitHub's Copilot Fusion chooses the models, workflow and reasoning effort for every turn of a coding task, and most turns go to a single model. GitHub reports its top setting first on Terminal-Bench 4.1, ahead of Claude Code running Opus 5.5 or Fable 5.2 at maximum effort, at under half the evaluation cost.", "sources": ["github-copilot-fusion"] }
       ],
       "history": [
         { "date": "2026-12-04", "stage": "dying", "pos": 43, "note": "On the starting list." }
@@ -354,21 +357,26 @@
       "name": "Cheap model does the work, expensive model decides",
       "also": "",
       "stage": "dying",
-      "pos": 44,
+      "pos": 46,
       "confidence": "contested",
-      "verdict": "The arrangement assumed the strong model was too costly to do the work itself. Per task, that is often no longer true.",
-      "verdictSources": ["zmiev-bitter-factory", "aa-leaderboard"],
-      "advice": "Try the strong model at a lower effort setting before building a two-tier pipeline.",
+      "verdict": "The arrangement assumed the strong model was too costly to do the work itself. Per task, that is often no longer true, though GitHub now ships a version of it inside a router and reports the router's top setting first on two overlapping coding-agent leaderboards at lower cost.",
+      "verdictSources": ["zmiev-bitter-factory", "aa-leaderboard", "github-copilot-fusion"],
+      "advice": "Try the strong model at a lower effort setting before building a two-tier pipeline. If your tool ships a router, compare the two on a few tasks of your own.",
       "adviceSources": ["anthropic-reducing-cost"],
       "caveat": "",
       "caveatSources": [],
       "evidence": [
         { "stance": "for", "text": "Zmiev says these reviewer set-ups, which caught on as a way around Fable's cost, stopped paying off for frontier work with Opus 5.5.", "sources": ["zmiev-bitter-factory"] },
         { "stance": "for", "text": "Artificial Analysis measures Claude Sonnet 5.5 at maximum effort costing about as much per task as Opus 5.5 while scoring lower.", "sources": ["aa-leaderboard"] },
-        { "stance": "against", "text": "_andrei_ on Hacker News defends parallel advisors and multi-model fan-outs as mechanics that still improve outcomes.", "sources": ["hn-bitter-factory"] }
+        { "stance": "against", "text": "_andrei_ on Hacker News defends parallel advisors and multi-model fan-outs as mechanics that still improve outcomes.", "sources": ["hn-bitter-factory"] },
+        { "stance": "against", "text": "GitHub's Copilot Fusion, generally available on all Copilot plans, ships a version of the arrangement inside a router. In its cascade an efficient model attempts the task, a read-only judge scores the result from 1 to 5, and a score below 3 sends the work to a stronger model to repair.", "sources": ["github-copilot-fusion"] },
+        { "stance": "against", "text": "GitHub reports Fusion's top setting first on Terminal-Bench 4.1, 5.4 points ahead of Claude Code on Opus 5.5 or Fable 5.2 at maximum effort, at under half the evaluation cost. It also reports it first of 17 agents on Artificial Analysis's coding-agent index, which includes Terminal-Bench, at about a third of the per-task cost of Claude Code on Opus 5.5.", "sources": ["github-copilot-fusion"] },
+        { "stance": "context", "text": "The same post limits the claim: most turns still go to a single model, the multi-model workflows won where tasks are long and verifiable, and on multi-turn conversational tasks no workflow beat the best single model.", "sources": ["github-copilot-fusion"] },
+        { "stance": "for", "text": "On Hacker News, user43928 answers that Opus 5.5 at medium effort costs about a quarter of what it does at maximum, the setting Fusion is measured against, without the risk of sending work to a small model. ZeroCool2u relays friends finding Fusion too opaque, and inconsistent in which model it uses.", "sources": ["hn-copilot-fusion"] }
       ],
       "history": [
-        { "date": "2026-12-04", "stage": "dying", "pos": 44, "note": "On the starting list." }
+        { "date": "2026-12-04", "stage": "dying", "pos": 44, "note": "On the starting list." },
+        { "date": "2026-12-09", "stage": "dying", "pos": 46, "note": "Moved two places toward alive. GitHub's Copilot Fusion, generally available on all Copilot plans, ships a version of the arrangement inside a router: an efficient model attempts the task and a judge decides whether a stronger one must repair it. GitHub reports its top setting first on two overlapping coding-agent leaderboards, at lower cost. It is a vendor's account of its own product, and the post says no workflow beat the best single model on multi-turn conversational tasks, so the entry stays in dying." }
       ]
     },
     {
@@ -515,6 +523,7 @@
         { "stance": "for", "text": "Claude Code's docs recommend reviewing in a fresh subagent or a second session, because it is not swayed by the reasoning that produced the code.", "sources": ["anthropic-cc-best-practices"] },
         { "stance": "for", "text": "On Hacker News, jvanderbot and howunfortunate report fresh reviewer agents finding real issues, for two or three rounds before the feedback turns to nitpicks; Bolwin and user43928 use a reviewer from another model family.", "sources": ["hn-bitter-factory"] },
         { "stance": "for", "text": "Daniel Miessler's scaffolding purge kept the verification kernel.", "sources": ["miessler-lifeos"] },
+        { "stance": "for", "text": "GitHub's Copilot Fusion builds cross-model review into its router: in the critique pattern one model drafts, up to three critics from a different model family review the draft, and the original model revises. GitHub says such workflows win where tasks are long and verifiable.", "sources": ["github-copilot-fusion"] },
         { "stance": "against", "text": "Zmiev files reviewer workflows under things Opus 5.5 made unnecessary, though he means a cheap worker with an expensive judge.", "sources": ["zmiev-bitter-factory"] },
         { "stance": "against", "text": "On Hacker News, cryptonym argues that if an outside check adds value, the original prompt was not specific enough.", "sources": ["hn-bitter-factory"] }
       ],
@@ -563,7 +572,8 @@
       "evidence": [
         { "stance": "for", "text": "Thoughtworks' answer to generic skill libraries is to curate domain-specific skills suited to the project.", "sources": ["tw-agent-skill-cognitive-surrender"] },
         { "stance": "for", "text": "Its feedback flywheel technique feeds lessons from each session back into shared files and skills: agents propose the edits, people choose, and rules that no longer help are removed.", "sources": ["tw-feedback-flywheel"] },
-        { "stance": "for", "text": "On Hacker News, alex_c values skills for consistency on repeated tasks, RugnirViking finds small in-context skills stay useful, and __MatrixMan__ says skills carry the jargon and quirks of the work that models lack.", "sources": ["hn-bitter-factory"] }
+        { "stance": "for", "text": "On Hacker News, alex_c values skills for consistency on repeated tasks, RugnirViking finds small in-context skills stay useful, and __MatrixMan__ says skills carry the jargon and quirks of the work that models lack.", "sources": ["hn-bitter-factory"] },
+        { "stance": "against", "text": "In a Hacker News thread asking whether skill with AI matters at all, the poster, nonethewiser, says wikis, frameworks and skills do not tip the scales next to domain knowledge and the model's ability, and NichoPaolucci calls obsessing over tooling and workflows a waste of time for now. Izmaki and tamimio report that adding a skill improved their results.", "sources": ["hn-ai-skill"] }
       ],
       "history": [
         { "date": "2026-12-04", "stage": "alive", "pos": 60, "note": "On the starting list." }
@@ -609,7 +619,8 @@
       "evidence": [
         { "stance": "for", "text": "Anthropic's guidance says ten golden examples are enough to start, and to run each task more than once: one break showed up in only one run of two.", "sources": ["anthropic-fold-subagents"] },
         { "stance": "for", "text": "Thoughtworks has harness quality evaluation in Assess: test your guardrails and evaluate skills and plugins regularly, nightly or in CI, to confirm the harness is helping.", "sources": ["tw-harness-quality-evaluation"] },
-        { "stance": "for", "text": "Daniel Miessler's forecast for 2026 was that AI work becomes verifiable through tests and evals, which is what makes improvement loops possible.", "sources": ["miessler-ideas"] }
+        { "stance": "for", "text": "Daniel Miessler's forecast for 2026 was that AI work becomes verifiable through tests and evals, which is what makes improvement loops possible.", "sources": ["miessler-ideas"] },
+        { "stance": "for", "text": "Anthropic's forward deployed engineers build the golden dataset from a snapshot of the production systems an agent reads, advise against synthetic data beyond first prototypes, run every case, ideally several times, and keep a held-out set, since repeated changes to prompts and skills can tune an agent to its evals. With that suite, a model upgrade becomes routine, they say.", "sources": ["anthropic-agent-playbook"] }
       ],
       "history": [
         { "date": "2026-12-04", "stage": "alive", "pos": 65, "note": "On the starting list." }
@@ -922,7 +933,11 @@
       "caveatSources": [],
       "evidence": [
         { "stance": "for", "text": "Daniel Miessler frames usefulness as capability minus friction, takes Claude being tagged inside a Slack channel as his example, and expects the friction to start being solved in 2027 and beyond.", "sources": ["miessler-interface-friction"] },
+        { "stance": "for", "text": "Anthropic made Claude Tag generally available in Slack on December 8, on Team and Enterprise plans: people tag it into a thread as they would a colleague, or have it watch a channel. By Anthropic's count more than 20,000 organizations use it each week, and roughly four in five of the incident investigations it runs begin without a tag.", "sources": ["anthropic-claude-tag"] },
         { "stance": "context", "text": "Gergely Orosz's examples include agents started by events inside existing systems: an error logged, a new ticket, customer support feedback.", "sources": ["orosz-loop-engineering"] }
+      ],
+      "milestones": [
+        { "date": "2026-12-08", "text": "Anthropic makes Claude Tag generally available in Slack.", "sources": ["anthropic-claude-tag"] }
       ],
       "history": [
         { "date": "2026-12-04", "stage": "born", "pos": 88, "note": "On the starting list." }
@@ -1010,15 +1025,15 @@
       "confidence": "early",
       "verdict": "The newest evidence that less scaffolding holds its own on frontier models, usually at lower cost. Two preprints and one small pilot so far.",
       "verdictSources": ["freehand", "harnesstax", "deepswe"],
-      "advice": "Try a near-empty harness on your own tasks with a top model, and compare cost and pass rate before changing anything.",
-      "adviceSources": [],
+      "advice": "Try a near-empty harness on your own tasks with a top model, and compare cost, pass rate and how safely the agent behaves before changing anything.",
+      "adviceSources": ["harness-safety"],
       "caveat": "It loses to vendor harnesses on weaker models.",
       "caveatSources": ["freehand"],
       "evidence": [
         { "stance": "for", "text": "Freehand replaces the usual prompt, toolset and compaction with a 200-word description of the runtime, a single bash tool and history the model prunes itself.", "sources": ["freehand"] },
         { "stance": "for", "text": "The DeepSWE benchmark runs every model on the minimal mini-swe-agent; its ten-task pilot found that harness matching or beating the vendors' own.", "sources": ["deepswe"] },
-        { "stance": "for", "text": "HarnessTax, a Berkeley-led preprint, ran eight models through Claude Code, Codex and Pi on four public benchmarks. For a given model the harness barely moved the success rate but moved cost a lot, and Pi, with four tools, sat on the cost-success frontier on every benchmark.", "sources": ["harnesstax"] },
-        { "stance": "context", "text": "HarnessTax's authors add a caution: failing to detect a gap does not prove two harnesses perform alike, and their test would catch a real 10% gap in success rate only about half the time.", "sources": ["harnesstax"] },
+        { "stance": "for", "text": "HarnessTax, a Berkeley-led preprint, ran eight models through Claude Code, Codex and Pi on four public benchmarks: for a given model the harness barely moved success but moved cost a lot, and four-tool Pi sat on the cost-success frontier on every benchmark. Its authors caution that their test would miss a real 10% gap in success about half the time.", "sources": ["harnesstax"] },
+        { "stance": "context", "text": "A December preprint ran four models in OpenCode, OpenHands, Cline and vendors' command-line tools on five safety evaluations. In each, a change of harness moved some model's rate of safety-relevant behavior at least 10 points from its reference harness, up to 46 on concealing fraud; shifts ran both ways, and in the misalignment scenarios no single component consistently explained them.", "sources": ["harness-safety"] },
         { "stance": "context", "text": "HandsOffBench, a December 1 preprint, ran ten models on 32 everyday projects with a minimal scaffold of its own and with Codex and Claude Code. The harnesses raised the average score in 8 of 13 pairings and lowered it in 5; the strongest model, Claude Opus 5.5, fully completed 31.5% of subtasks on the scaffold and 38.5% in Claude Code.", "sources": ["handsoffbench"] },
         { "stance": "against", "text": "In the paper's Hacker News thread, pointlessone notes that Freehand counts cost at API prices, while a vendor's own harness comes with tokens priced far below them, and asks how the comparison would look. kixiQu says auto-approving chosen commands by fixed rule seems harder through bash than through structured tools, and doubts the evaluation captures what harnesses are for.", "sources": ["hn-freehand", "freehand"] },
         { "stance": "against", "text": "On Hacker News, jswelker calls HarnessTax's tax label misleading: the extra weight in Claude Code and Codex may serve security and alignment, and Pi leaves out guardrails and sandboxing. lexicalmathical adds that if the gap is mostly prompt size, it may matter less on long tasks.", "sources": ["hn-harnesstax"] }

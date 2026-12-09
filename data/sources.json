@@ -68,6 +68,28 @@
       "note": "Anecdotal, and used only for pushback. The thread links the paper's project page. It was read whole, from a copy made on December 7, when it held 200 comments."
     },
     {
+      "id": "hn-ai-skill",
+      "cite": "Hacker News thread on AI skill",
+      "title": "Ask HN: Is AI \"Skill\" Irrelevant? (discussion)",
+      "author": "Hacker News commenters",
+      "publisher": "Hacker News",
+      "date": "2026-12",
+      "url": "https://news.ycombinator.com/item?id=50796504",
+      "kind": "thread",
+      "note": "Anecdotal, and used only for pushback. The question is mostly about people's skill with AI tools; the comments cited are among those about skills files and set-ups. Read from a copy made on December 8, when it held 421 comments."
+    },
+    {
+      "id": "hn-copilot-fusion",
+      "cite": "Hacker News thread on Copilot Fusion",
+      "title": "Copilot Fusion: #1 among coding agents, at one-third the cost (discussion)",
+      "author": "Hacker News commenters",
+      "publisher": "Hacker News",
+      "date": "2026-12",
+      "url": "https://news.ycombinator.com/item?id=50811663",
+      "kind": "thread",
+      "note": "Anecdotal, and used only for pushback. Read from an early copy, made on December 8 about an hour after the thread began, when it held 19 comments."
+    },
+    {
       "id": "willison-inflection-points",
       "cite": "Willison",
       "title": "Three LLM inflection points in twelve months",
@@ -202,6 +224,17 @@
       "url": "https://danielmiessler.com/blog/specifying-what-we-want",
       "kind": "essay",
       "note": "A short forecast with no experiment or data, first posted on X on December 5. The page says he wrote the post and his AI assistant made the diagram and header image, added the links and two margin notes, and turned the X post into the page."
+    },
+    {
+      "id": "miessler-harness-vs-models",
+      "cite": "Miessler",
+      "title": "A Unified Theory of the Harness vs. Models Debate",
+      "author": "Daniel Miessler",
+      "publisher": "danielmiessler.com",
+      "date": "2026-12-08",
+      "url": "https://danielmiessler.com/blog/harness-vs-models-unified-theory",
+      "kind": "essay",
+      "note": "A short argument with no experiment or data, first posted on X. The page says he wrote the post and his AI assistant turned it into the page, adding the title, the subtitle, the section heading, a definition, two asides, a video caption, links to his earlier posts and the header image."
     },
     {
       "id": "miessler-lifeos",
@@ -558,7 +591,7 @@
       "title": "Best practices for Claude Code",
       "author": "Anthropic",
       "publisher": "Claude Code Docs",
-      "accessed": "2026-12-08",
+      "accessed": "2026-12-09",
       "url": "https://code.claude.com/docs/en/best-practices",
       "kind": "docs",
       "note": "Primary documentation, including a list of older advice the vendor now says to drop."
@@ -579,7 +612,7 @@
       "title": "Prompting best practices",
       "author": "Anthropic",
       "publisher": "Claude Platform Docs",
-      "accessed": "2026-12-08",
+      "accessed": "2026-12-09",
       "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
       "kind": "docs"
     },
@@ -589,7 +622,7 @@
       "title": "Prompting Claude Fable 5.2",
       "author": "Anthropic",
       "publisher": "Claude Platform Docs",
-      "accessed": "2026-12-08",
+      "accessed": "2026-12-09",
       "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-2",
       "kind": "docs",
       "note": "A vendor's guide to prompting its own model. The test results it reports are Anthropic's own, apart from remarks credited to unnamed early testers, and come as rounded figures with a phrase on the setting, without sample sizes, task details or data. The page is undated; first read on December 7, 2026."
@@ -614,6 +647,28 @@
       "url": "https://claude.com/resources/articles/building-always-on-agents",
       "kind": "vendor",
       "note": "A model vendor on building with its own models and platform."
+    },
+    {
+      "id": "anthropic-agent-playbook",
+      "cite": "Sticha, Anthropic",
+      "title": "How Anthropic's engineers turn ideas into AI agents",
+      "author": "Abby Sticha",
+      "publisher": "Anthropic",
+      "date": "2026-12-07",
+      "url": "https://claude.com/resources/articles/how-anthropics-engineers-turn-ideas-into-ai-agents",
+      "kind": "vendor",
+      "note": "A model vendor's forward deployed engineers on taking customers' agents to production with its own models and tools, with regulated work in mind throughout. Guidance from experience: it reports no experiment or measurements."
+    },
+    {
+      "id": "anthropic-claude-tag",
+      "cite": "Anthropic",
+      "title": "Claude Tag is now generally available in Slack",
+      "author": "Anthropic",
+      "publisher": "Anthropic",
+      "date": "2026-12-08",
+      "url": "https://claude.com/resources/articles/claude-tag-generally-available-in-slack",
+      "kind": "vendor",
+      "note": "A vendor announcing its own product. The usage figures are its own count, and the page does not say whose incident investigations the four-in-five figure covers."
     },
     {
       "id": "anthropic-rust-migration",
@@ -735,6 +790,17 @@
       "url": "https://arxiv.org/abs/2612.01122",
       "kind": "research",
       "note": "Preprint, not peer reviewed. Ten models, all run on the authors' own minimal scaffold and some also in Codex or Claude Code, on 32 everyday projects in a simulated world of web apps and services. The paper does not say how many runs each set-up had. Its appendix was read only in part."
+    },
+    {
+      "id": "harness-safety",
+      "cite": "Menon et al.",
+      "title": "More Than Just a Model: Evaluating the Effect of Agent Harnesses on Safety",
+      "author": "Achu Menon and colleagues",
+      "publisher": "arXiv 2612.09954",
+      "date": "2026-12-06",
+      "url": "https://arxiv.org/abs/2612.09954",
+      "kind": "research",
+      "note": "Preprint, not peer reviewed. Authors are at MATS Research, Cornell University and Google DeepMind. The four main models are Gemini 3.1 Pro, GPT-5.6 Sol, Claude Opus 5 and GLM 5.2; some scenarios were run on one model only, and a separate scaling test uses three Qwen checkpoints. Each evaluation's reference harness (the benchmark's standard set-up or, for the misalignment scenarios, the authors' own simple loop) is compared with OpenCode, OpenHands, Cline and the vendors' command-line tools. Its figures are point estimates. It reports no costs and does not set out to compare minimal harnesses with fuller ones."
     },
     {
       "id": "stale-instruction-files",
@@ -880,6 +946,17 @@
       "note": "A podcast episode with the leader of Anthropic's platform engineering, read from the episode page's notes and takeaways, which are the host's summary, not from the recording. A company describing its own practice."
     },
     {
+      "id": "orosz-software-factory",
+      "cite": "Orosz, The Pragmatic Engineer",
+      "title": "What's a \"software factory\" anyway?",
+      "author": "Gergely Orosz",
+      "publisher": "The Pragmatic Engineer",
+      "date": "2026-12-08",
+      "url": "https://newsletter.pragmaticengineer.com/p/what-is-a-software-factory",
+      "kind": "press",
+      "note": "Partly behind a paywall; only the open part was read: the term's history, this year's loops and factories, and what companies have built. The sections on vendors' products, on whether a software factory exists and on whether to build one are for subscribers. Dex Horthy's account is the author's summary of a July 2026 episode of his podcast, which was not heard."
+    },
+    {
       "id": "openai-gpt-5-6",
       "cite": "OpenAI",
       "title": "GPT-5.6: Frontier intelligence that scales with your ambition",
@@ -889,6 +966,17 @@
       "url": "https://openai.com/index/gpt-5-6/",
       "kind": "vendor",
       "note": "A vendor's launch post reporting its own benchmark results."
+    },
+    {
+      "id": "github-copilot-fusion",
+      "cite": "GitHub",
+      "title": "Copilot Fusion: #1 among coding agents, at one-third the cost",
+      "author": "GitHub staff",
+      "publisher": "The GitHub Blog",
+      "date": "2026-12-07",
+      "url": "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/",
+      "kind": "vendor",
+      "note": "A vendor on its own product. Both leaderboard results are snapshots dated December 4, 2026, for Fusion's top setting as a whole, with no breakdown by workflow, and the two overlap: Artificial Analysis's index includes Terminal-Bench, and the post says Fusion's edge comes from terminal work. Artificial Analysis ran its index on its own infrastructure, with costs at list prices; the post does not say who ran the Terminal-Bench entries. It does not name the models Fusion uses, or the judge, and says results and product behavior may change."
     },
     {
       "id": "aa-leaderboard",
