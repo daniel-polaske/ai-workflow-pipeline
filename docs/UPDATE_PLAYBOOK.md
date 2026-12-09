@@ -217,6 +217,10 @@ Wording rules, which the validator enforces where it can:
   write "Ralph loops are fading", never "These are fading" or "It is
   fading". The validator warns when a call leaves out most of the words in
   the entry's `name`.
+- Put that name in double square brackets, once in each `verdict`:
+  `[[Ralph loops]] are fading`. The page washes those words in the entry's
+  color, so a reader sees at a glance what the call is about. The brackets
+  belong in a `verdict` and nowhere else.
 - `advice` is what a reader should do about it, written as an instruction
   they could follow today; cite a source when the advice comes from one. The
   page shows the advice first.

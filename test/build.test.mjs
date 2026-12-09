@@ -35,6 +35,23 @@ test('every workflow appears once on the timeline, with a cited verdict', () => 
   }
 });
 
+test('every call highlights the name of its workflow, and nothing else is highlighted', () => {
+  const html = page('index.html');
+  for (const w of data.workflows.workflows) {
+    const article = html.slice(html.indexOf(`<article class="wf" id="${w.id}"`)).split('</article>')[0];
+    const call = article.slice(article.indexOf('<p class="wf-verdict">')).split('</p>')[0];
+    const marks = [...call.matchAll(/<mark>([^<]+)<\/mark>/g)].map((m) => m[1]);
+    assert.equal(marks.length, 1, `${w.id}: one highlighted phrase in the call`);
+    assert.equal(article.split('<mark>').length - 1, 1, `${w.id}: nothing else in the entry is highlighted`);
+    assert.ok(call.indexOf('</span>') < call.indexOf('<mark>'), `${w.id}: the label that opens the line stays outside the highlight`);
+  }
+  // The brackets that mark the name in the data never reach a reader.
+  for (const [file, content] of site.files) {
+    if (!/\.(html|xml)$/.test(file)) continue;
+    assert.ok(!/\[\[|\]\]/.test(String(content)), `${file} shows double square brackets`);
+  }
+});
+
 test('every entry says what to do before it says why', () => {
   const html = page('index.html');
   for (const w of data.workflows.workflows) {

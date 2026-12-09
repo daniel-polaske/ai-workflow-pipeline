@@ -22,6 +22,7 @@
   --ink-2: #4b5362;
   --ink-3: #687080;
   --rule: #d5d9e0;
+  --wash: 22%;
 
   --font: "Atkinson Hyperlegible Next", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --regular: 400;
@@ -55,6 +56,7 @@
     --ink-2: #a9b0bc;
     --ink-3: #8b93a1;
     --rule: #2e343e;
+    --wash: 36%;
   }
 }
 
@@ -905,6 +907,19 @@ strong,
 .wf-do,
 .wf-except {
   margin-top: 0.75rem;
+}
+
+/* The workflow's name inside its call, washed in the entry's own color so
+ * that the eye finds what the call is about. It is not bold: bold is kept
+ * for the label that opens a line. The wash follows the words across a line
+ * break. */
+.wf-verdict mark {
+  padding: 0.06em 0.16em;
+  border-radius: 0.2em;
+  background-color: color-mix(in srgb, var(--c0, var(--ink-3)) var(--wash), transparent);
+  color: inherit;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
 }
 
 .wf:target .wf-name {
