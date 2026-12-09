@@ -271,9 +271,10 @@ strong,
 
 /* The site's areas, named under the headline: one line each, the name in
  * bold, in the same lead-and-sentence form as the rest of the page. On a
- * phone they stack; on a wide screen they sit side by side, each under its
- * own rule, so they read as three places and not as one paragraph. The whole
- * line is the link, and only the name is underlined. */
+ * phone they stack; on a wider screen they sit side by side, two and then
+ * four to a row, each under its own rule, so they read as separate places
+ * and not as one paragraph. The whole line is the link, and only the name is
+ * underlined. */
 .areas {
   margin-top: 1.2rem;
 }
@@ -313,7 +314,7 @@ strong,
   }
 
   .areas ul {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     column-gap: 2rem;
     max-width: none;
   }
@@ -323,7 +324,17 @@ strong,
   }
 
   .areas a {
-    padding: 0.6rem 0 0;
+    padding: 0.6rem 0 0.9rem;
+  }
+}
+
+@media (min-width: 64rem) {
+  .areas ul {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .areas a {
+    padding-bottom: 0;
   }
 }
 

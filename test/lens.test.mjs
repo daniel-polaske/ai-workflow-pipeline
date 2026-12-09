@@ -138,7 +138,7 @@ test('the timeline page ships the lens switched off, and only that page has it',
   // and the page script reads the part the entries carry
   const client = await readFile(path.join(root, 'src', 'client.js'), 'utf8');
   assert.ok(client.includes("entry.querySelector('.wf-do')") && client.includes("part('.lens-do')"));
-  for (const file of ['models/index.html', 'log/index.html', 'sources/index.html', '404.html']) {
+  for (const file of ['start/index.html', 'models/index.html', 'log/index.html', 'sources/index.html', '404.html']) {
     assert.ok(!String(site.files.get(file)).includes('class="lens"'), `${file} should not carry the lens`);
   }
   // the script that runs it is the one the page loads

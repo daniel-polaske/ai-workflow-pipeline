@@ -39,6 +39,7 @@ const STANCE_LABEL = { for: 'For', against: 'Against', context: 'Context' };
 const KIND_ORDER = ['guide', 'essay', 'research', 'radar', 'docs', 'vendor', 'benchmark', 'press', 'project', 'thread'];
 
 const NAV = [
+  { path: '/start/', label: 'Start here' },
   { path: '/', label: 'Timeline' },
   { path: '/models/', label: 'Models' },
   { path: '/log/', label: 'Daily log' },
@@ -228,6 +229,7 @@ function lensBlock(ctx, count) {
 
 /** What a reader can do in each area of the site, keyed by the area's place in the navigation. */
 const AREA_TEXT = {
+  '/start/': () => 'New to this? Learn how to read it, act on it and keep up.',
   '/': ({ workflows }) => `See which of ${workflows} workflows to stop, wind down, keep or try.`,
   '/models/': ({ models }) => `Choose among ${models} models for each job, and see what each is not for.`,
   '/log/': () => 'Check what changed, and what to do about it.',
@@ -237,7 +239,8 @@ const AREA_TEXT = {
  * The site's areas, named right under the headline. The front page is long,
  * and the model digest sits at the end of it: without this, a reader who does
  * not scroll that far never learns the digest or the daily log exist. The
- * names are the navigation's own, and each line says what to do there.
+ * names are the navigation's own, and each line says what to do there. The
+ * first line sends a newcomer to the page that explains the rest.
  */
 function areasBlock(ctx) {
   const counts = { workflows: ctx.data.workflows.workflows.length, models: ctx.data.models.models.length };
@@ -408,6 +411,128 @@ export function logPage(ctx) {
   };
 }
 
+// ---- start here ----------------------------------------------------------------
+
+/** The four stages, each with what to do about a workflow in it. `href`, when given, links a stage's name to its list. */
+function stageDefs({ href = null } = {}) {
+  return html`<dl class="defs">
+        ${STAGES.map((s) => html`<div><dt>${glyph(s)} ${href ? html`<a href="${href(s)}">${STAGE_LABEL[s]}</a>` : STAGE_LABEL[s]}</dt><dd><strong>${STAGE_ACTION[s]}.</strong> ${STAGE_BLURB[s]}</dd></div>`)}
+      </dl>`;
+}
+
+/** The four levels of confidence, each with what to do with a call at that level. */
+function confidenceDefs() {
+  return html`<dl class="defs">
+        ${Object.keys(CONFIDENCE_MEANING).map((c) => html`<div><dt>${CONFIDENCE_LABEL[c]}</dt><dd>${CONFIDENCE_MEANING[c]}</dd></div>`)}
+      </dl>`;
+}
+
+/**
+ * The one page that explains the site: what it is for, how to read it, how to
+ * act on what it says and how to keep up. It is written for someone who has
+ * never seen the timeline and may be new to working with AI models. Every
+ * other page leaves explanation out, so this is where a newcomer is sent,
+ * from the navigation and from the top of the front page.
+ */
+export function startPage(ctx) {
+  const { data } = ctx;
+  const { site, models: m } = data;
+  const workflows = data.workflows.workflows;
+  const byId = new Map(workflows.map((w) => [w.id, w]));
+  const inStage = (stage) => workflows.filter((w) => w.stage === stage).length;
+  const stageLink = (stage, text) => html`<a href="${ctx.link('/', stage)}">${text}</a>`;
+  // A link to an entry on the timeline, or plain words if the entry is no longer there.
+  const entry = (id, fallback) => {
+    const w = byId.get(id);
+    return w ? html`<a href="${ctx.link('/', w.id)}">${prose(w.name)}</a>` : fallback;
+  };
+  const maintainer = site.maintainer.url ? html`<a href="${site.maintainer.url}">${site.maintainer.name}</a>` : site.maintainer.name;
+  // One entry walked through, so the steps are not abstract. Everything said
+  // about it is read from its own data, so the example cannot go stale.
+  const example = byId.get('instruction-bloat') ?? workflows.find((w) => w.stage === 'dying') ?? workflows[0];
+  const topTier = m.scales.capability?.levels?.top;
+  const feed = ctx.single ? '' : html` Or follow the <a href="${ctx.asset('feed.xml')}">feed</a> in a feed reader, and the changes come to you.`;
+
+  // The words a newcomer meets on the timeline, most used first.
+  const words = [
+    ['Workflow', 'A repeatable way of working with an AI model: a prompting habit, a set-up, a review step.'],
+    ['Frontier model', `One of the most capable models available now.${topTier ? ` The model digest marks them “${topTier}”.` : ''}`],
+    ['Agent', 'A model working in a loop: it reads, uses tools, checks the result and carries on until the task is done.'],
+    ['Harness', 'The program around the model that gives it tools, files, memory and rules. A coding agent’s app is a harness.'],
+    ['Tool', 'Something an agent can do besides write text: run a command, read a file, search the web.'],
+    ['Check', 'Anything that returns pass or fail with no person judging: a test, a linter, a build.'],
+    ['Context', 'What the model can see at one time: your instructions, the files it has read and the conversation so far.'],
+    ['Skill', 'A short written procedure that an agent loads when a task calls for it.'],
+    ['Subagent', 'A second agent that the first one hands part of the work to.'],
+    ['Sandbox', 'A restricted environment that limits what an agent can read, change or reach.'],
+    ['Token', 'The unit a model reads and writes in: a word or a piece of one. Usage is billed in tokens.'],
+  ];
+
+  const main = html`
+    <section class="page-head">
+      <h1>Start here</h1>
+      <p class="lede">AI models change faster than working habits. This guide tells you which habits to stop, wind down, keep and try, and which model to use for which job.</p>
+    </section>
+
+    <section class="method">
+      <h2>What this is for</h2>
+      <p>A way of working with an AI model goes out of date. The careful prompt, the extra review step or the elaborate set-up that helped an older model can cost time, money or quality with a newer one. From the inside it is hard to tell which habits those are.</p>
+      <p>This guide keeps track. The <a href="${ctx.link('/')}">timeline</a> sorts ${workflows.length} ways of working, which it calls workflows, along a line from dead to being born. It says what to do about each one and shows the sources behind the call. The <a href="${ctx.link('/models/')}">model digest</a> says which of ${m.models.length} models to use for which job. The <a href="${ctx.link('/log/')}">daily log</a> records what changed each day.</p>
+
+      <h2>How it works</h2>
+      <p>Every workflow sits in one of four stages, and the stage tells you what to do:</p>
+      ${stageDefs({ href: (stage) => ctx.link('/', stage) })}
+      <p>On the front page, each line in the drawing is one workflow. Drag the handle, or pick a line, to see what to do about it.</p>
+      <p>Open any entry on the timeline and read it from the top:</p>
+      <ol class="rules-list">
+        <li><strong>What to do.</strong> The action to take. If you read one line, read this one.</li>
+        <li><strong>The call.</strong> Why, in a sentence or two. It opens with how sure the call is.</li>
+        <li><strong>Except.</strong> When the advice does not apply. Check whether that is you.</li>
+        <li><strong>Evidence.</strong> The sources for and against, each one linked. Open it before a change that is hard to undo.</li>
+      </ol>
+      <p>How sure a call is tells you how firmly to act:</p>
+      ${confidenceDefs()}
+      <p>${prose(data.workflows.scope)} The model digest reads the same way as the timeline: a pick for each kind of job, then each model with what to use it for and what it is not for.</p>
+      <p>An AI agent drafts each day’s update from <a href="${ctx.link('/sources/', 'watchlist')}">a list of sources it checks daily</a>, and ${maintainer} reviews it before it is published. Every statement on the timeline links to <a href="${ctx.link('/sources/', 'cited')}">its source</a>, so you can check it yourself. It will be wrong sometimes.</p>
+
+      <h2>How to act on it</h2>
+      <ol class="rules-list">
+        <li><strong>Stop the dead ones first.</strong> ${stageLink('dead', 'The dead list')} has ${plural(inStage('dead'), 'entry', 'entries')}. For each, ask whether you still do it. If you do, make the change under “What to do”, and make it this week.</li>
+        <li><strong>Wind down the dying ones.</strong> Go through ${stageLink('dying', 'the dying list')} and read “Except” before you change anything: with small or local models, some of these still earn their place. For the rest, replace the habit with what the entry says to do.</li>
+        <li><strong>Check the alive ones against how you work.</strong> Add what is missing from ${stageLink('alive', 'the alive list')}, one practice at a time.</li>
+        <li><strong>Try one thing that is being born.</strong> Pick it from ${stageLink('born', 'the newest entries')}, use it on low-risk work, and decide after a week or two whether to keep it.</li>
+      </ol>
+      <p><strong>For example.</strong> Take <a href="${ctx.link('/', example.id)}">${prose(example.name)}</a>. It sits in ${STAGE_LABEL[example.stage]}, so the action is to ${STAGE_ACTION[example.stage].toLowerCase()}. Its call is marked ${CONFIDENCE_LABEL[example.confidence]}. ${CONFIDENCE_MEANING[example.confidence]} Under “What to do” it says: ${prose(example.advice)}${ctx.cite(example.adviceSources)}${
+        example.caveat ? html` Under “Except” it says: ${prose(example.caveat)}${ctx.cite(example.caveatSources)}` : ''
+      } If this is something you do, that is your change for this week.</p>
+      <p>Whatever you change:</p>
+      <ul class="uses">
+        <li>Change one thing at a time, so you can tell what helped.</li>
+        <li>Test on your own work. A handful of your own tasks, each run more than once, tells you more than a benchmark: see ${entry('small-eval-set', 'the entry on a small eval set')}.</li>
+        <li>Let the confidence label set the pace: act on Settled and Likely, read both sides of Contested, and try an Early signal on something small.</li>
+        <li>Note what you changed and when. A call can move, and the <a href="${ctx.link('/log/')}">daily log</a> says when it does.</li>
+      </ul>
+
+      <h2>How to keep up</h2>
+      <p><strong>Every day, two minutes.</strong> Open the <a href="${ctx.link('/')}">front page</a> and read <a href="${ctx.link('/', 'today')}">Latest</a>. The line in bold names the change, and the sentence after it says what to do differently. On many days that is nothing.${feed}</p>
+      <p><strong>Every week, fifteen minutes.</strong> Open the <a href="${ctx.link('/log/')}">daily log</a> and skim the week. Follow each Moved, New and Confidence item to its entry, and decide whether it changes how you work. Then look over <a href="${ctx.link('/models/')}">which model for which job</a>.</p>
+      <p><strong>At every model release.</strong> Go through your own prompts and set-up, and delete what the new model no longer needs: see ${entry('reaudit-each-release', 'the entry on re-auditing at every model release')}. Then check the <a href="${ctx.link('/models/')}">model digest</a> for the new model.</p>
+
+      <h2>Words you will meet</h2>
+      <dl class="defs">
+        ${words.map(([term, meaning]) => html`<div><dt>${term}</dt><dd>${meaning}</dd></div>`)}
+      </dl>
+    </section>`;
+
+  return {
+    path: '/start/',
+    slug: 'start',
+    title: 'Start here',
+    description: 'What this guide is for, how to read it, how to act on what it says, and how to keep up day by day or week by week.',
+    main,
+  };
+}
+
 // ---- sources and method page ------------------------------------------------------
 
 export function sourcesPage(ctx) {
@@ -426,19 +551,15 @@ export function sourcesPage(ctx) {
 
     <section class="method" id="method">
       <h2>What the stages mean</h2>
-      <dl class="defs">
-        ${STAGES.map((s) => html`<div><dt>${glyph(s)} ${STAGE_LABEL[s]}</dt><dd><strong>${STAGE_ACTION[s]}.</strong> ${STAGE_BLURB[s]}</dd></div>`)}
-      </dl>
+      ${stageDefs()}
       <p>${prose(data.workflows.scope)} Within a stage, further left is nearer dead and further right is newer.</p>
 
       <h2>How sure each call is</h2>
-      <dl class="defs">
-        ${Object.keys(CONFIDENCE_MEANING).map((c) => html`<div><dt>${CONFIDENCE_LABEL[c]}</dt><dd>${CONFIDENCE_MEANING[c]}</dd></div>`)}
-      </dl>
+      ${confidenceDefs()}
 
       <h2>The rules</h2>
       <ol class="rules-list">
-        <li>Every statement cites at least one source. What to do is this site’s advice, cited where it comes from a source.</li>
+        <li>Every statement on the timeline, in the model digest and in the daily log cites at least one source. What to do is this site’s advice, cited where it comes from a source.</li>
         <li>A settled call has support from two independent sites and no evidence against. A contested call shows the other side.</li>
         <li>Vendors are cited on their own products and labeled as vendors. Threads are cited only for pushback, by handle.</li>
         <li>A workflow moves only when a source gives a reason, and each move is dated in the daily log.</li>

@@ -18,7 +18,7 @@ const page = (file) => String(site.files.get(file));
 
 test('the site builds without errors', () => {
   assert.deepEqual(site.errors, []);
-  for (const file of ['index.html', 'models/index.html', 'log/index.html', 'sources/index.html', '404.html', 'feed.xml', '_headers', 'robots.txt', 'favicon.svg']) {
+  for (const file of ['index.html', 'start/index.html', 'models/index.html', 'log/index.html', 'sources/index.html', '404.html', 'feed.xml', '_headers', 'robots.txt', 'favicon.svg']) {
     assert.ok(site.files.has(file), `${file} is missing`);
   }
 });
@@ -46,7 +46,7 @@ test('every entry says what to do before it says why', () => {
   }
 });
 
-test('the front page names the timeline, the model digest and the daily log right under its headline', () => {
+test('the front page sends a newcomer to the guide, then names the timeline, the model digest and the daily log, right under its headline', () => {
   const html = page('index.html');
   const hero = html.slice(html.indexOf('<section class="hero"'), html.indexOf('<section class="strip"'));
   assert.ok(hero.indexOf('</h1>') > 0 && hero.indexOf('</h1>') < hero.indexOf('<nav class="areas"'), 'the areas follow the headline, before the drawing');
@@ -54,16 +54,56 @@ test('the front page names the timeline, the model digest and the daily log righ
   assert.deepEqual(
     areas.map((area) => [area.name, area.href]),
     [
+      ['Start here', 'start/'],
       ['Timeline', '#workflows'],
       ['Models', 'models/'],
       ['Daily log', 'log/'],
     ],
   );
-  assert.ok(areas[0].text.includes(`${data.workflows.workflows.length} workflows`));
-  assert.ok(areas[1].text.includes(`${data.models.models.length} models`));
+  assert.ok(areas[1].text.includes(`${data.workflows.workflows.length} workflows`));
+  assert.ok(areas[2].text.includes(`${data.models.models.length} models`));
   assert.ok(html.includes('<div class="tl-wrap" id="workflows">'), 'the timeline line needs somewhere to land');
   // The other pages do not repeat it: each is one area, with the navigation bar at hand.
-  for (const file of ['models/index.html', 'log/index.html', 'sources/index.html']) assert.ok(!page(file).includes('class="areas"'), file);
+  for (const file of ['start/index.html', 'models/index.html', 'log/index.html', 'sources/index.html']) assert.ok(!page(file).includes('class="areas"'), file);
+});
+
+test('the guide for newcomers says what the site is for, how to read it, how to act on it and how to keep up', () => {
+  const html = page('start/index.html');
+  const main = html.slice(html.indexOf('<main'), html.indexOf('</main>'));
+  assert.match(main, /<h1>Start here<\/h1>/);
+  const headings = [...main.matchAll(/<h2>([^<]+)<\/h2>/g)].map((m) => m[1]);
+  assert.deepEqual(headings, ['What this is for', 'How it works', 'How to act on it', 'How to keep up', 'Words you will meet']);
+  // How it works: the four stages with what to do in each, and the four levels of confidence.
+  for (const stage of ['dead', 'dying', 'alive', 'born']) {
+    assert.ok(main.includes(`<a href="../#${stage}">`), `the ${stage} list is linked`);
+    assert.ok(main.includes(`<strong>${STAGE_ACTION[stage]}.</strong>`), `the action for ${stage} is given`);
+  }
+  for (const label of ['Settled', 'Likely', 'Contested', 'Early signal']) assert.ok(main.includes(`<dt>${label}</dt>`), label);
+  // How to act: four steps, one for each stage, in order.
+  const act = main.slice(main.indexOf('<h2>How to act on it</h2>'), main.indexOf('<h2>How to keep up</h2>'));
+  const steps = [...act.matchAll(/<li><strong>([^<]+)<\/strong>/g)].map((m) => m[1]);
+  assert.equal(steps.length, 4);
+  assert.match(steps[0], /^Stop/);
+  assert.match(steps[1], /^Wind down/);
+  assert.match(steps[3], /^Try/);
+  assert.ok(act.includes(`${data.workflows.workflows.filter((w) => w.stage === 'dead').length} entr`), 'the dead list is counted from the data');
+  // How to keep up: a daily routine, a weekly one, and one for each model release.
+  const keep = main.slice(main.indexOf('<h2>How to keep up</h2>'), main.indexOf('<h2>Words you will meet</h2>'));
+  for (const lead of ['Every day, two minutes.', 'Every week, fifteen minutes.', 'At every model release.']) assert.ok(keep.includes(`<strong>${lead}</strong>`), lead);
+  assert.ok(keep.includes('href="../#today"') && keep.includes('href="../log/"') && keep.includes('href="../feed.xml"'));
+  // It points at real entries, and at the parts of the site it describes.
+  for (const id of ['small-eval-set', 'reaudit-each-release']) assert.ok(main.includes(`href="../#${id}"`), id);
+  for (const href of ['../', '../models/', '../log/', '../sources/#watchlist']) assert.ok(main.includes(`href="${href}"`), href);
+});
+
+test('every page offers the guide for newcomers first in its navigation', () => {
+  for (const [file, content] of site.files) {
+    if (!file.endsWith('.html')) continue;
+    const nav = String(content).match(/<nav class="site-nav"[^>]*>([\s\S]*?)<\/nav>/)[1];
+    const labels = [...nav.matchAll(/<a [^>]*>([^<]+)<\/a>/g)].map((m) => m[1]);
+    assert.deepEqual(labels, ['Start here', 'Timeline', 'Models', 'Daily log', 'Sources and method'], file);
+  }
+  assert.match(page('start/index.html'), /<a href="\.\/" aria-current="page">Start here<\/a>|<a href="[^"]*" aria-current="page">Start here<\/a>/);
 });
 
 test('the timeline runs from dead to being born', () => {
@@ -164,6 +204,7 @@ test('with a site address, pages get canonical links and a sitemap', async () =>
   assert.deepEqual(withUrl.errors, []);
   assert.match(String(withUrl.files.get('models/index.html')), /<link rel="canonical" href="https:\/\/example\.pages\.dev\/models\/">/);
   assert.match(String(withUrl.files.get('sitemap.xml')), /<loc>https:\/\/example\.pages\.dev\/log\/<\/loc>/);
+  assert.match(String(withUrl.files.get('sitemap.xml')), /<loc>https:\/\/example\.pages\.dev\/start\/<\/loc>/);
   assert.match(String(withUrl.files.get('feed.xml')), /<link rel="self" href="https:\/\/example\.pages\.dev\/feed\.xml"\/>/);
 });
 
@@ -174,7 +215,7 @@ test('the single-file preview is self-contained', async () => {
   const html = String(single.files.get('index.html'));
   assert.ok(html.includes('data:font/woff2;base64,'));
   assert.doesNotMatch(html, /<link rel="stylesheet"/);
-  for (const id of ['page-home', 'page-models', 'page-log', 'page-sources']) assert.ok(html.includes(`id="${id}"`), id);
+  for (const id of ['page-home', 'page-start', 'page-models', 'page-log', 'page-sources']) assert.ok(html.includes(`id="${id}"`), id);
   const ids = new Set([...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]));
   for (const match of html.matchAll(/href="#([^"]+)"/g)) assert.ok(ids.has(match[1]), `preview link #${match[1]} goes nowhere`);
 });

@@ -18,6 +18,9 @@ npm run levels -- --connector-plan   # the connector calls that fetch the same l
   then why, with sources. Keep anything about how the site is made (what was
   checked, what would not open, how a page was read) out of `data/` and out
   of the page templates: it goes in the pull request.
+- Explanation for newcomers has one home, the Start here page (`startPage` in
+  `src/pages.mjs`): what the site is for, how to read it, how to act on it and
+  how to keep up. Add explanation there, not to the other pages.
 - The daily reading follows `docs/UPDATE_PLAYBOOK.md` exactly. A daily pull
   request changes files under `data/` only, on a branch named
   `daily/YYYY-MM-DD`.
