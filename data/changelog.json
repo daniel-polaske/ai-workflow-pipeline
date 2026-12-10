@@ -1,6 +1,20 @@
 {
   "entries": [
     {
+      "date": "2026-12-10",
+      "title": "Claude Code's sandbox now hides SSH keys and cloud logins",
+      "summary": "No call moved. If you run Claude Code, switch its sandbox on: since the December 9 release it hides saved SSH keys and cloud logins from sandboxed commands unless you allow one back, though some Claude Desktop sessions still leave them readable.",
+      "items": [
+        { "type": "note", "workflow": "sandboxing", "stance": "for", "text": "Since its release of December 9, Claude Code's sandbox hides saved SSH keys and cloud logins from sandboxed commands by default, though some Claude Desktop sessions leave them readable. Its docs add that the sandbox is off until you turn it on, and that the hiding does not cover environment variables or the agent's own file-reading tool.", "sources": ["anthropic-cc-sandboxing", "anthropic-cc-changelog"] },
+        { "type": "note", "workflow": "cheap-worker-expensive-judge", "stance": "for", "text": "On the Hacker News thread about Copilot Fusion, eterm calls the comparison with Opus 5.5 at maximum effort disingenuous, and netcraft argues that a router choosing a model at the start of a thread cannot know the task's complexity. anttiharju says Fusion seemed lazy next to GPT-6 Astra alone, leaving tasks unfinished; remify says it halved a monthly bill.", "sources": ["hn-copilot-fusion"] },
+        { "type": "note", "workflow": "blanket-frontier", "stance": "context", "text": "OpenRouter's report on a year of its own traffic: two releases of DeepSeek's low-priced V4.1 Flash together handled over a third of all tokens in November, while Claude Opus 5.5 led every model in spend. On Hacker News, infecto notes most enterprises do not use OpenRouter, and rubyfan that a tool for cutting token costs would lean toward open weights.", "sources": ["openrouter-state-of-ai-2026", "hn-openrouter-state-of-ai"] },
+        { "type": "note", "workflow": "local-model-scaffolding", "stance": "against", "text": "On the Hacker News thread about Mikael's post, com2kid says even the latest models, GPT-6.2 Sol among them, can fail without an extremely detailed spec, and attentive calls the comparison with a model picked by Copilot's auto setting strange. aaroninsf says a capable reviewer and repair cycle could eat what a less capable model saves.", "sources": ["hn-local-llm", "klabbet-local-llm"] },
+        { "type": "note", "workflow": "raw-log-memory", "stance": "against", "text": "Maximem, which sells a memory layer, agrees the raw log should be kept and calls search over it a strong baseline, then lists what a log alone leaves open, including which of two conflicting facts is current, the search every answer pays for, and erasing one person's data. It reports no tests of its own.", "sources": ["maximem-raw-log"] },
+        { "type": "note", "workflow": "goal-tools-check", "stance": "for", "text": "Railway's founder, Jake Cooper, told The Pragmatic Engineer he would choose Rust if starting today, partly for how it fits the agent validation loop; the host's notes add that Rust flags far more types of error at compile time than other languages. His team built a distributed filesystem in Rust with AI agents and formal verification.", "sources": ["orosz-railway"] },
+        { "type": "note", "workflow": "reaudit-each-release", "stance": "for", "text": "Claude Code gained a /claude-api harness-audit command on December 3: it looks for agent harness code written for older models, such as loop limits, subagents, context management and injected reminders, and proposes fixes as a diff.", "sources": ["anthropic-cc-changelog", "anthropic-cc-skills"] }
+      ]
+    },
+    {
       "date": "2026-12-09",
       "title": "Cheap model first, stronger model behind: a small move toward alive",
       "summary": "Before building a two-tier pipeline, still try your strongest model at a lower effort setting; if your coding tool ships a router, compare the two on a few tasks of your own. If you swap harnesses, compare how safely the agent behaves as well as cost and pass rate.",

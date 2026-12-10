@@ -81,13 +81,46 @@
     {
       "id": "hn-copilot-fusion",
       "cite": "Hacker News thread on Copilot Fusion",
-      "title": "Copilot Fusion: #1 among coding agents, at one-third the cost (discussion)",
+      "title": "Copilot Fusion (discussion)",
       "author": "Hacker News commenters",
       "publisher": "Hacker News",
       "date": "2026-12",
       "url": "https://news.ycombinator.com/item?id=50811663",
       "kind": "thread",
-      "note": "Anecdotal, and used only for pushback. Read from an early copy, made on December 8 about an hour after the thread began, when it held 19 comments."
+      "note": "Anecdotal, and used only for pushback. Read whole, from a copy made on December 9, when it held 127 comments."
+    },
+    {
+      "id": "hn-local-llm",
+      "cite": "Hacker News thread on local LLM development",
+      "title": "Local LLM development is here? (discussion)",
+      "author": "Hacker News commenters",
+      "publisher": "Hacker News",
+      "date": "2026-12",
+      "url": "https://news.ycombinator.com/item?id=50806994",
+      "kind": "thread",
+      "note": "Anecdotal, and used only for pushback. The thread is on Mikael's post, and much of it is about whether local models are worth using at all. Of the three comments cited, one is about how detailed a spec models need, one questions the post's comparison and one its saving. Read whole, from a copy made on December 9, when it held 363 comments."
+    },
+    {
+      "id": "hn-openrouter-state-of-ai",
+      "cite": "Hacker News thread on OpenRouter's report",
+      "title": "State of AI, 2026 (discussion)",
+      "author": "Hacker News commenters",
+      "publisher": "Hacker News",
+      "date": "2026-12",
+      "url": "https://news.ycombinator.com/item?id=50810899",
+      "kind": "thread",
+      "note": "Anecdotal, and used only for pushback. Read whole, from a copy made on December 9, when it held 195 comments."
+    },
+    {
+      "id": "hn-agent-memory",
+      "cite": "Hacker News thread on agent memory",
+      "title": "The bitter lesson for agent memory (discussion)",
+      "author": "Hacker News commenters",
+      "publisher": "Hacker News",
+      "date": "2026-12",
+      "url": "https://news.ycombinator.com/item?id=50779419",
+      "kind": "thread",
+      "note": "Anecdotal, and used only for pushback. The thread is on Hatchery's post; a moderator says in it that some comments were removed as generated text. Read whole, from a copy made on December 9, when it held 209 comments."
     },
     {
       "id": "willison-inflection-points",
@@ -591,7 +624,7 @@
       "title": "Best practices for Claude Code",
       "author": "Anthropic",
       "publisher": "Claude Code Docs",
-      "accessed": "2026-12-09",
+      "accessed": "2026-12-10",
       "url": "https://code.claude.com/docs/en/best-practices",
       "kind": "docs",
       "note": "Primary documentation, including a list of older advice the vendor now says to drop."
@@ -602,9 +635,31 @@
       "title": "Extend Claude with skills",
       "author": "Anthropic",
       "publisher": "Claude Code Docs",
-      "accessed": "2026-12-04",
+      "accessed": "2026-12-10",
       "url": "https://code.claude.com/docs/en/skills",
       "kind": "docs"
+    },
+    {
+      "id": "anthropic-cc-sandboxing",
+      "cite": "Claude Code docs: Sandboxing",
+      "title": "Configure the sandboxed Bash tool",
+      "author": "Anthropic",
+      "publisher": "Claude Code Docs",
+      "accessed": "2026-12-10",
+      "url": "https://code.claude.com/docs/en/sandboxing",
+      "kind": "docs",
+      "note": "A vendor's documentation of its own product. It says the sandbox is off by default, that the list of hidden credential locations needs version 2.1.341 or later, that some Claude Desktop sessions leave those locations readable, and that sandboxing reduces risk without being a complete isolation boundary."
+    },
+    {
+      "id": "anthropic-cc-changelog",
+      "cite": "Claude Code docs: Changelog",
+      "title": "Claude Code changelog",
+      "author": "Anthropic",
+      "publisher": "Claude Code Docs",
+      "accessed": "2026-12-10",
+      "url": "https://code.claude.com/docs/en/changelog",
+      "kind": "docs",
+      "note": "A vendor's release notes for its own product, one line per change with no further detail. The sandbox change is in version 2.1.341, dated December 9, 2026, which also says the hiding of saved logins is paused in Claude Desktop, with two exceptions; /claude-api harness-audit is in version 2.1.335, dated December 3. Only the entries for releases since December 3 were read."
     },
     {
       "id": "anthropic-prompting-best-practices",
@@ -612,7 +667,7 @@
       "title": "Prompting best practices",
       "author": "Anthropic",
       "publisher": "Claude Platform Docs",
-      "accessed": "2026-12-09",
+      "accessed": "2026-12-10",
       "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
       "kind": "docs"
     },
@@ -622,7 +677,7 @@
       "title": "Prompting Claude Fable 5.2",
       "author": "Anthropic",
       "publisher": "Claude Platform Docs",
-      "accessed": "2026-12-09",
+      "accessed": "2026-12-10",
       "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-2",
       "kind": "docs",
       "note": "A vendor's guide to prompting its own model. The test results it reports are Anthropic's own, apart from remarks credited to unnamed early testers, and come as rounded figures with a phrase on the setting, without sample sizes, task details or data. The page is undated; first read on December 7, 2026."
@@ -836,6 +891,17 @@
       "note": "A reply to Hatchery's post from a company that makes a memory system; the author states that interest himself. The agent ran on Claude Haiku 5.5 throughout, inside the open-source Hermes agent, with the raw log set up by Hindsight from Hatchery's design. The help-desk benchmark is Hindsight's own. It also reports results where its product lost."
     },
     {
+      "id": "maximem-raw-log",
+      "cite": "Dadhich, Maximem",
+      "title": "Raw Event Logs vs Engineered Agent Memory: What the Bitter Lesson Essay Shows, and What a Log Alone Leaves Undone",
+      "author": "Gaurav Dadhich",
+      "publisher": "Maximem",
+      "date": "2026-12-04",
+      "url": "https://www.maximem.ai/blog/raw-event-log-vs-agent-memory",
+      "kind": "vendor",
+      "note": "A reply to Hatchery's post on the blog of a company that sells a memory layer for agents, Maximem Synap, which the article brings in near its end. It reports no benchmark of its own: the results it discusses are other people's, chiefly Hatchery's, Letta's and Hindsight's. Published on December 4, 2026, and updated on December 7 and 9."
+    },
+    {
       "id": "memorytax",
       "cite": "Peng, MemoryTax",
       "title": "MemoryTax: The Bitter Lesson of Agent Memory",
@@ -957,6 +1023,17 @@
       "note": "Partly behind a paywall; only the open part was read: the term's history, this year's loops and factories, and what companies have built. The sections on vendors' products, on whether a software factory exists and on whether to build one are for subscribers. Dex Horthy's account is the author's summary of a July 2026 episode of his podcast, which was not heard."
     },
     {
+      "id": "orosz-railway",
+      "cite": "Orosz, The Pragmatic Engineer",
+      "title": "Building a bare-metal cloud provider with 48 people: Railway",
+      "author": "Gergely Orosz",
+      "publisher": "The Pragmatic Engineer",
+      "date": "2026-12-09",
+      "url": "https://newsletter.pragmaticengineer.com/p/building-a-bare-metal-cloud-provider",
+      "kind": "press",
+      "note": "A podcast episode with Jake Cooper, Railway's founder and chief executive, read from the episode page's notes and takeaways, not the recording. A founder describing his own company, in the host's summary. Antithesis, one of the verification tools the page says Railway uses, is also one of the episode's three sponsors."
+    },
+    {
       "id": "openai-gpt-5-6",
       "cite": "OpenAI",
       "title": "GPT-5.6: Frontier intelligence that scales with your ambition",
@@ -977,6 +1054,17 @@
       "url": "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/",
       "kind": "vendor",
       "note": "A vendor on its own product. Both leaderboard results are snapshots dated December 4, 2026, for Fusion's top setting as a whole, with no breakdown by workflow, and the two overlap: Artificial Analysis's index includes Terminal-Bench, and the post says Fusion's edge comes from terminal work. Artificial Analysis ran its index on its own infrastructure, with costs at list prices; the post does not say who ran the Terminal-Bench entries. It does not name the models Fusion uses, or the judge, and says results and product behavior may change."
+    },
+    {
+      "id": "openrouter-state-of-ai-2026",
+      "cite": "OpenRouter",
+      "title": "State of AI 2026",
+      "author": "Peter Walker",
+      "publisher": "OpenRouter",
+      "date": "2026-12",
+      "url": "https://openrouter.ai/state-of-ai/2026",
+      "kind": "research",
+      "note": "A model router's report on its own traffic from December 2025 through November 2026, not peer reviewed. It says OpenRouter is not the whole market and that token volume is an imprecise measure of usefulness. Some of its figures cover paid usage only, leaving out free models, bring-your-own-key traffic, resellers and internal accounts."
     },
     {
       "id": "aa-leaderboard",
