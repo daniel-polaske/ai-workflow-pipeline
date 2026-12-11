@@ -624,7 +624,7 @@
       "title": "Best practices for Claude Code",
       "author": "Anthropic",
       "publisher": "Claude Code Docs",
-      "accessed": "2026-12-10",
+      "accessed": "2026-12-11",
       "url": "https://code.claude.com/docs/en/best-practices",
       "kind": "docs",
       "note": "Primary documentation, including a list of older advice the vendor now says to drop."
@@ -645,7 +645,7 @@
       "title": "Configure the sandboxed Bash tool",
       "author": "Anthropic",
       "publisher": "Claude Code Docs",
-      "accessed": "2026-12-10",
+      "accessed": "2026-12-11",
       "url": "https://code.claude.com/docs/en/sandboxing",
       "kind": "docs",
       "note": "A vendor's documentation of its own product. It says the sandbox is off by default, that the list of hidden credential locations needs version 2.1.341 or later, that some Claude Desktop sessions leave those locations readable, and that sandboxing reduces risk without being a complete isolation boundary."
@@ -656,10 +656,21 @@
       "title": "Claude Code changelog",
       "author": "Anthropic",
       "publisher": "Claude Code Docs",
-      "accessed": "2026-12-10",
+      "accessed": "2026-12-11",
       "url": "https://code.claude.com/docs/en/changelog",
       "kind": "docs",
-      "note": "A vendor's release notes for its own product, one line per change with no further detail. The sandbox change is in version 2.1.341, dated December 9, 2026, which also says the hiding of saved logins is paused in Claude Desktop, with two exceptions; /claude-api harness-audit is in version 2.1.335, dated December 3. Only the entries for releases since December 3 were read."
+      "note": "A vendor's release notes for its own product, one line per change with no further detail. The sandbox change is in version 2.1.341, dated December 9, 2026, which also says the hiding of saved logins is paused in Claude Desktop, with two exceptions; /claude-api harness-audit is in version 2.1.335, dated December 3; the change to plan mode is in version 2.1.345, dated December 10. Only the entries for releases since December 3 were read."
+    },
+    {
+      "id": "anthropic-claude-ship-docs",
+      "cite": "Claude Code docs: Claude Ship",
+      "title": "Claude Ship",
+      "author": "Anthropic",
+      "publisher": "Claude Code Docs",
+      "accessed": "2026-12-11",
+      "url": "https://code.claude.com/docs/en/claude-ship",
+      "kind": "docs",
+      "note": "A vendor's documentation of its own product, three agents for GitHub pull requests. It says Code Review is generally available, that PR Steward and Claude Approvals are in public beta, and that the product may miss bugs and security vulnerabilities. Only this overview page was read, not the pages it links for each agent."
     },
     {
       "id": "anthropic-prompting-best-practices",
@@ -724,6 +735,28 @@
       "url": "https://claude.com/resources/articles/claude-tag-generally-available-in-slack",
       "kind": "vendor",
       "note": "A vendor announcing its own product. The usage figures are its own count, and the page does not say whose incident investigations the four-in-five figure covers."
+    },
+    {
+      "id": "anthropic-unhobbling-harnesses",
+      "cite": "Martin, claude.dev",
+      "title": "Unhobbling agent harnesses",
+      "author": "Lance Martin",
+      "publisher": "claude.dev Blog",
+      "date": "2026-12-08",
+      "url": "https://claude.dev/blog/unhobbling-agent-harnesses/",
+      "kind": "vendor",
+      "note": "A post on Anthropic's developer blog about harnesses for its own models. The post names no employer for its author; the blog's index page describes it as written by Anthropic's developers. The figures cited from it come from a support-desk benchmark of the post's own, which it calls a toy; of those, it names a model, Claude Opus 5.5, for only one, and gives a sample, 44 tickets, for only one. Its authors planted the patterns themselves, say to treat the audit result as illustrative, and say the guidance may not apply to every harness. The enterprise deployments it mentions come with no figures."
+    },
+    {
+      "id": "anthropic-code-review-scale",
+      "cite": "Hegazy, claude.dev",
+      "title": "Our PRs doubled every 45 days. Here's how code review kept up.",
+      "author": "Mohamed Hegazy",
+      "publisher": "claude.dev Blog",
+      "date": "2026-12-08",
+      "url": "https://claude.dev/blog/our-prs-doubled-every-45-days/",
+      "kind": "vendor",
+      "note": "A post on Anthropic's developer blog about review of its own code with its own tools, two of which, Claude Approvals and PR Steward, the post says are in beta. The post names no employer for its author; the blog's index page describes it as written by Anthropic's developers. A before-and-after account, not an experiment: the figures are first-party, for its app and command-line repositories from June to mid-November 2026. Its chart of changes landing with one human or fewer ends on November 8, before changes began moving to a code host where the approval tool does not run, and that count includes a change's human author. It does not name the model behind the classifier."
     },
     {
       "id": "anthropic-rust-migration",
@@ -867,6 +900,39 @@
       "url": "https://arxiv.org/abs/2611.09802",
       "kind": "research",
       "note": "Preprint, not peer reviewed. Authors are at North Carolina State University. Small: three stale instructions, 22 tasks and 732 runs, on Claude Sonnet 5.5 and Haiku 5.5 in Claude Code. The authors call the tool-call finding exploratory: it does not hold after they correct for the number of estimates."
+    },
+    {
+      "id": "process-requirements",
+      "cite": "Ling et al.",
+      "title": "Coding Agents (Don't) Adhere to Process Requirements",
+      "author": "Zipeng Ling and colleagues",
+      "publisher": "arXiv 2612.12229",
+      "date": "2026-12-08",
+      "url": "https://arxiv.org/abs/2612.12229",
+      "kind": "research",
+      "note": "Preprint, not peer reviewed. Authors are at the University of Alberta, Microsoft, GitHub and Stony Brook University. Four models (GPT-5.6-Luna, GLM-5.3-Flash, Qwen-3.8-Flash and DeepSeek-V4.1-Flash, which the paper does not describe by size or cost) in one harness, mini-SWE-agent, on 100 SWE-bench Pro tasks. Of 771 rules extracted from 51 instruction sources, 14 mandatory ones were scored, by a judge model the paper says agreed with one author's labels on about 90% of the trajectories checked, from a sample of 110. Its appendices were read only in part."
+    },
+    {
+      "id": "where-the-tokens-go",
+      "cite": "Torun and Yılmaz",
+      "title": "Where the Tokens Go: Decision Models and Harness Optimizations in a Production Coding Agent",
+      "author": "Hakan Torun and Ali Yılmaz",
+      "publisher": "arXiv 2612.11850",
+      "date": "2026-12-07",
+      "url": "https://arxiv.org/abs/2612.11850",
+      "kind": "research",
+      "note": "Preprint, not peer reviewed, about XON's terminal coding agent puq code, which its abstract calls the authors' own. Read from the abstract only: the full text was not opened. The abstract says its comparison with three vendors' command-line tools rests on small samples."
+    },
+    {
+      "id": "minimax-code",
+      "cite": "MiniMax",
+      "title": "MiniMax Code: Harness Engineering for Agent Efficiency",
+      "author": "MiniMax Code (group author)",
+      "publisher": "arXiv 2612.13801",
+      "date": "2026-12-08",
+      "url": "https://arxiv.org/abs/2612.13801",
+      "kind": "research",
+      "note": "A MiniMax technical report, by the page's own description, on the coding harness of the same name, run with one checkpoint of a model it calls M4; a preprint, not peer reviewed. Its author list opens with the group name MiniMax Code. Read from the abstract only: the full text was not opened, so how the eight harnesses and 230 tasks were chosen and scored was not checked."
     },
     {
       "id": "hatchery-agent-memory",
@@ -1056,6 +1122,17 @@
       "note": "A vendor on its own product. Both leaderboard results are snapshots dated December 4, 2026, for Fusion's top setting as a whole, with no breakdown by workflow, and the two overlap: Artificial Analysis's index includes Terminal-Bench, and the post says Fusion's edge comes from terminal work. Artificial Analysis ran its index on its own infrastructure, with costs at list prices; the post does not say who ran the Terminal-Bench entries. It does not name the models Fusion uses, or the judge, and says results and product behavior may change."
     },
     {
+      "id": "general-analysis-approval-rollout",
+      "cite": "General Analysis",
+      "title": "Claude Ship Approval Policy: Keep Human Review Required",
+      "author": "Rez Havaei, Rex Liu and Maximilian Li",
+      "publisher": "General Analysis",
+      "date": "2026-11-24",
+      "url": "https://generalanalysis.com/guides/claude-ship-approval-rollout",
+      "kind": "vendor",
+      "note": "A rollout guide from an AI security company, which offers its own services on the page. It is drawn from Anthropic's published documentation: the authors say they have not run their procedure in a Claude tenant. It argues for keeping independent review in place during rollout: classifier answers may help triage changes, it says, but the independent-review requirement stays unconditional."
+    },
+    {
       "id": "openrouter-state-of-ai-2026",
       "cite": "OpenRouter",
       "title": "State of AI 2026",
@@ -1065,6 +1142,17 @@
       "url": "https://openrouter.ai/state-of-ai/2026",
       "kind": "research",
       "note": "A model router's report on its own traffic from December 2025 through November 2026, not peer reviewed. It says OpenRouter is not the whole market and that token volume is an imprecise measure of usefulness. Some of its figures cover paid usage only, leaving out free models, bring-your-own-key traffic, resellers and internal accounts."
+    },
+    {
+      "id": "qwen-svg",
+      "cite": "Qwen-SVG",
+      "title": "Qwen-SVG",
+      "author": "Zekai Zhang and colleagues",
+      "publisher": "GitHub",
+      "date": "2026-12",
+      "url": "https://github.com/QwenLM/Qwen-SVG",
+      "kind": "project",
+      "note": "The repository of a framework from the QwenLM group on GitHub, read from its README, which calls the work an initial exploration and shows no benchmark results, license or model files. The date is the month given in the README's citation for its tech report, which was not opened."
     },
     {
       "id": "aa-leaderboard",
