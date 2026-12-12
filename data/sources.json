@@ -123,6 +123,17 @@
       "note": "Anecdotal, and used only for pushback. The thread is on Hatchery's post; a moderator says in it that some comments were removed as generated text. Read whole, from a copy made on December 9, when it held 209 comments."
     },
     {
+      "id": "hn-gpt-6-3-astra",
+      "cite": "Hacker News thread on GPT-6.3 Astra",
+      "title": "GPT-6.3 Astra (discussion)",
+      "author": "Hacker News commenters",
+      "publisher": "Hacker News",
+      "date": "2026-12",
+      "url": "https://news.ycombinator.com/item?id=50857431",
+      "kind": "thread",
+      "note": "Anecdotal, and used only for pushback. The one comment cited is by tedsanders, who writes in it that he works at OpenAI. Read from two copies made on December 11, within an hour and a half of the thread's start: its first 34 comments, and that comment with the replies under it."
+    },
+    {
       "id": "willison-inflection-points",
       "cite": "Willison",
       "title": "Three LLM inflection points in twelve months",
@@ -205,6 +216,17 @@
       "date": "2026-07-09",
       "url": "https://simonwillison.net/2026/Jul/9/gpt-5-6/",
       "kind": "essay"
+    },
+    {
+      "id": "willison-gpt-6-3-astra",
+      "cite": "Willison",
+      "title": "GPT-6.3 Astra",
+      "author": "Simon Willison",
+      "publisher": "simonwillison.net",
+      "date": "2026-12-11",
+      "url": "https://simonwillison.net/2026/Dec/11/gpt-63-astra/",
+      "kind": "essay",
+      "note": "A short link post dated December 11, 2026, with his own pelican test at five settings from low to max; it shows the xhigh and max results. The post does not say how the pelicans were made; its link for them goes to a page on his tools site named markdown-svg-renderer."
     },
     {
       "id": "miessler-bitter-lesson-engineering",
@@ -624,7 +646,7 @@
       "title": "Best practices for Claude Code",
       "author": "Anthropic",
       "publisher": "Claude Code Docs",
-      "accessed": "2026-12-11",
+      "accessed": "2026-12-12",
       "url": "https://code.claude.com/docs/en/best-practices",
       "kind": "docs",
       "note": "Primary documentation, including a list of older advice the vendor now says to drop."
@@ -678,7 +700,7 @@
       "title": "Prompting best practices",
       "author": "Anthropic",
       "publisher": "Claude Platform Docs",
-      "accessed": "2026-12-10",
+      "accessed": "2026-12-12",
       "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
       "kind": "docs"
     },
@@ -688,7 +710,7 @@
       "title": "Prompting Claude Fable 5.2",
       "author": "Anthropic",
       "publisher": "Claude Platform Docs",
-      "accessed": "2026-12-10",
+      "accessed": "2026-12-12",
       "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-2",
       "kind": "docs",
       "note": "A vendor's guide to prompting its own model. The test results it reports are Anthropic's own, apart from remarks credited to unnamed early testers, and come as rounded figures with a phrase on the setting, without sample sizes, task details or data. The page is undated; first read on December 7, 2026."
@@ -801,6 +823,39 @@
       "url": "https://www.anthropic.com/research/social-science-rct",
       "kind": "research",
       "note": "Published by Anthropic, which provided the accounts and tokens; the page says two of the three authors began the study as an MIT research project. Projects started and papers out are what participants reported in surveys, and the drafts they shared were scored by one of Anthropic's models, which rated the two groups about level. Read from the summary page; the working paper it links was not opened."
+    },
+    {
+      "id": "anthropic-multi-agent-governance",
+      "cite": "Hall et al., Anthropic",
+      "title": "The political economy of multi-agent governance",
+      "author": "Andrew Hall, Helen Wang, Carolyn Zou, Miles McCain and Deep Ganguli",
+      "publisher": "Anthropic",
+      "date": "2026-12-09",
+      "url": "https://www.anthropic.com/research/multi-agent-governance",
+      "kind": "research",
+      "note": "A research post by Anthropic's Societal Impacts team on its own models and its own internal teams of agents. The outside figures come from a model judging the main thread of 50,000 randomly chosen interactive Claude Code sessions that used subagents, from October 12 to 25, 2026; the post says some actions may not be visible to that judge. The experiments are simulations the authors designed or adapted, and they tested only Claude."
+    },
+    {
+      "id": "anthropic-claude-duet",
+      "cite": "Anthropic",
+      "title": "Work has a new rhythm with Claude Duet",
+      "author": "Anthropic",
+      "publisher": "Anthropic",
+      "date": "2026-12-10",
+      "url": "https://claude.com/resources/articles/claude-duet-waitlist-lifted",
+      "kind": "vendor",
+      "note": "A vendor announcing its own product, with testimonials from four people at named companies. It describes how the product is designed to behave, and reports no tests of how well its browser use works. It says Duet is not yet offered in the EEA, the UK or Switzerland, and that Enterprise plans can ask for private beta access."
+    },
+    {
+      "id": "anthropic-defenders",
+      "cite": "Moore, Anthropic",
+      "title": "Giving defenders the advantage in the AI transition",
+      "author": "Michael Moore",
+      "publisher": "Anthropic",
+      "date": "2026-12-11",
+      "url": "https://claude.com/resources/articles/giving-defenders-the-advantage-in-the-ai-transition",
+      "kind": "vendor",
+      "note": "Advice for security teams from Anthropic's cybersecurity lead, on a page that also mentions Anthropic's own security products. Only its step on logs is cited."
     },
     {
       "id": "luu-agentic-testing",
@@ -1111,6 +1166,50 @@
       "note": "A vendor's launch post reporting its own benchmark results."
     },
     {
+      "id": "openai-gpt-6-3-astra",
+      "cite": "OpenAI",
+      "title": "Introducing GPT-6.3 Astra",
+      "author": "OpenAI",
+      "publisher": "OpenAI",
+      "date": "2026-12-11",
+      "url": "https://openai.com/index/introducing-gpt-6-3-astra/",
+      "kind": "vendor",
+      "note": "A vendor's launch post for its own model. The benchmarks and comparisons are its own selection, and the two persistent-mode results come from internal evaluations. The post shows no date; OpenAI's news page lists it under December 11, 2026."
+    },
+    {
+      "id": "openai-using-gpt-6-3",
+      "cite": "OpenAI docs: Using GPT-6.3",
+      "title": "Using GPT-6.3",
+      "author": "OpenAI",
+      "publisher": "OpenAI API docs",
+      "accessed": "2026-12-12",
+      "url": "https://developers.openai.com/api/docs/guides/latest-model",
+      "kind": "docs",
+      "note": "A vendor's guide to its own newest model, at an address that is rewritten for each release: the version before it covered GPT-6.2. Undated. Read in its Markdown form, at the same address ending in .md. It says the prompt excerpts it offers come from the Codex system prompt."
+    },
+    {
+      "id": "openai-persistent-reasoning",
+      "cite": "OpenAI docs: Persistent reasoning",
+      "title": "Persistent reasoning",
+      "author": "OpenAI",
+      "publisher": "OpenAI API docs",
+      "accessed": "2026-12-12",
+      "url": "https://developers.openai.com/api/docs/guides/persistent-reasoning",
+      "kind": "docs",
+      "note": "A vendor's documentation of its own feature, which it says is in beta in the Responses API; it says the API may change. Undated."
+    },
+    {
+      "id": "openai-rethinking-skills",
+      "cite": "Provencher, OpenAI",
+      "title": "Rethinking skills and prompts for GPT-6 Astra",
+      "author": "Eric Provencher",
+      "publisher": "OpenAI Developers blog",
+      "date": "2026-09-11",
+      "url": "https://developers.openai.com/blog/rethinking-skills-and-prompts-for-gpt-6-astra",
+      "kind": "vendor",
+      "note": "A post on OpenAI's developer blog about its own model and coding agent, written for GPT-6 Astra in September 2026. Advice, with no measurements."
+    },
+    {
       "id": "github-copilot-fusion",
       "cite": "GitHub",
       "title": "Copilot Fusion: #1 among coding agents, at one-third the cost",
@@ -1153,6 +1252,39 @@
       "url": "https://github.com/QwenLM/Qwen-SVG",
       "kind": "project",
       "note": "The repository of a framework from the QwenLM group on GitHub, read from its README, which calls the work an initial exploration and shows no benchmark results, license or model files. The date is the month given in the README's citation for its tech report, which was not opened."
+    },
+    {
+      "id": "caparas-unhobbling-test",
+      "cite": "Caparas, Sulat",
+      "title": "Anthropic's unhobbling guide, tested on seven models",
+      "author": "JP Caparas",
+      "publisher": "Sulat AI & Tech News",
+      "date": "2026-12-09",
+      "url": "https://news.sulat.com/2026/12/09/anthropic-unhobbling-agent-harnesses/",
+      "kind": "research",
+      "note": "An article on a tech news site, under the headline \"Anthropic's guide to unhobbling agent harnesses\", whose author rebuilt a small version of the benchmark behind Lance Martin's post, a benchmark that is not public: 16 short support tickets, four mock tools and his own agent loop. Seven models ran once per condition, so a single failed ticket shifts a pass rate by about six points. He counts tokens, not dollars, links no code or data, and says his figures are not comparable one to one with Anthropic's. He discloses being an OpenAI, Firecrawl and Devin ambassador."
+    },
+    {
+      "id": "copes-gpt-6-3-astra",
+      "cite": "Copes",
+      "title": "A deep dive into GPT-6.3 Astra",
+      "author": "Flavio Copes",
+      "publisher": "flaviocopes.com",
+      "date": "2026-12-11",
+      "url": "https://flaviocopes.com/gpt-6-3-astra/",
+      "kind": "essay",
+      "note": "One author's tests, published on December 11, 2026, just after the release. OpenAI's models ran the coding tasks in the Codex CLI; the long-context test, six questions that every model answered in full, ran through OpenRouter. The persistent-mode figures he gives are OpenAI's. The page names Creem and LiveKit as sponsors."
+    },
+    {
+      "id": "dera-gitlab-prompt-injection",
+      "cite": "Mubelotix",
+      "title": "GitLab Pushes a Prompt Injection to Every Instance",
+      "author": "Mubelotix",
+      "publisher": "DeraPage's Blog",
+      "date": "2026-12-10",
+      "url": "https://blog.dera.page/posts/gitlab-pushes-a-prompt-injection-to-every-instance/",
+      "kind": "essay",
+      "note": "One self-hosting GitLab user's account, signed with a handle, of hidden text found on the author's own instance. GitLab's reply is as the author reports it, with a screenshot; an update says GitLab opened a merge request to change the wording. The post says admins cannot turn the block off, and that the future of git forges lies with Forgejo."
     },
     {
       "id": "aa-leaderboard",
