@@ -134,6 +134,28 @@
       "note": "Anecdotal, and used only for pushback. The one comment cited is by tedsanders, who writes in it that he works at OpenAI. Read from two copies made on December 11, within an hour and a half of the thread's start: its first 34 comments, and that comment with the replies under it."
     },
     {
+      "id": "hn-skill-rules",
+      "cite": "Hacker News thread on rules in skills",
+      "title": "Opus and Sonnet keep breaking written rules in skills (discussion)",
+      "author": "Hacker News commenters",
+      "publisher": "Hacker News",
+      "date": "2026-12",
+      "url": "https://news.ycombinator.com/item?id=50872677",
+      "kind": "thread",
+      "note": "Anecdotal, and used only for pushback. The thread is on Ajay Chavda's post. Its most common view is that written rules are only suggestions and that anything that must hold needs hooks, linters or checks; few comments dispute the post. Of the two cited, one responds to the post and the other to another commenter. Read whole, from a copy made on December 14, when it held 162 comments."
+    },
+    {
+      "id": "hn-skydive",
+      "cite": "Hacker News thread on Skydive",
+      "title": "Skydive (discussion)",
+      "author": "Hacker News commenters",
+      "publisher": "Hacker News",
+      "date": "2026-12",
+      "url": "https://news.ycombinator.com/item?id=50895017",
+      "kind": "thread",
+      "note": "Anecdotal, and used only for pushback. Read from a copy made 36 minutes after the thread began, when it held 130 comments; less than two hours in, it held 450. One commenter who praises the product, anx21, says they work at OpenAI."
+    },
+    {
       "id": "willison-inflection-points",
       "cite": "Willison",
       "title": "Three LLM inflection points in twelve months",
@@ -668,7 +690,7 @@
       "title": "Best practices for Claude Code",
       "author": "Anthropic",
       "publisher": "Claude Code Docs",
-      "accessed": "2026-12-14",
+      "accessed": "2026-12-15",
       "url": "https://code.claude.com/docs/en/best-practices",
       "kind": "docs",
       "note": "Primary documentation, including a list of older advice the vendor now says to drop."
@@ -700,10 +722,10 @@
       "title": "Claude Code changelog",
       "author": "Anthropic",
       "publisher": "Claude Code Docs",
-      "accessed": "2026-12-11",
+      "accessed": "2026-12-15",
       "url": "https://code.claude.com/docs/en/changelog",
       "kind": "docs",
-      "note": "A vendor's release notes for its own product, one line per change with no further detail. The sandbox change is in version 2.1.341, dated December 9, 2026, which also says the hiding of saved logins is paused in Claude Desktop, with two exceptions; /claude-api harness-audit is in version 2.1.335, dated December 3; the change to plan mode is in version 2.1.345, dated December 10. Only the entries for releases since December 3 were read."
+      "note": "A vendor's release notes for its own product, one line per change with no further detail. The sandbox change is in version 2.1.341, dated December 9, 2026, which also says the hiding of saved logins is paused in Claude Desktop, with two exceptions; /claude-api harness-audit is in version 2.1.335, dated December 3; the changes to plan mode are in versions 2.1.345, dated December 10, and 2.1.347, dated December 14, which also adds /eval-builder. Only the entries for releases since December 3 were read."
     },
     {
       "id": "anthropic-claude-ship-docs",
@@ -856,6 +878,17 @@
       "url": "https://www.anthropic.com/research/multi-agent-governance",
       "kind": "research",
       "note": "A research post by Anthropic's Societal Impacts team on its own models and its own internal teams of agents. The outside figures come from a model judging the main thread of 50,000 randomly chosen interactive Claude Code sessions that used subagents, from October 12 to 25, 2026; the post says some actions may not be visible to that judge. The experiments are simulations the authors designed or adapted, and they tested only Claude."
+    },
+    {
+      "id": "anthropic-scaling-agents",
+      "cite": "Wang et al., Anthropic Institute",
+      "title": "Evidence from scaling agents at Anthropic",
+      "author": "Zhengdong Wang, with research direction from Marina Favaro and Jack Clark",
+      "publisher": "The Anthropic Institute",
+      "date": "2026-12-15",
+      "url": "https://www.anthropic.com/institute/scaling-agents",
+      "kind": "research",
+      "note": "A technical report by a model vendor on its own staff's use of its own models, drawn from its internal systems, with the agent counts and team sizes from its most-used internal agent platform; it cites no outside check of its figures. Its estimates of how long work would take a person are Claude's own, which it calls an imperfect measure of how useful the work is, and it says it is hard to prove how far agents are responsible for the speed-up it describes. The scaling figures are averages over 14 internal tests on Claude Fable 5.2. Read from the report's web page and its 22-page PDF."
     },
     {
       "id": "anthropic-claude-duet",
@@ -1067,6 +1100,17 @@
       "note": "Preprint, not peer reviewed. Read from the abstract only: the full text was not opened, so which models and tasks lie behind each figure was not checked. Of the six models the abstract names two, a DeepSeek model and GPT-6 Luna. It says the protocol was registered in advance, that the two savings came on the second task suite and not on the first batch, that a re-run reproduced them, and that a planned replication on a second suite failed for all four providers. It does not say how the last two fit together."
     },
     {
+      "id": "skill-optimizers",
+      "cite": "Kasturi et al.",
+      "title": "Do Agents Need Optimized Skills? Simple Rewriting Beats Agentic Optimizers for Coding Agents",
+      "author": "Akhil Kasturi, Sahil Sen, Elias Lumer and Vamse Kumar Subbiah",
+      "publisher": "arXiv 2612.08318",
+      "date": "2026-12",
+      "url": "https://arxiv.org/abs/2612.08318",
+      "kind": "research",
+      "note": "Preprint on arXiv, with no venue named; its pages give December 4 and December 8 for the first version. Authors are at PricewaterhouseCoopers U.S., and say the study was run to choose a skill optimizer for an agent platform at a large professional-services firm. Small: four public SkillsBench tasks in the pi coding agent, with GPT-5.5 as both optimizer and task model and five replicates; the held-out tests cover three of the tasks, in runs that start from a skill with one wrong rule inserted. The authors say strong models solve three of the four tasks with no skill, which leaves little room to improve; that they built the broken starting skills and the three agentic optimizers themselves, with time budgets not equalized; and that other designs or larger budgets might behave differently."
+    },
+    {
       "id": "hatchery-agent-memory",
       "cite": "Kumar, Hatchery",
       "title": "The bitter lesson for agent memory",
@@ -1186,6 +1230,39 @@
       "url": "https://blog.klabbet.com/2026/12/07/local-llm-development-is-here/",
       "kind": "essay",
       "note": "A blog about creating software, by its own description, whose author signs with a first name. One work task, in VS Code with Copilot as his router and harness: a local Qwen4 35B A3B against GPT-6.1 Terra, the hosted model Copilot's auto mode chose. The post does not say how many times each was run, or how the local model was connected. He says his own prompt left gaps, and that the review that found two security issues in the local model's code itself runs on a GPT model."
+    },
+    {
+      "id": "olson-superpowers",
+      "cite": "Olson",
+      "title": "The Superpowers plugin is probably making your AI coding agent worse",
+      "author": "Randal S. Olson",
+      "publisher": "randalolson.com",
+      "date": "2026-12-12",
+      "url": "https://www.randalolson.com/2026/12/12/superpowers-plugin-coding-agent/",
+      "kind": "research",
+      "note": "One person's benchmark, on his own site, whose bio gives his job as applied AI engineer at OpenAI; the article itself carries no disclosure and does not say who makes the models, the coding agent or the plugin. 42 issues: 30 from the hard split of Longtail-SWE and 12 from SWE-bench-Live. Its text reports no error bars or tests of significance, and its charts could not be viewed; it does not say how many times each issue was run. Its text gives dollar figures for one model only, and its author says he did not test the plugin's steps separately. It calls the models Sol, Terra and Luna."
+    },
+    {
+      "id": "olson-superpowers-repo",
+      "cite": "Olson, benchmark repository",
+      "title": "superpowers-benchmark: Results and reproduction tools for a benchmark of Superpowers with Codex",
+      "author": "rhiever",
+      "publisher": "GitHub",
+      "accessed": "2026-12-15",
+      "url": "https://github.com/rhiever/superpowers-benchmark",
+      "kind": "project",
+      "note": "The repository that Randal Olson's post links to as its benchmark's, under the GitHub account rhiever. Its front page alone was read, in a copy made on December 13, 2026: it names the models as GPT-6.2 Sol, GPT-6.1 Terra and GPT-6 Luna and the plugin as Superpowers v7.0.2, counts 432 scored runs, and describes the plugin arm as Codex explicitly prompted to follow Superpowers after requirements are settled. Its methods file and its data were not opened."
+    },
+    {
+      "id": "chavda-skill-rules",
+      "cite": "Chavda",
+      "title": "Opus & Sonnet keep breaking written rules in skills",
+      "author": "Ajay Chavda",
+      "publisher": "ajaychavda.com",
+      "date": "2026-12-13",
+      "url": "https://ajaychavda.com/blog/turn-off-superpowers-frontier-models",
+      "kind": "essay",
+      "note": "One developer's short post about his own project, Hatamoto, with counts from his own logs: the 3,787 blocked calls run from 26 October to 13 December, and no period is given for the 869 approved runs. It gives no total of sessions, runs or tool calls, so no rate, and no comparison with the skills removed; it does not name the coding agent that ran the models, or their versions. About half of it retells Randal Olson's benchmark, which he says he has not yet run against his own skills."
     },
     {
       "id": "orosz-loop-engineering",
@@ -1309,6 +1386,17 @@
       "note": "A post on OpenAI's developer blog about a demonstration built with its own model. It names Codex only in two pieces of advice, gives times for parts of the build and no token count or cost, and does not state the reasoning effort used or where its author works."
     },
     {
+      "id": "openai-skydive",
+      "cite": "OpenAI",
+      "title": "Meet Skydive",
+      "author": "OpenAI",
+      "publisher": "OpenAI",
+      "date": "2026-12-14",
+      "url": "https://openai.com/index/meet-skydive/",
+      "kind": "vendor",
+      "note": "A vendor announcing its own product. The speed and benchmark comparisons are its own, against its existing computer use feature running what it calls the same model, GPT-6.1 Terra; it gives no accuracy figure and no error rate, and does not say whether the two task times are averages. At launch it is in the ChatGPT desktop app for macOS, for Pro users outside the European Economic Area, the United Kingdom and Switzerland, and for Business Premium users."
+    },
+    {
       "id": "github-copilot-fusion",
       "cite": "GitHub",
       "title": "Copilot Fusion: #1 among coding agents, at one-third the cost",
@@ -1417,6 +1505,17 @@
       "url": "https://venturebeat.com/technology/deepseek-v4-1-flash-1214-arrives-as-open-weights-under-mit-license-with-autonomous-desktop-control",
       "kind": "press",
       "note": "Reporting on the day of release. The scores it gives for the new model are DeepSeek's own; it cites no independent test of them, and says the rivals' figures in its table come from several publishers whose harness and effort settings differ. Only DeepSeek's own score is cited from it."
+    },
+    {
+      "id": "google-gemini-agent",
+      "cite": "Woodward, Google",
+      "title": "Meet the new Gemini agent, built to stay steps ahead",
+      "author": "Josh Woodward",
+      "publisher": "Google",
+      "date": "2026-12-14",
+      "url": "https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/",
+      "kind": "vendor",
+      "note": "A vendor announcing its own product, by a Google vice president whose title covers Labs, the Gemini app and AI Studio. It gives no figures on how often the agent's web work succeeds, and states no usage limits or reliability caveats for it. At launch it is free for eligible users in the United States, Canada, Australia and South Korea, with purchases through Google Pay in the United States only."
     },
     {
       "id": "aa-leaderboard",

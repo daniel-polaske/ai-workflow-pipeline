@@ -164,7 +164,8 @@
       "caveatSources": [],
       "evidence": [
         { "stance": "for", "text": "Thoughtworks lists coding throughput as a measure of productivity under Caution: tokens consumed and the share of AI-generated code are poor proxies for productivity, and targets invite busywork.", "sources": ["tw-coding-throughput"] },
-        { "stance": "for", "text": "Simon Willison's review of 2026 notes that tokenmaxxing took off in February; within months Meta was cracking down on token use, Microsoft said it was not the goal, and Uber capped AI spending.", "sources": ["willison-2026-so-far"] }
+        { "stance": "for", "text": "Simon Willison's review of 2026 notes that tokenmaxxing took off in February; within months Meta was cracking down on token use, Microsoft said it was not the goal, and Uber capped AI spending.", "sources": ["willison-2026-so-far"] },
+        { "stance": "for", "text": "The Anthropic Institute, on the company's own agents: the volume of messages and new code almost certainly overstates how much more productive agents are. In its March-to-October sample, about 75% of agents' code changes were still largely in place a month later, against 85% of people's; code that does not last, it adds, is not necessarily bad.", "sources": ["anthropic-scaling-agents"] }
       ],
       "milestones": [
         { "date": "2026-02", "text": "Tokenmaxxing takes off; within months large companies pull back.", "sources": ["willison-2026-so-far"] }
@@ -178,24 +179,25 @@
       "name": "Installing big community skill packs",
       "also": "",
       "stage": "dying",
-      "pos": 34,
+      "pos": 32,
       "confidence": "likely",
       "verdict": "[[Big community skill packs]], written for everyone, tend to spend context without improving results, and installing them means running instructions you have not read.",
-      "verdictSources": ["tw-agent-skill-cognitive-surrender", "luu-agentic-testing"],
-      "advice": "Read before you install, keep few, and write short skills for your own procedures.",
-      "adviceSources": ["tw-agent-skill-cognitive-surrender"],
-      "caveat": "",
-      "caveatSources": [],
+      "verdictSources": ["tw-agent-skill-cognitive-surrender", "luu-agentic-testing", "olson-superpowers"],
+      "advice": "Read before you install, keep few, and write short skills for your own procedures. If a pack is already installed, run the same tasks without it on the model you use now, and compare solve rate and cost.",
+      "adviceSources": ["tw-agent-skill-cognitive-surrender", "olson-superpowers"],
+      "caveat": "On a smaller model a pack may still help: in Randal Olson's benchmark the model that solved least on its own solved more issues with the Superpowers plugin.",
+      "caveatSources": ["olson-superpowers"],
       "evidence": [
         { "stance": "for", "text": "Thoughtworks warns against adopting large community skill libraries without understanding them, citing unreviewed instructions reaching execution pipelines and the chance that better models make generic skills obsolete.", "sources": ["tw-agent-skill-cognitive-surrender"] },
         { "stance": "for", "text": "In Dan Luu's experiment on a Zstd implementation task, the public testing skills he tried underperformed while giving no extra instruction scored above average. His follow-up post adds that an updated version of one of them, the skill for the Hegel testing tool, was no more correct than Hegel with no skill, and cost more.", "sources": ["luu-agentic-testing", "luu-astra-testing"] },
+        { "stance": "for", "text": "Randal Olson, an OpenAI engineer by his site's bio, ran 42 real issues through Codex with GPT-6.2 Sol, GPT-6.1 Terra and GPT-6 Luna, with and without the Superpowers plugin. With it Sol's solve rate fell from 65.5% to 54.8% and its median estimated token cost per issue nearly tripled; Terra's slipped 2.4 points; Luna's rose from 27.4% to 34.5%.", "sources": ["olson-superpowers", "olson-superpowers-repo"] },
         { "stance": "for", "text": "Drew Breunig cites an enterprise team whose tooling loaded 600 skills for every engineer at startup, and whose agents then performed terribly.", "sources": ["breunig-context-state"] },
-        { "stance": "for", "text": "Geoffrey Huntley's advice in October was blunter: delete your skill packs.", "sources": ["huntley-agency"] },
-        { "stance": "against", "text": "Huntley's post of December 14 points the other way for skills tied to a tool: it tells readers to use the ones that come with Hegel and Bombadil, two open-source testing tools from Antithesis, and builds a prompt on Antithesis's own skills pack. He says he left Antithesis the week before.", "sources": ["huntley-agony"] },
+        { "stance": "against", "text": "Geoffrey Huntley's advice in October was to delete skill packs. His December 14 post points the other way for skills tied to a tool: it tells readers to use the ones that come with Hegel and Bombadil, two open-source testing tools from Antithesis, and builds a prompt on Antithesis's own skills pack. He says he left Antithesis the week before.", "sources": ["huntley-agency", "huntley-agony"] },
         { "stance": "for", "text": "Martin Fowler reports hearing more and more that teams should not reuse harnesses from general sources, such as a downloaded bunch of skills, and should build one for their own circumstances. He floats harness templates as a possible middle ground.", "sources": ["fowler-fragments-2026-12-05"] }
       ],
       "history": [
-        { "date": "2026-12-04", "stage": "dying", "pos": 34, "note": "On the starting list." }
+        { "date": "2026-12-04", "stage": "dying", "pos": 34, "note": "On the starting list." },
+        { "date": "2026-12-15", "stage": "dying", "pos": 32, "note": "Moved two places toward dead. Randal Olson, an OpenAI engineer by his site's bio, ran 42 real coding issues through Codex with and without the Superpowers plugin: Sol and Terra, the two models that solved more without it, solved fewer with it, Sol at nearly triple the median estimated token cost per issue, and Luna, which solved least, solved more. It is one benchmark in one coding agent, the post's text reports no error bars, and the plugin's steps were not tested separately, so the move is small." }
       ]
     },
     {
@@ -481,7 +483,7 @@
       "evidence": [
         { "stance": "for", "text": "Geoffrey Huntley says he works with plan mode and goals these days.", "sources": ["huntley-shiftmag"] },
         { "stance": "for", "text": "Thoughtworks has the next form in Trial: interactive visual plans, with diagrams, user flows and wireframes to step through before anything is built.", "sources": ["tw-interactive-visual-plans"] },
-        { "stance": "for", "text": "Claude Code's release notes for December 10 record a change to plan mode: Claude now chooses for itself whether to use the Explore and Plan agents, and proposes plan mode only when the right approach is not clear.", "sources": ["anthropic-cc-changelog"] },
+        { "stance": "for", "text": "Claude Code's release notes for December 10 and 14 each record a change to plan mode. Since the first, Claude decides whether to use the Explore and Plan agents and suggests plan mode only when the right approach is unclear; since the second, plan mode asks you more often before it plans, where what you want is unclear.", "sources": ["anthropic-cc-changelog"] },
         { "stance": "for", "text": "On Hacker News, joshstrange still runs plan and review steps before building, and mmargenot argues a well-thought-out first ask and specs still matter.", "sources": ["hn-bitter-factory"] },
         { "stance": "against", "text": "Zmiev considers plan mode unnecessary since GPT-5.4.", "sources": ["zmiev-bitter-factory"] }
       ],
@@ -577,8 +579,8 @@
       "confidence": "likely",
       "verdict": "A better model knows more engineering but still not how your team ships. [[Short skills you wrote for your own procedures]] hold up; expect to need fewer with each release.",
       "verdictSources": ["tw-agent-skill-cognitive-surrender", "zmiev-bitter-factory"],
-      "advice": "Write down only what the agent cannot discover, keep each skill short, and prune after every model upgrade.",
-      "adviceSources": ["tw-feedback-flywheel", "anthropic-cc-skills"],
+      "advice": "Write down only what the agent cannot discover, keep each skill short, and prune after every model upgrade. Put any rule that must hold into a hook or a scripted check, not into a skill's text.",
+      "adviceSources": ["tw-feedback-flywheel", "anthropic-cc-skills", "anthropic-cc-best-practices", "chavda-skill-rules"],
       "caveat": "",
       "caveatSources": [],
       "evidence": [
@@ -586,7 +588,9 @@
         { "stance": "for", "text": "Its feedback flywheel technique feeds lessons from each session back into shared files and skills: agents propose the edits, people choose, and rules that no longer help are removed.", "sources": ["tw-feedback-flywheel"] },
         { "stance": "for", "text": "On Hacker News, alex_c values skills for consistency on repeated tasks, RugnirViking finds small in-context skills stay useful, and __MatrixMan__ says skills carry the jargon and quirks of the work that models lack.", "sources": ["hn-bitter-factory"] },
         { "stance": "against", "text": "In a Hacker News thread asking whether skill with AI matters at all, the poster, nonethewiser, says wikis, frameworks and skills do not tip the scales next to domain knowledge and the model's ability, and NichoPaolucci calls obsessing over tooling and workflows a waste of time for now. Izmaki and tamimio report that adding a skill improved their results.", "sources": ["hn-ai-skill"] },
-        { "stance": "for", "text": "OpenAI's September guidance for GPT-6 Astra: keep a skill's description as short as it can be while still saying when to use it, and make the root file of a multi-workflow skill little more than a router to supporting docs and scripts. It notes that over-specific guidance, as in recipe-like skills, can now hurt results it used to help.", "sources": ["openai-rethinking-skills"] }
+        { "stance": "for", "text": "OpenAI's September guidance for GPT-6 Astra: keep a skill's description as short as it can be while still saying when to use it, and make the root file of a multi-workflow skill little more than a router to supporting docs and scripts. It notes that over-specific guidance, as in recipe-like skills, can now hurt results it used to help.", "sources": ["openai-rethinking-skills"] },
+        { "stance": "against", "text": "Ajay Chavda builds a project with agent skills much like Superpowers, plus shell scripts. By his logs, Opus and Sonnet broke process rules written in the skill text 3,787 times in seven weeks, each a tool call an extension blocked. He advises uninstalling skills on frontier models and keeping scripted checks. He gives no total to set that against.", "sources": ["chavda-skill-rules"] },
+        { "stance": "for", "text": "On the post's Hacker News thread, jeffdrizzy says skills should mostly carry local, non-obvious knowledge, with anything that must not happen enforced by a check on the result, and be tested again when the model changes. Propelloni, answering another commenter, recalls Opus and Sonnet 4.5 frequently ignoring instructions with no skills involved.", "sources": ["hn-skill-rules"] }
       ],
       "history": [
         { "date": "2026-12-04", "stage": "alive", "pos": 60, "note": "On the starting list." }
@@ -681,7 +685,8 @@
       "evidence": [
         { "stance": "for", "text": "Thoughtworks makes putting more agents to work a theme of its November Radar: developers run several sessions in parallel, and review capacity and delivery pipelines become the bottleneck.", "sources": ["tw-radar-themes"] },
         { "stance": "for", "text": "Claude Code's docs describe the mechanics: a separate worktree per session so edits cannot collide.", "sources": ["anthropic-cc-best-practices"] },
-        { "stance": "context", "text": "Anthropic's research on its own agents: on one extreme day they hit a shared GitHub API limit in 23 of 24 hours, and from March to November about 1 in 1,000 of their main-repository pull requests was closed as a duplicate, likely an undercount, it says. In experiments, saying who owns or does what tended to work best.", "sources": ["anthropic-multi-agent-governance"] }
+        { "stance": "context", "text": "Anthropic's research on its own agents: on one extreme day they hit a shared GitHub API limit in 23 of 24 hours, and from March to November about 1 in 1,000 of their main-repository pull requests was closed as a duplicate, likely an undercount, it says. In experiments, saying who owns or does what tended to work best.", "sources": ["anthropic-multi-agent-governance"] },
+        { "stance": "for", "text": "By the Anthropic Institute's count, Anthropic's most-used internal agent platform had about 43,000 agents running at once in October, against about 5,300 employees, and 72% of agents worked in teams of ten or more, up from 1% in March. It calculates that in May an engineer would have needed over ten workweeks to read one workweek of their agents' writing.", "sources": ["anthropic-scaling-agents"] }
       ],
       "history": [
         { "date": "2026-12-04", "stage": "alive", "pos": 67, "note": "On the starting list." }
@@ -919,12 +924,15 @@
         { "stance": "for", "text": "Zmiev says that with GPT-5.6 Sol's computer and browser use, agents became more capable than he is at taking actions in websites and apps.", "sources": ["zmiev-bitter-factory"] },
         { "stance": "context", "text": "OpenAI's launch post reported 62.6% on the OSWorld 2.0 computer-use benchmark for GPT-5.6 Sol: the best result at the time by its own account, and a long way from solved.", "sources": ["openai-gpt-5-6"] },
         { "stance": "for", "text": "Anthropic's Claude Duet, which left research preview on December 10, can use a remote browser on sites with no connector. By Anthropic's account you can now watch that browser and take over; Duet asks about a third less often before email, calendar and document work, but is still designed to ask before riskier steps like payments and deletions.", "sources": ["anthropic-claude-duet"] },
-        { "stance": "for", "text": "DeepSeek's V4.1-Flash-1214, released December 14 as open weights, can by its announcement read the screen and operate a computer in the background, given the right agent framework, permissions and clear instructions. In DeepSeek's harness it controls only apps you approve. VentureBeat reports DeepSeek's own score, 83.3% on OSWorld V2.1; DeepSeek says an overall performance gap remains with leading proprietary models.", "sources": ["deepseek-v4-1-flash-1214", "deepseek-computer-use", "venturebeat-deepseek-1214"] }
+        { "stance": "for", "text": "DeepSeek's V4.1-Flash-1214, released December 14 as open weights, can by its announcement read the screen and operate a computer in the background, given the right agent framework, permissions and clear instructions. In DeepSeek's harness it controls only apps you approve. VentureBeat reports DeepSeek's own score, 83.3% on OSWorld V2.1; DeepSeek says an overall performance gap remains with leading proprietary models.", "sources": ["deepseek-v4-1-flash-1214", "deepseek-computer-use", "venturebeat-deepseek-1214"] },
+        { "stance": "for", "text": "OpenAI's Skydive, rolling out from December 14 in ChatGPT's macOS app, sees the screen, clicks and types as you speak. OpenAI reports OSWorld 2.1 accuracy similar to its existing computer use, at about 2 minutes a task against 11. It pauses a few seconds for review before certain actions, such as sending a message; moving the mouse takes control back.", "sources": ["openai-skydive"] },
+        { "stance": "against", "text": "On Skydive's Hacker News thread, xnorswap points out that this is complete control of a computer, not just reading email, and asks whether any guardrails run locally or remotely; jesse_dot_id expects it to make more errors than they would on anything complex; pk455 asks why an agent needs a graphical interface, a go-between for people unfamiliar with the terminal.", "sources": ["hn-skydive"] }
       ],
       "milestones": [
         { "date": "2026-07-09", "text": "GPT-5.6 reaches general availability; OpenAI reports a state-of-the-art OSWorld 2.0 score.", "sources": ["openai-gpt-5-6", "willison-gpt-5-6"] },
         { "date": "2026-12-10", "text": "Claude Duet leaves research preview; you can now watch and take over the remote browser it can use on sites that have no connector.", "sources": ["anthropic-claude-duet"] },
-        { "date": "2026-12-14", "text": "DeepSeek releases V4.1-Flash-1214 as open weights; its guide says earlier DeepSeek models were not specifically trained for computer use.", "sources": ["deepseek-v4-1-flash-1214", "deepseek-computer-use", "venturebeat-deepseek-1214"] }
+        { "date": "2026-12-14", "text": "DeepSeek releases V4.1-Flash-1214 as open weights; its guide says earlier DeepSeek models were not specifically trained for computer use.", "sources": ["deepseek-v4-1-flash-1214", "deepseek-computer-use", "venturebeat-deepseek-1214"] },
+        { "date": "2026-12-14", "text": "OpenAI begins rolling out Skydive in ChatGPT's macOS app, and Google introduces a Gemini agent whose background web work runs in virtual machines.", "sources": ["openai-skydive", "google-gemini-agent"] }
       ],
       "history": [
         { "date": "2026-12-04", "stage": "born", "pos": 85, "note": "On the starting list." }
