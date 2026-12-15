@@ -237,7 +237,7 @@
       "date": "2026-12-13",
       "url": "https://simonwillison.net/2026/Dec/13/astra-is-a-beast/",
       "kind": "essay",
-      "note": "One person's tests about two days after the model's release: a video made in the ChatGPT iOS app, and a game branch and a Blender animation made in Codex. He says he pays for OpenAI's $200-a-month plan, and the page carries a sponsor banner for Fireworks. The post also lists other people's projects, which were not opened."
+      "note": "One person's tests about two days after the model became generally available: a video made in the ChatGPT iOS app at its Ultra setting, and a game branch and a Blender animation made in Codex. Part of the account of how the video was made is the model's own, which he quotes. He says he is on OpenAI's $200-a-month plan, and the page carries a sponsor banner for Fireworks. The post also lists other people's projects, which were not opened."
     },
     {
       "id": "willison-shot-scraper-video",
@@ -248,7 +248,7 @@
       "date": "2026-12-13",
       "url": "https://simonwillison.net/2026/Dec/13/shot-scraper-video/",
       "kind": "essay",
-      "note": "A short link post about a command in his own open-source tool, with a video that was not watched. It describes the command and reports no results from agents using it."
+      "note": "A short link post about a command he added earlier in 2026 to his own shot-scraper tool, with a video that was not watched. It describes the command and reports no results from agents using it."
     },
     {
       "id": "miessler-bitter-lesson-engineering",
@@ -700,10 +700,10 @@
       "title": "Claude Code changelog",
       "author": "Anthropic",
       "publisher": "Claude Code Docs",
-      "accessed": "2026-12-14",
+      "accessed": "2026-12-11",
       "url": "https://code.claude.com/docs/en/changelog",
       "kind": "docs",
-      "note": "A vendor's release notes for its own product, one line per change with no further detail. The sandbox change is in version 2.1.341, dated December 9, 2026, which also says the hiding of saved logins is paused in Claude Desktop, with two exceptions; /claude-api harness-audit is in version 2.1.335, dated December 3; the change to plan mode is in version 2.1.345, dated December 10. The sandbox and auto mode changes of December 11 are in version 2.1.346. Only the entries for releases since December 3 were read."
+      "note": "A vendor's release notes for its own product, one line per change with no further detail. The sandbox change is in version 2.1.341, dated December 9, 2026, which also says the hiding of saved logins is paused in Claude Desktop, with two exceptions; /claude-api harness-audit is in version 2.1.335, dated December 3; the change to plan mode is in version 2.1.345, dated December 10. Only the entries for releases since December 3 were read."
     },
     {
       "id": "anthropic-claude-ship-docs",
@@ -888,7 +888,7 @@
       "date": "2026-12-14",
       "url": "https://claude.com/resources/articles/dont-let-infrastructure-slow-down-your-agent-build",
       "kind": "vendor",
-      "note": "A model vendor on deploying agents with its own platform and products, built around a worked example of an invoice agent. The survey is of 15 of Anthropic's own forward deployed engineers. The eval sizes are its advice and its example, not measurements."
+      "note": "A model vendor on deploying agents with its own platform and products, built around a worked example of an invoice agent. The survey is of 15 of Anthropic's own forward deployed engineers. The eval sizes are advice and an example, not measurements, and the figure of 20 to 50 tasks is repeated from an earlier Anthropic article on evals, which was not opened."
     },
     {
       "id": "anthropic-claude-changelog",
@@ -1035,14 +1035,14 @@
     },
     {
       "id": "agent-skill-effective",
-      "cite": "Juhaer et al.",
+      "cite": "Pasha et al.",
       "title": "What Makes an Agent Skill Effective?",
-      "author": "Md Juhaer and colleagues",
+      "author": "Md Juhaer Adittya Pasha and colleagues",
       "publisher": "arXiv 2612.12725",
       "date": "2026-12-08",
       "url": "https://arxiv.org/abs/2612.12725",
       "kind": "research",
-      "note": "Preprint, not peer reviewed. Authors are at Macquarie University. Small: 12 SWE-bench Lite issues and 12 repositories seeded with known bugs, on Claude Haiku 4.5 and Claude Sonnet 5 in Claude Code, six trials per condition. The authors wrote one skill per task, along with the harness and the analysis, and ten of the 12 SWE-bench skills stated the change required. The last fifth of the text, with its conclusion, was not read."
+      "note": "Preprint, not peer reviewed. Authors are at Macquarie University. Small: 12 SWE-bench Lite issues and 12 small repositories the authors wrote, each seeded with one bug, most taken from QuixBugs, on Claude Haiku 4.5 and Claude Sonnet 5 in Claude Code, six trials per condition. The authors wrote one skill per task, along with the harness and the analysis; ten of the 12 SWE-bench skills stated the change required, which the paper calls a form of solution leakage. They say 12 tasks per set limit what the comparisons can show."
     },
     {
       "id": "leaderboard-harness-audit",
@@ -1053,7 +1053,7 @@
       "date": "2026-12-01",
       "url": "https://arxiv.org/abs/2612.00693",
       "kind": "research",
-      "note": "Preprint, not peer reviewed. Most of its authors are listed as independent researchers; the page also names the University of Washington. An audit of two public leaderboards as the authors froze them, Terminal-Bench 2.0 and SWE-bench Verified: it runs no agents itself. The authors say coverage depends on how they matched model and harness names, and that the groups of recent entries are small."
+      "note": "Preprint. Its arXiv page names the Agent Evaluation Science Symposium 2026 and does not say whether the paper was reviewed. Most of its authors are listed as independent researchers; the page also names the University of Washington. An audit of two public leaderboards as the authors froze them, Terminal-Bench 2.0 on August 26, 2026 and SWE-bench Verified on October 13: it runs no agents itself. The count cited covers the single-model entries in each top 20, 17 and 13 of them. The authors say coverage depends on how they matched model and harness names, and that the groups of recent entries are small."
     },
     {
       "id": "code-mode-cost-pitfalls",
@@ -1064,7 +1064,7 @@
       "date": "2026-12-09",
       "url": "https://arxiv.org/abs/2612.15434",
       "kind": "research",
-      "note": "Preprint, not peer reviewed. Read from the abstract only: the full text was not opened, so which models and tasks lie behind each figure was not checked. Of the six models the abstract names two, a DeepSeek model and GPT-6 Luna. It says the protocol was registered in advance, that a re-run reproduced the two savings, and that a planned replication on a second task suite failed for all four providers."
+      "note": "Preprint, not peer reviewed. Read from the abstract only: the full text was not opened, so which models and tasks lie behind each figure was not checked. Of the six models the abstract names two, a DeepSeek model and GPT-6 Luna. It says the protocol was registered in advance, that the two savings came on the second task suite and not on the first batch, that a re-run reproduced them, and that a planned replication on a second suite failed for all four providers. It does not say how the last two fit together."
     },
     {
       "id": "hatchery-agent-memory",
@@ -1141,7 +1141,7 @@
       "date": "2026-12-14",
       "url": "https://ghuntley.com/agony/",
       "kind": "essay",
-      "note": "One practitioner's advice, with sample prompts and no measurements. He says in the post that he worked at Antithesis until the week before and has joined Shopify, and that the post is not promotion; Antithesis's testing platform and its skills pack feature throughout. The post speaks of running agents in loops without saying how the loops are made."
+      "note": "One practitioner's advice, with sample prompts and no measurements. He says in the post that he worked at Antithesis until the week before and has joined Shopify, and that the post is not promotion; Antithesis's testing platform, its open-source Hegel and Bombadil tools and its skills pack feature throughout. The post speaks of running agents in loops without saying how the loops are made."
     },
     {
       "id": "shapiro-five-levels",
@@ -1306,7 +1306,7 @@
       "date": "2026-12-13",
       "url": "https://developers.openai.com/blog/building-afterlight-with-astra",
       "kind": "vendor",
-      "note": "A post on OpenAI's developer blog about a demonstration built with its own model and coding agent. It gives times for parts of the build, no token count or cost, and does not state the reasoning effort used."
+      "note": "A post on OpenAI's developer blog about a demonstration built with its own model. It names Codex only in two pieces of advice, gives times for parts of the build and no token count or cost, and does not state the reasoning effort used or where its author works."
     },
     {
       "id": "github-copilot-fusion",
@@ -1394,7 +1394,7 @@
       "date": "2026-12-14",
       "url": "https://api-docs.deepseek.com/news/news261214/",
       "kind": "vendor",
-      "note": "A vendor's release announcement for its own model. Its benchmark table and charts are images, which were not read; the text names no license, gives no scores and does not say how any result was measured."
+      "note": "A vendor's release announcement for its own model. Its benchmark table and charts are images, which were not read; the text names no license, gives no scores and does not say how any result was measured. Its own words are that the model is open source and available on Hugging Face and ModelScope."
     },
     {
       "id": "deepseek-computer-use",
@@ -1405,7 +1405,7 @@
       "accessed": "2026-12-14",
       "url": "https://api-docs.deepseek.com/guides/computer_use/",
       "kind": "docs",
-      "note": "A vendor's set-up guide for its own feature. Undated. It covers which apps the agent may control and how approval works, and gives no figures for how reliably the agent completes tasks."
+      "note": "A vendor's set-up guide for its own feature. Undated. The approval it describes, app by app, belongs to DeepSeek's own harness and to the server that harness offers other clients, where a setting can switch it off; the guide says nothing about approval in other apps that have computer use built in. It gives no figures for how reliably the agent completes tasks."
     },
     {
       "id": "venturebeat-deepseek-1214",
@@ -1416,7 +1416,7 @@
       "date": "2026-12-14",
       "url": "https://venturebeat.com/technology/deepseek-v4-1-flash-1214-arrives-as-open-weights-under-mit-license-with-autonomous-desktop-control",
       "kind": "press",
-      "note": "Reporting on the day of release. The scores it gives for the new model are DeepSeek's own; it cites no independent test of them, and says the rivals' figures in its table come from several publishers whose harness and effort settings differ."
+      "note": "Reporting on the day of release. The scores it gives for the new model are DeepSeek's own; it cites no independent test of them, and says the rivals' figures in its table come from several publishers whose harness and effort settings differ. Only DeepSeek's own score is cited from it."
     },
     {
       "id": "aa-leaderboard",
