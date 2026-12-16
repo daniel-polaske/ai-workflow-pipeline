@@ -156,6 +156,17 @@
       "note": "Anecdotal, and used only for pushback. Read from a copy made 36 minutes after the thread began, when it held 130 comments; less than two hours in, it held 450. One commenter who praises the product, anx21, says they work at OpenAI."
     },
     {
+      "id": "hn-oxide-review",
+      "cite": "Hacker News thread on Oxide's review guidance",
+      "title": "Technical Review at Oxide (discussion)",
+      "author": "Hacker News commenters",
+      "publisher": "Hacker News",
+      "date": "2026-12",
+      "url": "https://news.ycombinator.com/item?id=50895419",
+      "kind": "thread",
+      "note": "Anecdotal, and used only for pushback. The thread is on Oxide's RFD 801. Several commenters describe a team or a habit of their own that has cut or dropped human code review; others argue that human review is still needed, and one says his confidence in leaving the models unsupervised has fallen. A commenter with the handle bcantrill, the name of the RFD's author, says it came out of tension observed inside Oxide. Read from a copy made on December 16, when it held 174 comments."
+    },
+    {
       "id": "willison-inflection-points",
       "cite": "Willison",
       "title": "Three LLM inflection points in twelve months",
@@ -722,10 +733,10 @@
       "title": "Claude Code changelog",
       "author": "Anthropic",
       "publisher": "Claude Code Docs",
-      "accessed": "2026-12-15",
+      "accessed": "2026-12-16",
       "url": "https://code.claude.com/docs/en/changelog",
       "kind": "docs",
-      "note": "A vendor's release notes for its own product, one line per change with no further detail. The sandbox change is in version 2.1.341, dated December 9, 2026, which also says the hiding of saved logins is paused in Claude Desktop, with two exceptions; /claude-api harness-audit is in version 2.1.335, dated December 3; the changes to plan mode are in versions 2.1.345, dated December 10, and 2.1.347, dated December 14, which also adds /eval-builder. Only the entries for releases since December 3 were read."
+      "note": "A vendor's release notes for its own product, one line per change with no further detail. The sandbox change is in version 2.1.341, dated December 9, 2026, which also says the hiding of saved logins is paused in Claude Desktop, with two exceptions; /claude-api harness-audit is in version 2.1.335, dated December 3; the changes to plan mode are in versions 2.1.345, dated December 10, and 2.1.347, dated December 14, which also adds /eval-builder; the change to auto memory is in version 2.1.348, dated December 15. Only the entries for releases since December 3 were read."
     },
     {
       "id": "anthropic-claude-ship-docs",
@@ -1111,6 +1122,17 @@
       "note": "Preprint on arXiv, with no venue named; its pages give December 4 and December 8 for the first version. Authors are at PricewaterhouseCoopers U.S., and say the study was run to choose a skill optimizer for an agent platform at a large professional-services firm. Small: four public SkillsBench tasks in the pi coding agent, with GPT-5.5 as both optimizer and task model and five replicates; the held-out tests cover three of the tasks, in runs that start from a skill with one wrong rule inserted. The authors say strong models solve three of the four tasks with no skill, which leaves little room to improve; that they built the broken starting skills and the three agentic optimizers themselves, with time budgets not equalized; and that other designs or larger budgets might behave differently."
     },
     {
+      "id": "gwskills",
+      "cite": "Islam et al.",
+      "title": "gwskills: Curated skills and low-cost Jev routing close the weak-to-frontier agent gap in gravitational-wave research",
+      "author": "Tousif Islam, Zihan Zhou and Digvijay Wadekar",
+      "publisher": "arXiv 2612.10543",
+      "date": "2026-12-03",
+      "url": "https://arxiv.org/abs/2612.10543",
+      "kind": "research",
+      "note": "Preprint on arXiv, with no venue named. Its authors are gravitational-wave researchers at the University of Texas at Austin and Princeton, who also release the 112-skill library. Four research tasks in their own field, scored by expert-written tests on held-out data; the Claude models ran in Claude Code and the open-weight models in a minimal harness. The score Claude Haiku 4.5 reaches with the two skills is that of the worked example supplied with a curated skill. The library and routing experiments used Claude Haiku 4.5 only, mostly with 20 sessions per condition, and one session per task on SkillsBench, where only loading was measured. Among the Claude 5.5 models, its text gives a figure with skills for Sonnet 5.5 only. The router it proposes is a closed model, with no cost figure given; an open-weight router it also tried restored loading on one of the four tasks."
+    },
+    {
       "id": "hatchery-agent-memory",
       "cite": "Kumar, Hatchery",
       "title": "The bitter lesson for agent memory",
@@ -1320,6 +1342,17 @@
       "note": "A podcast episode with Jake Cooper, Railway's founder and chief executive, read from the episode page's notes and takeaways, not the recording. A founder describing his own company, in the host's summary. Antithesis, one of the verification tools the page says Railway uses, is also one of the episode's three sponsors."
     },
     {
+      "id": "orosz-exact",
+      "cite": "Orosz and Klaric, The Pragmatic Engineer",
+      "title": "One dev, a new language, three months: the story of Exact",
+      "author": "Gergely Orosz and Ivan Klaric",
+      "publisher": "The Pragmatic Engineer",
+      "date": "2026-12-15",
+      "url": "https://newsletter.pragmaticengineer.com/p/exact-deepdive",
+      "kind": "press",
+      "note": "Partly behind a paywall; only the open part was read, which stops partway into the fourth of seven sections. Reporting on one developer's project in his own telling: Charlie Cheever, co-founder and chief executive of Expo, with some work from colleagues. Exact is in pre-alpha, and the benchmarks and commit counts are his or his repository's. The article gives two figures for November's commits, over 5,000 and 5,600. It prints the name of the model that writes the code as GPT-Sol 6.2. Its open part does not say whether the specs are written before the code, or how much of the code he reads himself."
+    },
+    {
       "id": "openai-gpt-5-6",
       "cite": "OpenAI",
       "title": "GPT-5.6: Frontier intelligence that scales with your ambition",
@@ -1395,6 +1428,28 @@
       "url": "https://openai.com/index/meet-skydive/",
       "kind": "vendor",
       "note": "A vendor announcing its own product. The speed and benchmark comparisons are its own, against its existing computer use feature running what it calls the same model, GPT-6.1 Terra; it gives no accuracy figure and no error rate, and does not say whether the two task times are averages. At launch it is in the ChatGPT desktop app for macOS, for Pro users outside the European Economic Area, the United Kingdom and Switzerland, and for Business Premium users."
+    },
+    {
+      "id": "openai-enterprise-gap",
+      "cite": "OpenAI",
+      "title": "AI use is accelerating. So is the gap between companies.",
+      "author": "OpenAI",
+      "publisher": "OpenAI",
+      "date": "2026-12-15",
+      "url": "https://openai.com/index/enterprise-ai-in-2027/",
+      "kind": "vendor",
+      "note": "A vendor's report on its own enterprise customers and its own staff; it points to its Enterprise Signals pages for more. Each month it ranks eligible ChatGPT Enterprise organizations by output tokens per active user: frontier firms are the top tenth, and typical firms those between the 45th and 55th percentiles. It does not define eligible or regular use, or say what the firms' percentages are shares of, and it does not address whether token volume tracks results; the figures it gives for frontier firms as a group are all measures of use. It says it has revised how it calculates the gap since its last release, and that OpenAI operates under different constraints than most companies. The customer examples are single companies, one of them given as the customer's own estimate."
+    },
+    {
+      "id": "openai-codex-changelog",
+      "cite": "OpenAI: ChatGPT & Codex changelog",
+      "title": "ChatGPT & Codex changelog",
+      "author": "OpenAI",
+      "publisher": "OpenAI",
+      "accessed": "2026-12-16",
+      "url": "https://learn.chatgpt.com/docs/changelog",
+      "kind": "docs",
+      "note": "A vendor's release notes for its own products, from a couple of lines to a long list of changes per release. Codex CLI 0.178.0 is dated December 15, 2026; the line saying goals use persistent mode is in that release's list of changes, while its headline features mention /goal and /persistent. Only the entries since December 8 were read. The address developers.openai.com/codex/changelog redirects to this page."
     },
     {
       "id": "github-copilot-fusion",
@@ -1516,6 +1571,72 @@
       "url": "https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/",
       "kind": "vendor",
       "note": "A vendor announcing its own product, by a Google vice president whose title covers Labs, the Gemini app and AI Studio. It gives no figures on how often the agent's web work succeeds, and states no usage limits or reliability caveats for it. At launch it is free for eligible users in the United States, Canada, Australia and South Korea, with purchases through Google Pay in the United States only."
+    },
+    {
+      "id": "go-llm-era",
+      "cite": "The Go team",
+      "title": "Go Contributions in the LLM Era",
+      "author": "The Go team",
+      "publisher": "The Go Blog",
+      "date": "2026-12-14",
+      "url": "https://go.dev/blog/llm-era",
+      "kind": "project",
+      "note": "An open-source project's own policy for contributions, signed by the team and not by named people. Its figures are the project's own, given as multiples and one percentage with no counts behind them: change lists over three months against the same months a year earlier, and casual contributions, by which it means those sent as GitHub pull requests or by people with no change landed in the previous six months. The expectations are stated as policy from now on, with room for rough work that is clearly marked as such; an AGENTS.md file for the project, and a statement from new contributors that they follow the policy, are still being explored. What it asks of a contributor is review of their own work; it counts human review among the practices the project holds itself to, and says it is quite likely to need to revisit its stance soon."
+    },
+    {
+      "id": "oxide-rfd-801",
+      "cite": "Cantrill, Oxide RFD 801",
+      "title": "RFD 801 Technical Review at Oxide",
+      "author": "Bryan Cantrill",
+      "publisher": "Oxide Computer Company",
+      "accessed": "2026-12-16",
+      "url": "https://rfd.shared.oxide.computer/rfd/0801",
+      "kind": "guide",
+      "note": "One company's guidance on reviewing its own engineering work, made public as a request for discussion. The page gives its state as discussion and shows no date. It calls itself guidance and does not say it has been adopted as policy. It covers review of all technical work, with or without LLMs, and reports no figures. What it requires a person to have read is the author's own work before review: it sets no rule that a second person approve every line, and says the scope and depth of review depend on the work."
+    },
+    {
+      "id": "jonathannen-loop-engineering",
+      "cite": "Williams",
+      "title": "Principles of Loop Engineering",
+      "author": "Jon Williams",
+      "publisher": "jonathannen.com",
+      "date": "2026-12-14",
+      "url": "https://jonathannen.com/principles-of-loop-engineering/",
+      "kind": "essay",
+      "note": "One practitioner's account of running coding-agent loops, with figures from his own work and no data or code linked. The post itself carries no byline or date: the page it links to for discussion gives both, and his site's about page says he co-founded Culture Amp and Pyn. He says the harness, code review included, is in the codebase at Pyn, but not which project the merge counts and the caps come from, and he names no coding agent or model. The post's throughput chart is an illustration that assumes ten manual reviews a day, not a record of his merges, and it does not say how the hours of builds were measured. It reports no defect caught by the reviewing agents: the figure it gives for review is how well pull requests' descriptions match their diffs."
+    },
+    {
+      "id": "air-ai-hulud",
+      "cite": "Lempert and Shadkhan, AIR",
+      "title": "AI Hulud: A Live Malicious Campaign Targeting AI Agents Is Spreading Through 385 Repositories, Poisoning Configuration Files Agents Load",
+      "author": "Shay Lempert and Ariel Shadkhan",
+      "publisher": "AIR",
+      "date": "2026-12-10",
+      "url": "https://www.air.security/blog-posts/ai-hulud",
+      "kind": "vendor",
+      "note": "A security company's report of a campaign it found, citing no outside confirmation; the report promotes the company's own scanner for agent configuration files, and lists an agent scanner as early access. Its counts differ within the page: 345 repositories across 39 accounts on the night of December 7, more than 400 in about 50 accounts by December 10, and about 385 carrying the files. It saw files planted for Claude Code, Gemini CLI, Cursor and VS Code; other tools are named only in the loader's code. Its summary says the planted files are read the moment the folder is opened, and elsewhere it says a person who clones an affected fork is one trust prompt away from running the loader; it does not say which tools prompt, or for what. The runs it confirms were inside CI pipelines: it analysed the loader without running it, reports no developer's machine or agent session known to have run it, and found no evidence of what reached the attacker's server. It does not say how the first tokens were stolen."
+    },
+    {
+      "id": "techcrunch-ai-hulud",
+      "cite": "Brandom, TechCrunch",
+      "title": "A new kind of cyberattack is targeting coding agents",
+      "author": "Russell Brandom",
+      "publisher": "TechCrunch",
+      "date": "2026-12-15",
+      "url": "https://techcrunch.com/2026/12/15/a-new-kind-of-cyberattack-is-targeting-coding-agents/",
+      "kind": "press",
+      "note": "Reporting on AIR's report, which it credits to Air Security, with comment from the company's chief technology officer and none from the makers of the tools; it does not say the findings were checked independently. It describes the altered files as configuration files, usually Markdown files like Agents.md or Claude.md, where AIR's report lists settings, rules and task files."
+    },
+    {
+      "id": "newton-skydive",
+      "cite": "Newton, Platformer",
+      "title": "OpenAI's Skydive feels like the future",
+      "author": "Casey Newton",
+      "publisher": "Platformer",
+      "date": "2026-12-15",
+      "url": "https://www.platformer.news/openais-skydive-feels-like-the-future/",
+      "kind": "press",
+      "note": "A technology journalist's column: a demonstration by an OpenAI employee at the company's San Francisco offices, then his own trial on the $200-a-month plan, with a few small tasks and no count of successes or failures; he reports delays and no outright failure. The demonstration ran on the $500-a-month Pro plan, the only one with the Fastest setting. What OpenAI keeps and trains on is as the company says."
     },
     {
       "id": "aa-leaderboard",

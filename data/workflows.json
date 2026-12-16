@@ -165,7 +165,8 @@
       "evidence": [
         { "stance": "for", "text": "Thoughtworks lists coding throughput as a measure of productivity under Caution: tokens consumed and the share of AI-generated code are poor proxies for productivity, and targets invite busywork.", "sources": ["tw-coding-throughput"] },
         { "stance": "for", "text": "Simon Willison's review of 2026 notes that tokenmaxxing took off in February; within months Meta was cracking down on token use, Microsoft said it was not the goal, and Uber capped AI spending.", "sources": ["willison-2026-so-far"] },
-        { "stance": "for", "text": "The Anthropic Institute, on the company's own agents: the volume of messages and new code almost certainly overstates how much more productive agents are. In its March-to-October sample, about 75% of agents' code changes were still largely in place a month later, against 85% of people's; code that does not last, it adds, is not necessarily bad.", "sources": ["anthropic-scaling-agents"] }
+        { "stance": "for", "text": "The Anthropic Institute, on the company's own agents: the volume of messages and new code almost certainly overstates how much more productive agents are. In its March-to-October sample, about 75% of agents' code changes were still largely in place a month later, against 85% of people's; code that does not last, it adds, is not necessarily bad.", "sources": ["anthropic-scaling-agents"] },
+        { "stance": "against", "text": "OpenAI's enterprise report of December 15 ranks firms by output tokens per active user and calls the top tenth frontier firms, which it says preview how enterprise AI will evolve in 2027. In November they generated 8.1 times as many output tokens per active user as typical firms, up from 4.9 times in May. It ranks on that measure alone.", "sources": ["openai-enterprise-gap"] }
       ],
       "milestones": [
         { "date": "2026-02", "text": "Tokenmaxxing takes off; within months large companies pull back.", "sources": ["willison-2026-so-far"] }
@@ -298,7 +299,8 @@
         { "stance": "for", "text": "Matteo Vaccari reports that agents do better when told what result is wanted and how to validate it, and that adding instructions on how to get there seems to make them worse.", "sources": ["fowler-tests-as-data"] },
         { "stance": "for", "text": "Zmiev keeps only the requirements-gathering step.", "sources": ["zmiev-bitter-factory"] },
         { "stance": "against", "text": "Thoughtworks lists work specified up front, as in spec-driven development, among the requirements for unattended overnight builds.", "sources": ["tw-unattended-overnight-builds"] },
-        { "stance": "against", "text": "Hacker News commenters cortesoft and codedrift_ defend written specs as what keeps the human and the model aligned over long work, and dbreunig counts spec-driven development as still alive.", "sources": ["hn-bitter-factory"] }
+        { "stance": "against", "text": "Hacker News commenters cortesoft and codedrift_ defend written specs as what keeps the human and the model aligned over long work, and dbreunig counts spec-driven development as still alive.", "sources": ["hn-bitter-factory"] },
+        { "stance": "against", "text": "Charlie Cheever, Expo's co-founder and chief executive, built Exact, a framework now in pre-alpha, and its new language, Contract, mostly alone with agents, The Pragmatic Engineer reports. Exact is defined by roughly 2,000 cross-linked markdown files, among them research notes, RFCs, plans and specs, and the article calls the specs its actual source code, from which the app is generated.", "sources": ["orosz-exact"] }
       ],
       "history": [
         { "date": "2026-12-04", "stage": "dying", "pos": 41, "note": "On the starting list." }
@@ -460,8 +462,8 @@
         { "stance": "for", "text": "By the estimate of Katelyn Lesse, who leads Anthropic's platform engineering, engineers read closely only about a fifth of the code produced when the company rewrote its API in Rust, The Pragmatic Engineer reports. The new API ran in the shadow of the old one until their responses matched.", "sources": ["orosz-anthropic"] },
         { "stance": "for", "text": "Mohamed Hegazy, on Anthropic's developer blog: weekly merged changes grew more than twelvefold in 23 weeks. Earlier in 2026 some teams stamped each other's changes and others ran weeks of backlog. An AI reviewer alone is not enough, he says, if a person must still approve every change. Once zero-approval merges were allowed, people still asked for reviews.", "sources": ["anthropic-code-review-scale"] },
         { "stance": "context", "text": "In Anthropic's move of its Messages API to Rust, a fix went forward only after an engineer had reviewed its pull request, which the authors call an important gate, since an agent can satisfy a verifier cheaply. They also describe people moving to the edge of the loops, writing the rules and checks agents work within.", "sources": ["anthropic-rust-migration"] },
-        { "stance": "context", "text": "Simon Willison notes that whether humans should review agent-written code stayed a huge topic for much of the year.", "sources": ["willison-2026-so-far"] },
-        { "stance": "against", "text": "His own guide still treats filing a pull request with code you have not reviewed yourself as an anti-pattern.", "sources": ["willison-aep-anti-patterns"] }
+        { "stance": "against", "text": "Simon Willison's guide still treats filing a pull request with code you have not reviewed yourself as an anti-pattern.", "sources": ["willison-aep-anti-patterns"] },
+        { "stance": "against", "text": "The Go project's policy of December 14 expects contributors to have reviewed their own change, and to be able to explain every line of it, before asking for review; maintainers may close what falls short unreviewed. Oxide's guidance on review, an RFD by Bryan Cantrill still in discussion, says no code goes up for review that no human has read.", "sources": ["go-llm-era", "oxide-rfd-801"] }
       ],
       "history": [
         { "date": "2026-12-04", "stage": "dying", "pos": 47, "note": "On the starting list." }
@@ -686,7 +688,8 @@
         { "stance": "for", "text": "Thoughtworks makes putting more agents to work a theme of its November Radar: developers run several sessions in parallel, and review capacity and delivery pipelines become the bottleneck.", "sources": ["tw-radar-themes"] },
         { "stance": "for", "text": "Claude Code's docs describe the mechanics: a separate worktree per session so edits cannot collide.", "sources": ["anthropic-cc-best-practices"] },
         { "stance": "context", "text": "Anthropic's research on its own agents: on one extreme day they hit a shared GitHub API limit in 23 of 24 hours, and from March to November about 1 in 1,000 of their main-repository pull requests was closed as a duplicate, likely an undercount, it says. In experiments, saying who owns or does what tended to work best.", "sources": ["anthropic-multi-agent-governance"] },
-        { "stance": "for", "text": "By the Anthropic Institute's count, Anthropic's most-used internal agent platform had about 43,000 agents running at once in October, against about 5,300 employees, and 72% of agents worked in teams of ten or more, up from 1% in March. It calculates that in May an engineer would have needed over ten workweeks to read one workweek of their agents' writing.", "sources": ["anthropic-scaling-agents"] }
+        { "stance": "for", "text": "By the Anthropic Institute's count, Anthropic's most-used internal agent platform had about 43,000 agents running at once in October, against about 5,300 employees, and 72% of agents worked in teams of ten or more, up from 1% in March. It calculates that in May an engineer would have needed over ten workweeks to read one workweek of their agents' writing.", "sources": ["anthropic-scaling-agents"] },
+        { "stance": "for", "text": "Jon Williams, a co-founder of Pyn, caps the open pull requests each agent loop may hold and pauses a loop at its cap: a deep enough backlog, he writes, invites conflicts and a possible logjam. Throughput, in his formula, is set by review capacity and the share merged automatically; the day he merged 100 pull requests, 77 were by hand.", "sources": ["jonathannen-loop-engineering"] }
       ],
       "history": [
         { "date": "2026-12-04", "stage": "alive", "pos": 67, "note": "On the starting list." }
@@ -723,17 +726,20 @@
       "confidence": "settled",
       "verdict": "[[Threat modeling agent data flows]] is needed wherever an agent mixes private data, untrusted content and a way to send things out: a person has to map its data paths.",
       "verdictSources": ["tw-threat-modeling", "tw-toxic-flow-analysis"],
-      "advice": "Map which sessions combine private data, untrusted input and outbound channels, and break at least one leg.",
-      "adviceSources": ["tw-toxic-flow-analysis"],
+      "advice": "Map which sessions combine private data, untrusted input and outbound channels, and break at least one leg. Review changes to agent settings, rules and task files as you would code, and think before you trust a freshly cloned repository in a coding agent.",
+      "adviceSources": ["tw-toxic-flow-analysis", "air-ai-hulud"],
       "caveat": "",
       "caveatSources": [],
       "evidence": [
         { "stance": "for", "text": "Thoughtworks keeps threat modeling in Adopt as a human-led practice that matters most for generative AI, where risks such as prompt injection can slip past automated checks.", "sources": ["tw-threat-modeling"] },
         { "stance": "for", "text": "Its toxic flow analysis technique, in Trial, finds unsafe data paths through agent systems, where the danger is the mix of private data, untrusted content and outside communication.", "sources": ["tw-toxic-flow-analysis"] },
         { "stance": "for", "text": "Daniel Miessler warns that a prompt-injection worm becomes possible once enough people have AI reading their email at the same time.", "sources": ["miessler-ideas"] },
-        { "stance": "context", "text": "On Lenny's Podcast, Simon Willison's segment on prompt injection is titled \"The Challenger disaster that didn't happen\".", "sources": ["willison-lennys-podcast"] },
         { "stance": "for", "text": "Mubelotix, who self-hosts GitLab, found that since version 19.2 it hides a block for AI agents in every work item page, telling them to follow the project's README and AGENTS.md and use GitLab's CLI. The post asks whether GitLab pages are untrusted input even when self-hosted; it reports a GitLab engineering manager agreed the CLI wording was too strong.", "sources": ["dera-gitlab-prompt-injection"] },
-        { "stance": "for", "text": "Anthropic's cybersecurity lead, in a December 11 post for security teams, says to give agents that read logs read-only access under their own identities, to record every query they run, and to treat what the logs contain as untrusted input, since an attacker can plant text there to mislead an agent reading it.", "sources": ["anthropic-defenders"] }
+        { "stance": "for", "text": "Anthropic's cybersecurity lead, in a December 11 post for security teams, says to give agents that read logs read-only access under their own identities, to record every query they run, and to treat what the logs contain as untrusted input, since an attacker can plant text there to mislead an agent reading it.", "sources": ["anthropic-defenders"] },
+        { "stance": "for", "text": "The security company AIR reported on December 10 a campaign, AI Hulud: stolen GitHub tokens were used to plant settings, rules and task files for Claude Code, Gemini CLI, Cursor and VS Code in about 385 repositories, so that, it says, the agent runs a credential stealer when the folder is opened. The runs it confirms were inside CI pipelines.", "sources": ["air-ai-hulud"] }
+      ],
+      "milestones": [
+        { "date": "2026-12-10", "text": "AIR reports AI Hulud, a campaign that plants agent settings, rules and task files in hundreds of GitHub repositories, built to make a coding agent run a credential stealer when the folder is opened.", "sources": ["air-ai-hulud"] }
       ],
       "history": [
         { "date": "2026-12-04", "stage": "alive", "pos": 70, "note": "On the starting list." }
@@ -922,10 +928,10 @@
       "caveatSources": [],
       "evidence": [
         { "stance": "for", "text": "Zmiev says that with GPT-5.6 Sol's computer and browser use, agents became more capable than he is at taking actions in websites and apps.", "sources": ["zmiev-bitter-factory"] },
-        { "stance": "context", "text": "OpenAI's launch post reported 62.6% on the OSWorld 2.0 computer-use benchmark for GPT-5.6 Sol: the best result at the time by its own account, and a long way from solved.", "sources": ["openai-gpt-5-6"] },
         { "stance": "for", "text": "Anthropic's Claude Duet, which left research preview on December 10, can use a remote browser on sites with no connector. By Anthropic's account you can now watch that browser and take over; Duet asks about a third less often before email, calendar and document work, but is still designed to ask before riskier steps like payments and deletions.", "sources": ["anthropic-claude-duet"] },
         { "stance": "for", "text": "DeepSeek's V4.1-Flash-1214, released December 14 as open weights, can by its announcement read the screen and operate a computer in the background, given the right agent framework, permissions and clear instructions. In DeepSeek's harness it controls only apps you approve. VentureBeat reports DeepSeek's own score, 83.3% on OSWorld V2.1; DeepSeek says an overall performance gap remains with leading proprietary models.", "sources": ["deepseek-v4-1-flash-1214", "deepseek-computer-use", "venturebeat-deepseek-1214"] },
         { "stance": "for", "text": "OpenAI's Skydive, rolling out from December 14 in ChatGPT's macOS app, sees the screen, clicks and types as you speak. OpenAI reports OSWorld 2.1 accuracy similar to its existing computer use, at about 2 minutes a task against 11. It pauses a few seconds for review before certain actions, such as sending a message; moving the mouse takes control back.", "sources": ["openai-skydive"] },
+        { "stance": "context", "text": "Casey Newton of Platformer tried Skydive on OpenAI's $200-a-month plan. In his experience it mostly did what he told it, but noticeably slower than demos he had seen on the $500 plan, hanging a moment or two on tasks like resizing a window. Using it on a primary machine, he writes, feels like a nonstarter for people doing sensitive work.", "sources": ["newton-skydive"] },
         { "stance": "against", "text": "On Skydive's Hacker News thread, xnorswap points out that this is complete control of a computer, not just reading email, and asks whether any guardrails run locally or remotely; jesse_dot_id expects it to make more errors than they would on anything complex; pk455 asks why an agent needs a graphical interface, a go-between for people unfamiliar with the terminal.", "sources": ["hn-skydive"] }
       ],
       "milestones": [
