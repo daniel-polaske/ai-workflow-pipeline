@@ -59,8 +59,10 @@ read it, and the rules differ.
 
 **Their website.** Its terms do not allow automated scraping. An unattended
 run must **not** fetch their web pages. The API address the script below calls
-is the one exception on that host. When the owner asks for a re-read in an
-interactive session, the pages may be read in the ordinary way.
+is the one exception on that host. A re-read of their pages happens only when
+the owner asks for one in an interactive session, and it is the owner's call:
+their website terms make no exception for an agent working that way (see
+"Their terms" in the README).
 
 **Their API.** It is made for automated use. On the free plan it returns, for
 each model, the Intelligence Index, the six capability indexes, the cost of an
@@ -117,7 +119,8 @@ In an unattended run:
 5. If `automatedRefresh` is `false`, stop here. Keep what the report says out
    of the pull request and the changelog. Mention only in your closing message
    that levels would change, and how many. The owner switches
-   `automatedRefresh` on.
+   `automatedRefresh` on, and `publish.levels` with it. Never change
+   `automatedRefresh`, `publish` or `notice` in `data/models.json` yourself.
 6. If `automatedRefresh` is `true`, the levels are now written. Carry on to
    step 4, "Refresh the model digest".
 7. Delete any saved files. Never commit the raw list.
@@ -125,9 +128,31 @@ In an unattended run:
 Whichever way the data is read: their figures never go into the data files,
 the changelog or a pull request. The digest holds levels (see `scales` in
 `data/models.json`), written in our own words, with a link to each model's
-page. A level name, a rank ("first on the engineering index") or a plain
-comparison ("about a tenth of the cost") is fine; a table of their numbers is
-not. Keep their credit and the no-endorsement line wherever the digest appears.
+page. A level name or a plain comparison ("about a tenth of the cost") is
+fine; a table of their numbers is not.
+
+A rank is different. A line that gives a model's exact place in one of their
+orderings is repeating one of their data points, not reading them: its rank
+on an index, a leaderboard or a benchmark ("first on the engineering index",
+"last of the fifteen compared"), or that it is the highest or lowest there
+("the most expensive on the leaderboard"). Mark every such line
+`"rank": true`, in `picks` as well as in `use`, `avoid` and `tip`:
+
+```json
+{ "text": "Finance and legal analysis: third on both indexes.", "sources": ["aa-home"], "rank": true }
+```
+
+The pages show a marked line only while `publish.ranks` is on in
+`data/models.json`. A rough place ("among the slowest", "one of the lowest")
+and a comparison among the models profiled here ("the cheapest of the models
+profiled") need no mark. The validator warns when a line reads like a rank
+and is not marked, and `npm test` fails on a warning: mark the line, or say
+it without the place.
+
+The pages and the feed add their credit, and the line saying the digest is
+this site's work and not their view. Do not write either into a statement.
+Their pages are cited like any other source, by id: the page builds the
+"Source: Artificial Analysis (artificialanalysis.ai)" wording itself.
 
 ## 2. Decide what changes
 
@@ -251,7 +276,8 @@ be empty.
 
 - For every level that changed, and every rank the report shows differently
   from what a line claims, rewrite that model's `use`, `avoid` and `tip`
-  lines. Each line gives its reason and cites what it rests on.
+  lines. Each line gives its reason and cites what it rests on. Mark every
+  line that states a rank with `"rank": true`, as step 1 describes.
 - Lines that rest on the API cite the source `aa-api`. Add it to
   `data/sources.json` the first time, with today's date as `accessed`, and
   update that date on each refresh:

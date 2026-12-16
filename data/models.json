@@ -1,4 +1,5 @@
 {
+  "notice": "Based on data from Artificial Analysis. This digest is an independent reading by Daniel Polaske, not by Artificial Analysis, and does not represent their views or endorsement. The MIT license of this repository does not cover this file: their data stays theirs, under their terms.",
   "asOf": "2026-12-04",
   "manualAsOf": "2026-12-04",
   "indexVersion": "Intelligence Index v5.0.2",
@@ -6,6 +7,7 @@
   "attribution": { "name": "Artificial Analysis", "url": "https://artificialanalysis.ai/" },
   "note": "Each model is read at its highest reasoning effort.",
   "automatedRefresh": false,
+  "publish": { "levels": false, "ranks": false },
   "scales": {
     "capability": {
       "label": "Capability",
@@ -95,7 +97,8 @@
       "job": "The hardest long-horizon engineering",
       "reach": "Claude Fable 5.2. On a budget, GPT-6.2 Astra.",
       "why": "Fable ranks first on the Intelligence Index and on the engineering index; Astra sits a few points behind at a fraction of the per-task cost.",
-      "sources": ["aa-leaderboard", "aa-home"]
+      "sources": ["aa-leaderboard", "aa-home"],
+      "rank": true
     },
     {
       "job": "Everyday agentic work at volume",
@@ -107,7 +110,8 @@
       "job": "Finance, accounting and legal analysis",
       "reach": "Gemini 4 Neon.",
       "why": "First on both of those capability indexes.",
-      "sources": ["aa-home"]
+      "sources": ["aa-home"],
+      "rank": true
     },
     {
       "job": "Answers where wrong is worse than \"I don't know\"",
@@ -144,12 +148,12 @@
       "page": "aa-claude-fable-5-2",
       "levels": { "capability": "top", "cost": "highest", "pace": "very-slow", "wait": "minutes", "unsure": "usually-guesses", "recall": "broadest" },
       "use": [
-        { "text": "The hardest long-horizon work, where a wrong turn costs more than the tokens: it ranks first on the Intelligence Index.", "sources": ["aa-leaderboard"] },
-        { "text": "Engineering above all: it ranks first on four of the six capability indexes, engineering among them, along with strategy, healthcare and economics.", "sources": ["aa-home"] }
+        { "text": "The hardest long-horizon work, where a wrong turn costs more than the tokens: it ranks first on the Intelligence Index.", "sources": ["aa-leaderboard"], "rank": true },
+        { "text": "Engineering above all: it ranks first on four of the six capability indexes, engineering among them, along with strategy, healthcare and economics.", "sources": ["aa-home"], "rank": true }
       ],
       "avoid": [
-        { "text": "Bulk, background or fan-out work: the most expensive model per task on the leaderboard by a wide margin, and the slowest profiled here.", "sources": ["aa-leaderboard"] },
-        { "text": "Unverified facts: it has the broadest recall measured, but when it does not know, it answers wrongly more often than it holds back.", "sources": ["aa-claude-fable-5-2", "aa-omniscience"] }
+        { "text": "Bulk, background or fan-out work: the most expensive model per task on the leaderboard by a wide margin, and the slowest profiled here.", "sources": ["aa-leaderboard"], "rank": true },
+        { "text": "Unverified facts: it has the broadest recall measured, but when it does not know, it answers wrongly more often than it holds back.", "sources": ["aa-claude-fable-5-2", "aa-omniscience"], "rank": true }
       ],
       "tip": { "text": "At high effort it scores within three points of its maximum in roughly a third of the time.", "sources": ["aa-claude-fable-5-2"] }
     },
@@ -163,7 +167,7 @@
       "levels": { "capability": "top", "cost": "moderate", "pace": "slow", "wait": "minutes", "unsure": "usually-guesses", "recall": "broad" },
       "use": [
         { "text": "Top-tier work on a budget: within a few points of the leader at a fraction of the per-task cost.", "sources": ["aa-leaderboard"] },
-        { "text": "A steady generalist: third or fourth on all six capability indexes.", "sources": ["aa-home"] }
+        { "text": "A steady generalist: third or fourth on all six capability indexes.", "sources": ["aa-home"], "rank": true }
       ],
       "avoid": [
         { "text": "Unverified facts: like Fable, it answers wrongly more often than it holds back when it does not know.", "sources": ["aa-gpt-6-2-astra"] },
@@ -180,7 +184,7 @@
       "page": "aa-gemini-4-neon",
       "levels": { "capability": "top", "cost": "high", "pace": "slow", "wait": "tens-of-seconds", "unsure": "usually-abstains", "recall": "broad" },
       "use": [
-        { "text": "Finance, accounting and legal analysis: first on both of those capability indexes and second on the other four.", "sources": ["aa-home"] },
+        { "text": "Finance, accounting and legal analysis: first on both of those capability indexes and second on the other four.", "sources": ["aa-home"], "rank": true },
         { "text": "Answers you need to trust: top-tier scores, and it mostly holds back when it does not know.", "sources": ["aa-gemini-4-neon"] }
       ],
       "avoid": [
@@ -199,7 +203,7 @@
       "levels": { "capability": "top", "cost": "high", "pace": "very-slow", "wait": "tens-of-seconds", "unsure": "usually-abstains", "recall": "broad" },
       "use": [
         { "text": "Fact-sensitive work: one of the lowest hallucination rates on the benchmark, with top-tier scores.", "sources": ["aa-omniscience", "aa-gemini-4-carbon"] },
-        { "text": "Finance and legal analysis: third on both indexes.", "sources": ["aa-home"] }
+        { "text": "Finance and legal analysis: third on both indexes.", "sources": ["aa-home"], "rank": true }
       ],
       "avoid": [
         { "text": "Anything time-bound: among the slowest per task here, and lowering the effort saves only a little time.", "sources": ["aa-gemini-4-carbon"] },
@@ -216,7 +220,7 @@
       "levels": { "capability": "strong", "cost": "high", "pace": "slow", "wait": "minutes", "unsure": "often-guesses", "recall": "broad" },
       "use": [
         { "text": "A strong general default, one step below the top tier.", "sources": ["aa-leaderboard"] },
-        { "text": "Healthcare and medical analysis: third on that index, its best showing.", "sources": ["aa-home"] }
+        { "text": "Healthcare and medical analysis: third on that index, its best showing.", "sources": ["aa-home"], "rank": true }
       ],
       "avoid": [
         { "text": "Value-sensitive work: GPT-6.2 Sol scores within two points at about a tenth of the per-task cost.", "sources": ["aa-leaderboard"] },
@@ -237,7 +241,7 @@
       ],
       "avoid": [
         { "text": "Unverified facts: when it does not know, it answers wrongly more often than it holds back.", "sources": ["aa-gpt-6-2-sol"] },
-        { "text": "The specialist domains: sixth to eighth across the capability indexes, behind every top-tier model.", "sources": ["aa-home"] }
+        { "text": "The specialist domains: sixth to eighth across the capability indexes, behind every top-tier model.", "sources": ["aa-home"], "rank": true }
       ],
       "tip": { "text": "At high effort it gives up only a couple of points and finishes in about half the time.", "sources": ["aa-gpt-6-2-sol"] }
     },
@@ -293,7 +297,7 @@
         { "text": "Cost-bounded work that needs more than a light model: the lowest per-task cost here among models in the capable tier or above.", "sources": ["aa-leaderboard"] }
       ],
       "avoid": [
-        { "text": "Finance, strategy, legal and healthcare analysis: last of the fifteen models compared on those four indexes.", "sources": ["aa-home"] },
+        { "text": "Finance, strategy, legal and healthcare analysis: last of the fifteen models compared on those four indexes.", "sources": ["aa-home"], "rank": true },
         { "text": "Interactive use at maximum effort: minutes pass before the first answer token.", "sources": ["aa-gpt-6-1-terra"] }
       ]
     },

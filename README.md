@@ -72,11 +72,13 @@ data/               the content: everything the site says
   site.json         title, address, maintainer, the automerge switch
 src/                templates, validator, colors, stylesheet, the strip graphic,
                     and the page script that runs the lens on it
+  digest.mjs        what the model digest publishes, and how it is credited
 static/fonts/       the typeface, in two files, and its license
 build.mjs           data -> dist/
 scripts/aa-levels.mjs     model levels from Artificial Analysis's free model list
 wrangler.jsonc      tells Cloudflare to serve dist/ as static assets
 docs/UPDATE_PLAYBOOK.md   the procedure for the daily reading
+NOTICE              what the MIT license does not cover: the model digest
 test/               the rules, tested
 .github/workflows/  tests on every pull request; optional auto-merge
 ```
@@ -182,24 +184,53 @@ refreshed.
   where it sits now, and every placement or move has a daily-log entry;
 - no statement runs past 60 words and no quotation past 14;
 - every model level comes from its scale, and every use or avoid line is cited;
+- the model digest says, under `publish`, whether its levels and its rank
+  lines are shown; `automatedRefresh` is off unless `publish.levels` is on;
+  and the digest's file opens with its credit;
 - every internal link and anchor on the built pages resolves.
 
 It warns, without stopping the build, when a source is cited nowhere, when a
 note in the daily log names an entry without saying which way it points, when
 the daily log describes how the site is made (what was checked, what would
 not open, when something was found) where it should say what changed for a
-reader, or when an entry's call does not name its workflow or does not mark
-that name for the page to highlight. The site still publishes; `npm test`
-fails until the warning is dealt with.
+reader, when an entry's call does not name its workflow or does not mark
+that name for the page to highlight, or when a line of the model digest gives
+a model's rank and is not marked `"rank": true`. The site still publishes;
+`npm test` fails until the warning is dealt with.
 
 ## The model digest and Artificial Analysis
 
 The digest is based on data from
 [Artificial Analysis](https://artificialanalysis.ai/). It never repeats their
 figures. It gives levels ("Top tier", "Usually abstains"), assigned by the
-rules in `data/models.json` under `scales`; it credits them and says it is not
-endorsed by them wherever it appears; and it links to each model's page for
-the numbers.
+rules in `data/models.json` under `scales`, and lines saying what to use each
+model for and what to avoid; it credits them, and says it is this site's work
+and not endorsed by them, wherever it appears; and it links to each model's
+page for the numbers.
+
+### What the digest publishes
+
+Two parts of the digest reach the pages only while `data/models.json` switches
+them on, under `publish`. Both ship switched off.
+
+| Switch | What it shows | Why it is a switch |
+| --- | --- | --- |
+| `publish.levels` | the "Levels at a glance" table, the rules behind the levels, and each model's levels | the levels are work derived from their data, and publishing that takes a plan that covers it |
+| `publish.ranks` | every line marked `"rank": true`: a pick, or a use, avoid or tip line | a model's place in one of their orderings is one of their own data points, repeated exactly |
+
+With both off, the digest still gives its picks and each model's lines, less
+the ones marked `rank`. A model whose lines are all marked keeps its name and
+the link to its figures on their site. "Their terms", below, says when each
+switch may go on.
+
+The switches act on the pages and the feed. They do not act on
+`data/models.json` itself, which is public for as long as this repository is,
+levels and rank lines included. [`NOTICE`](NOTICE) says the MIT license does
+not cover that file, and the file says so too, but only a private repository
+takes its contents out of public view.
+
+`src/digest.mjs` holds the switch and the wording of their credit, and
+`test/build.test.mjs` holds the pages and the feed to both.
 
 ### Where each level comes from
 
@@ -227,9 +258,9 @@ is no key: you sign in once.
    connectors its session had when the task was made, so a task made before
    step 1 has to be made again, or have the connector added in its settings.
 3. Leave `automatedRefresh` set to `false` in `data/models.json` unless your
-   plan with them covers publishing what the run derives: see "Their terms"
-   below. While it is `false`, the run reports what would change and writes
-   nothing.
+   plan with them covers publishing what the run derives, and `publish.levels`
+   is on: see "Their terms" below. While it is `false`, the run reports what
+   would change and writes nothing.
 
 One result from the connector cannot hold a page of the list, so the script
 lays out the calls to make, three for each page, and joins the parts:
@@ -282,34 +313,70 @@ subject to their website's Terms of Use and to their
 The points below were read from version 1.1 of those terms, revised August 19,
 2026, and from the plans page in December 2026.
 
+- **What they cover.** Their data, and on a cautious reading it does not
+  matter which way it was read. The terms define their data as what their
+  platform at artificialanalysis.ai and their API make available, without
+  setting the public pages apart, and they bind anyone who registers for API
+  access. Read that way, a level worked out from one of their pages falls
+  under the same rules as one worked out from the API.
 - **Requests.** The free plan allows 100 API requests in each 24-hour window.
   Through the API a run uses one per page of the list. Through the connector,
   signed in, a call counts for half a request, and a run makes three per page.
-- **Credit.** Every plan requires it whenever their data is displayed or
-  shared. The site gives it on every page that shows the digest, in the form
-  the terms ask of derived data: "Based on data from Artificial Analysis",
-  with a line saying the digest is an independent reading and not their view
-  or endorsement.
+- **Who a free key is for.** An organization of fewer than 150 people; the
+  plans page says the same of Pro. Sign in with an organization of your own.
 - **What a free key is for.** Internal use: the data serves your own
   organization's work and stays inside it. The plans page puts it as
   "Internal use only; no redistribution."
-- **What any plan may make public, with credit.** Charts, and brief citations
-  of single data points, so long as the citations do not add up to a table or
-  a machine-readable copy.
+- **What any plan may make public, with credit.** Charts, with their logo
+  showing on the chart, and brief citations of single data points in writing
+  such as an article, so long as the citations do not add up to a table or a
+  machine-readable copy.
 - **What takes a Pro or Commercial plan.** Distributing derived data outside
   your organization. That is the terms' name for work of your own built on
   their data, such as a summary, a chart or an index, from which none of
   their individual figures, scores or rankings can be read back. On a plain
   reading, the levels this site derives are derived data.
+- **A rank is not derived data.** A model's place in one of their orderings
+  ("first on the engineering index") is one of their rankings, read back
+  exactly. It can be published only as a brief citation, and a set of them
+  that rebuilds the top of a leaderboard is not brief.
+- **Credit.** Every plan requires it wherever their data, or work derived
+  from it, leaves your own systems: a page, a feed or a file. The terms give
+  the wording. The site puts "Based on data from Artificial Analysis" wherever
+  the digest appears, with a line saying who made the digest and that it is
+  not their view or endorsement; the feed carries both. Where one of their
+  pages is cited, the citation reads "Source: Artificial Analysis
+  (artificialanalysis.ai)", linked, and then names the page.
+- **What no plan covers without asking.** A product whose main purpose is to
+  rank or compare models, or to guide the choice between them, built on their
+  data: that takes their consent in writing, on any plan. This site's main
+  purpose is the workflow timeline and the digest is one part of it. Ask
+  before the digest becomes the main thing.
+- **Their website.** Its own terms license personal, non-commercial viewing.
+  They do not allow copying or republishing what is on it, or reading it with
+  automated agents or scripts, and they make no exception for an agent
+  working in an interactive session.
 - **Going past a plan.** The terms let them require an upgrade, suspend
   access or end the license.
 
-So `automatedRefresh` ships switched off, and on a free key it should stay
-off. With it off, the daily run reads the list and tells you, in its closing
-message, how many levels would change. That is internal use: nothing read
-from the API reaches the data files, a pull request or the site. To publish
-the levels the run derives, first take a Pro plan or get their agreement in
-writing, then switch it on.
+So `automatedRefresh`, `publish.levels` and `publish.ranks` all ship switched
+off, and on a free key they should stay off. With them off, the daily run
+reads the list and tells you, in its closing message, how many levels would
+change. That is internal use: nothing read from the API reaches the data
+files, a pull request or the site, and the pages show neither the levels nor
+the lines marked `rank`.
+
+To publish the levels, first take a Pro plan or get their agreement in
+writing. Then switch `publish.levels` on, and `automatedRefresh` with it if
+the daily run should keep the levels current. The validator refuses
+`automatedRefresh` without `publish.levels`, because the run would write
+levels that the pages do not show. Switch `publish.ranks` on only when they
+agree that the lines it shows are brief citations.
+
+The picks and the lines that stay on the pages with both switches off are
+short statements in this site's words, each with their credit. Whether that
+many of them still count as brief citations is theirs to say: it is the first
+thing to ask them.
 
 A table of their figures on the page would be redistribution, which the plans
 page puts under the Commercial plan: ask them first.
@@ -341,10 +408,13 @@ Then `npm run format && npm test`.
 
 ## Credits
 
-- Code: MIT (see `LICENSE`).
+- Code: MIT (see `LICENSE`). [`NOTICE`](NOTICE) says what that does not cover.
 - Typeface: [Atkinson Hyperlegible Next](https://github.com/googlefonts/atkinson-hyperlegible-next),
   made by the Braille Institute for readers with low vision. SIL Open Font
   License (see `static/fonts/OFL.txt`).
 - Model digest: based on data from [Artificial Analysis](https://artificialanalysis.ai/).
+  It is an independent reading, not their work, and does not represent their
+  views or endorsement. Their data stays theirs, under their terms, and the
+  MIT license does not cover `data/models.json`.
 - Everything else: the authors listed in [`data/sources.json`](data/sources.json), who
   did the work this site only reads.

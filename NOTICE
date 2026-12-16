@@ -1,0 +1,16 @@
+AI Workflow Pipeline
+Copyright (c) 2026 Daniel Polaske
+
+This repository is offered under the MIT license (see LICENSE), with two
+exceptions.
+
+The model digest. data/models.json is based on data from Artificial Analysis
+(https://artificialanalysis.ai/). The MIT license does not cover it: their
+data stays theirs, under their terms (https://artificialanalysis.ai/data-api),
+and nothing in this repository grants a right to reuse or redistribute it or
+anything derived from it. The digest is an independent reading by Daniel
+Polaske, not by Artificial Analysis, and does not represent their views or
+endorsement.
+
+The typeface. The files under static/fonts/ are Atkinson Hyperlegible Next,
+under the SIL Open Font License (see static/fonts/OFL.txt).

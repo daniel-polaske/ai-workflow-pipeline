@@ -8,6 +8,7 @@ import { MARKED } from './html.mjs';
 import { CHANGE_TYPES, NOTE_STANCES, NOTE_LABEL_WITHOUT_STANCE, TYPES_THAT_NAME_AN_ENTRY } from './changes.mjs';
 import { STAGES, stageOf } from './color.mjs';
 import { isDate, isFullDate, sortKey } from './dates.mjs';
+import { derivedCredit, digestLines, rankTalk } from './digest.mjs';
 
 export const CONFIDENCE = ['settled', 'likely', 'contested', 'early'];
 export const STANCES = ['for', 'against', 'context'];
@@ -278,6 +279,18 @@ export function validate(data) {
   const scales = m.scales ?? {};
   if (!isFullDate(m.manualAsOf)) err('models.json', 'manualAsOf must be YYYY-MM-DD');
   if (typeof m.automatedRefresh !== 'boolean') err('models.json', 'automatedRefresh must be true or false');
+  // What the digest publishes is a setting the owner makes, never a default:
+  // see src/digest.mjs, and "Their terms" in README.md for when each is in order.
+  for (const key of ['levels', 'ranks']) {
+    if (typeof m.publish?.[key] !== 'boolean') err('models.json', `publish.${key} must be true or false`);
+  }
+  if (m.automatedRefresh === true && m.publish?.levels !== true) {
+    err('models.json', 'automatedRefresh is on while publish.levels is off: the daily run would write levels that the pages do not show. Switch them on together, once a plan covers publishing the levels');
+  }
+  // The file is public for as long as the repository is, so it carries their credit itself.
+  if (isText(m.attribution?.name) && !(isText(m.notice) && m.notice.startsWith(`${derivedCredit(m.attribution)}.`))) {
+    err('models.json', `notice must open with "${derivedCredit(m.attribution)}." and go on to say that the digest is not their work or their view`);
+  }
   for (const [key, scale] of Object.entries(scales)) {
     const where = `models.json scales.${key}`;
     if (!isText(scale.label) || !isText(scale.basis)) err(where, 'needs a label and a basis');
@@ -335,6 +348,17 @@ export function validate(data) {
       checkProse(`${where} tip`, model.tip.text);
       checkSources(`${where} tip`, model.tip.sources);
     }
+  }
+
+  // A model's place in one of their orderings is one of their data points, so
+  // a line that gives one is marked, and the pages show it only while
+  // publish.ranks is on. A line that reads like a rank and is not marked is a
+  // warning: reword it, or mark it.
+  for (const { where, text, line } of digestLines({ picks: m.picks, models })) {
+    const at = `models.json ${where}`;
+    if (line.rank !== undefined && typeof line.rank !== 'boolean') err(at, 'rank must be true or false');
+    const found = line.rank === true ? null : rankTalk(text);
+    if (found) warn(at, `reads like a rank ("${found}"); a model's place in one of their orderings is their data point, so mark the line "rank": true, or say it without the place`);
   }
 
   // ---- changelog ----------------------------------------------------------
