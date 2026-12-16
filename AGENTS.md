@@ -29,6 +29,13 @@ npm run levels -- --connector-plan   # the connector calls that fetch the same l
   their data through their connector or their API with `npm run levels`, as
   the playbook describes. Never look for, print or commit an API key. Their
   figures never go into the data files, the changelog or a pull request.
+- What the model digest publishes is set in `data/models.json` under
+  `publish`: its levels, and its lines marked `"rank": true`. Both are off
+  until the owner's plan with Artificial Analysis covers them, and only the
+  owner changes `publish`, `automatedRefresh` or `notice`. Mark every line
+  that gives a model's rank, as the playbook describes. The wording of their
+  credit lives in `src/digest.mjs`, and `test/build.test.mjs` holds the pages
+  and the feed to it: do not reword the credit in a template.
 - The built pages have no inline styles or scripts, so the content security
   policy in `dist/_headers` can stay strict. Keep it that way.
 - The type follows the rules at the top of `src/styles.css`: one typeface, two

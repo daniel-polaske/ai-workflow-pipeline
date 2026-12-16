@@ -1647,7 +1647,7 @@
       "accessed": "2026-12-04",
       "url": "https://artificialanalysis.ai/leaderboards/models",
       "kind": "benchmark",
-      "note": "Independent benchmarker that runs its own measurements and publishes its method. Figures change as models are re-run, so the digest gives levels, not numbers."
+      "note": "Independent benchmarker that runs its own measurements and publishes its method. Figures change as models are re-run, so the digest describes them in words and links to their pages for the numbers."
     },
     {
       "id": "aa-home",

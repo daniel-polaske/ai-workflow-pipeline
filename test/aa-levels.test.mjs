@@ -166,6 +166,10 @@ test('applying the result writes level names and dates, never figures', () => {
   const written = JSON.stringify(next.models);
   for (const figure of ['13.37', '0.25', '150', '80']) assert.ok(!written.includes(figure), `figure ${figure} leaked into the data`);
   assert.deepEqual(models.models[0].levels.cost, 'low', 'the input is not mutated');
+  // What the owner has set stays as it was: a refresh changes levels, not what is published or how it is credited.
+  assert.deepEqual(next.publish, digest.publish);
+  assert.equal(next.notice, digest.notice);
+  assert.deepEqual(next.picks, digest.picks, 'the marks on rank lines survive a refresh');
 });
 
 test('the API client follows pagination and sends the key when it has one', async () => {

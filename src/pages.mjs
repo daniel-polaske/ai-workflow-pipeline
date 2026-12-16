@@ -6,6 +6,7 @@ import { STAGES, STAGE_LABEL, STAGE_ACTION, STAGE_RANGE, colorAt, gradientStops,
 import { longDate, shortDate, sortKey } from './dates.mjs';
 import { strip, stripStages } from './strip.mjs';
 import { sourceWhen } from './cite.mjs';
+import { DERIVED_LEAD, independence, shownDigest } from './digest.mjs';
 
 // ---- wording ---------------------------------------------------------------
 //
@@ -60,7 +61,10 @@ export const glyph = (stage) => raw(`<svg class="glyph glyph-${stage}" viewBox="
 
 const plural = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
 
-/** How many statements cite each source. */
+/** The credit for the digest, with their name linked: "Based on data from Artificial Analysis". */
+const basedOn = (models) => html`${DERIVED_LEAD} <a href="${models.attribution.url}">${models.attribution.name}</a>`;
+
+/** How many statements on the pages cite each source. A statement the digest withholds is not counted. */
 export function citationCounts(data) {
   const counts = new Map();
   const add = (ids) => {
@@ -73,10 +77,11 @@ export function citationCounts(data) {
     for (const e of w.evidence ?? []) add(e.sources);
     for (const m of w.milestones ?? []) add(m.sources);
   }
+  const digest = shownDigest(data.models);
   add(data.models.basisSources);
-  for (const scale of Object.values(data.models.scales)) add([scale.source]);
-  for (const p of data.models.picks) add(p.sources);
-  for (const m of data.models.models) {
+  if (digest.levels) for (const scale of Object.values(data.models.scales)) add([scale.source]);
+  for (const p of digest.picks) add(p.sources);
+  for (const m of digest.models) {
     for (const u of m.use) add(u.sources);
     for (const u of m.avoid) add(u.sources);
     if (m.tip) add(m.tip.sources);
@@ -188,12 +193,13 @@ function workflowEntry(ctx, w, latestDate) {
 
 function picksBlock(ctx, { heading = 'h2', linkToProfiles = true, byline = true } = {}) {
   const m = ctx.data.models;
+  const { picks } = shownDigest(m);
   const open = raw(`<${heading}>`);
   const close = raw(`</${heading}>`);
   return html`${open}Which model for which job${close}
-    ${byline ? html`<p class="byline">Based on data from <a href="${m.attribution.url}">${m.attribution.name}</a>, read on ${shortDate(m.asOf)}${ctx.cite(m.basisSources)}.</p>` : ''}
+    ${byline ? html`<p class="byline">${basedOn(m)}, read on ${shortDate(m.asOf)}${ctx.cite(m.basisSources)}.</p>` : ''}
     <dl class="picks">
-      ${m.picks.map((p) => html`<div class="pick"><dt>${prose(p.job)}</dt><dd><strong>${prose(p.reach)}</strong> ${prose(p.why)}${ctx.cite(p.sources)}</dd></div>`)}
+      ${picks.map((p) => html`<div class="pick"><dt>${prose(p.job)}</dt><dd><strong>${prose(p.reach)}</strong> ${prose(p.why)}${ctx.cite(p.sources)}</dd></div>`)}
     </dl>
     ${linkToProfiles ? html`<p class="more"><a href="${ctx.link('/models/')}">All ${m.models.length} models, with what to use each for and what to avoid</a></p>` : ''}`;
 }
@@ -332,25 +338,30 @@ function licenseText(model) {
 
 export function modelsPage(ctx) {
   const m = ctx.data.models;
+  // Which levels and lines are published is set in the data: see src/digest.mjs.
+  const digest = shownDigest(m);
   const scaleKeys = Object.keys(m.scales);
+  const lines = (items) => html`<ul class="uses">${items.map((u) => html`<li>${prose(u.text)}${ctx.cite(u.sources)}</li>`)}</ul>`;
   const main = html`
     <section class="page-head">
       <h1>Model digest</h1>
       <p class="lede">What to use each leading model for, and what to avoid. Test on your own tasks before you commit: benchmarks are not your workload.</p>
-      <p class="byline">Based on data from <a href="${m.attribution.url}">${m.attribution.name}</a>. ${refreshLine(m)} ${m.indexVersion}${ctx.cite(m.basisSources)}. ${prose(m.note)} This digest is an independent reading and does not represent their views or endorsement.</p>
+      <p class="byline">${basedOn(m)}. ${refreshLine(m)} ${m.indexVersion}${ctx.cite(m.basisSources)}. ${prose(m.note)} ${independence(ctx.data.site, m.attribution, 'This digest')}</p>
     </section>
 
     <section class="digest">
       ${picksBlock(ctx, { linkToProfiles: false, byline: false })}
     </section>
 
-    <section class="levels-table">
+    ${
+      digest.levels
+        ? html`<section class="levels-table">
       <h2>Levels at a glance</h2>
       <div class="table-wrap" tabindex="0" role="region" aria-label="Levels for each model">
         <table>
           <thead><tr><th scope="col">Model</th>${scaleKeys.map((k) => html`<th scope="col">${m.scales[k].label}</th>`)}</tr></thead>
           <tbody>
-            ${m.models.map(
+            ${digest.models.map(
               (model) => html`<tr><th scope="row"><a href="${ctx.link('/models/', `m-${model.id}`)}">${model.name}</a></th>${scaleKeys.map((k) => html`<td>${m.scales[k].levels[model.levels[k]]}</td>`)}</tr>`,
             )}
           </tbody>
@@ -362,21 +373,27 @@ export function modelsPage(ctx) {
           ${scaleKeys.map((k) => html`<div><dt>${m.scales[k].label}</dt><dd>${prose(m.scales[k].basis)}${ctx.cite([m.scales[k].source])}. ${prose(m.scales[k].rule)}</dd></div>`)}
         </dl>
       </details>
-    </section>
+    </section>`
+        : ''
+    }
 
     <section class="models">
       <h2>Model by model</h2>
-      ${m.models.map(
+      ${digest.models.map(
         (model) => html`<article class="model" id="m-${model.id}">
         <h3>${model.name}</h3>
         <p class="model-meta">${model.maker}. Released ${shortDate(model.released)}. ${prose(licenseText(model))}. <a href="${ctx.sourcesById.get(model.page).url}">Its figures on ${m.attribution.name}</a></p>
-        <dl class="levels">
+        ${
+          digest.levels
+            ? html`<dl class="levels">
           ${scaleKeys.map((k) => html`<div><dt>${m.scales[k].label}</dt><dd>${m.scales[k].levels[model.levels[k]]}</dd></div>`)}
-        </dl>
-        <h4>Use it for</h4>
-        <ul class="uses">${model.use.map((u) => html`<li>${prose(u.text)}${ctx.cite(u.sources)}</li>`)}</ul>
-        <h4>Not for</h4>
-        <ul class="uses">${model.avoid.map((u) => html`<li>${prose(u.text)}${ctx.cite(u.sources)}</li>`)}</ul>
+        </dl>`
+            : ''
+        }
+        ${model.use.length ? html`<h4>Use it for</h4>
+        ${lines(model.use)}` : ''}
+        ${model.avoid.length ? html`<h4>Not for</h4>
+        ${lines(model.avoid)}` : ''}
         ${model.tip ? html`<p class="tip"><span class="lead">Tip.</span> ${prose(model.tip.text)}${ctx.cite(model.tip.sources)}</p>` : ''}
       </article>`,
       )}
@@ -450,7 +467,8 @@ export function startPage(ctx) {
   // One entry walked through, so the steps are not abstract. Everything said
   // about it is read from its own data, so the example cannot go stale.
   const example = byId.get('instruction-bloat') ?? workflows.find((w) => w.stage === 'dying') ?? workflows[0];
-  const topTier = m.scales.capability?.levels?.top;
+  // The digest marks its strongest models with a level only while it shows levels.
+  const topTier = shownDigest(m).levels ? m.scales.capability?.levels?.top : null;
   const feed = ctx.single ? '' : html` Or follow the <a href="${ctx.asset('feed.xml')}">feed</a> in a feed reader, and the changes come to you.`;
 
   // The words a newcomer meets on the timeline, most used first.
@@ -624,7 +642,7 @@ function footer(ctx) {
   const repo = site.repository;
   return html`<footer class="site-foot">
     <p>Drafted by an AI agent and reviewed by ${site.maintainer.url ? html`<a href="${site.maintainer.url}">${site.maintainer.name}</a>` : site.maintainer.name}. Updated ${shortDate(changelog.entries[0].date)}.</p>
-    <p>The model digest is an independent reading based on data from <a href="${models.attribution.url}">${models.attribution.name}</a>, and does not represent their views or endorsement.</p>
+    <p>The model digest is based on data from <a href="${models.attribution.url}">${models.attribution.name}</a>. ${independence(site, models.attribution, 'It')}</p>
     <p class="foot-links"><a href="${ctx.link('/sources/')}">Sources and method</a>${ctx.single ? '' : html` <a href="${ctx.asset('feed.xml')}">Feed</a>`}${repo?.public && repo.url ? html` <a href="${repo.url}">Source</a>` : ''}</p>
   </footer>`;
 }

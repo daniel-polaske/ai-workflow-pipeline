@@ -102,6 +102,31 @@ test('citations name the source and its date, and link to it', () => {
   assert.throws(() => cite(['missing']), /Unknown source/);
 });
 
+test('pages of a publisher whose terms set the wording are cited under its credit, after the other sources', () => {
+  const sources = [
+    { id: 'a', cite: 'Willison', title: 'A post', author: 'Simon Willison', publisher: 'simonwillison.net', date: '2026-11-24', url: 'https://example.com/a' },
+    { id: 'board', cite: 'Bench Co leaderboard', title: 'Leaderboard', publisher: 'Bench Co', accessed: '2026-12-04', url: 'https://bench.example/leaderboards' },
+    { id: 'model', cite: 'Bench Co: Alpha 1', title: 'Alpha 1: model page', publisher: 'Bench Co', accessed: '2026-12-05', url: 'https://www.bench.example/models/alpha-1' },
+    { id: 'bare', cite: 'Bench Co', title: 'Home', publisher: 'Bench Co', accessed: '2026-12-06', url: 'https://data.bench.example/' },
+    { id: 'lookalike', cite: 'Not Bench', title: 'Another site', publisher: 'Someone else', date: '2026-12-01', url: 'https://notbench.example/' },
+  ];
+  const credit = { name: 'Bench Co', url: 'https://bench.example/' };
+  const { cite, list } = makeCiter(sources, { credit });
+  const opening = '<a href="https://bench.example/">Source: Bench Co (bench.example)</a>: ';
+  // Their name comes off the front of each page's short name, since the credit has just given it.
+  assert.equal(
+    String(cite(['board', 'a', 'model'])),
+    ` <span class="cite">(<a href="https://example.com/a" title="A post. Simon Willison. simonwillison.net">Willison, Nov 24, 2026</a>; ${opening}` +
+      '<a href="https://bench.example/leaderboards" title="Leaderboard. Bench Co">leaderboard, read Dec 4, 2026</a>; ' +
+      '<a href="https://www.bench.example/models/alpha-1" title="Alpha 1: model page. Bench Co">Alpha 1, read Dec 5, 2026</a>)</span>',
+  );
+  // A page with no name of its own is cited by its date, and a subdomain of their site is theirs.
+  assert.equal(list(['bare'], { titles: false }), `${opening}<a href="https://data.bench.example/">read Dec 6, 2026</a>`);
+  // A site that only looks like theirs is cited like any other, and so is everything when no credit is set.
+  assert.equal(list(['lookalike'], { titles: false }), '<a href="https://notbench.example/">Not Bench, Dec 1, 2026</a>');
+  assert.equal(makeCiter(sources).list(['board'], { titles: false }), '<a href="https://bench.example/leaderboards">Bench Co leaderboard, read Dec 4, 2026</a>');
+});
+
 test('the strip draws one line per workflow, and the stage names under it link to each stage', () => {
   const workflows = [
     { id: 'one', name: 'One & only', stage: 'dead', pos: 10 },
