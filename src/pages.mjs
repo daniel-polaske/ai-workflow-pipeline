@@ -6,7 +6,6 @@ import { STAGES, STAGE_LABEL, STAGE_ACTION, STAGE_RANGE, colorAt, gradientStops,
 import { longDate, shortDate, sortKey } from './dates.mjs';
 import { strip, stripStages } from './strip.mjs';
 import { sourceWhen } from './cite.mjs';
-import { DERIVED_LEAD, independence, shownDigest } from './digest.mjs';
 
 // ---- wording ---------------------------------------------------------------
 //
@@ -42,7 +41,6 @@ const KIND_ORDER = ['guide', 'essay', 'research', 'radar', 'docs', 'vendor', 'be
 const NAV = [
   { path: '/start/', label: 'Start here' },
   { path: '/', label: 'Timeline' },
-  { path: '/models/', label: 'Models' },
   { path: '/log/', label: 'Daily log' },
   { path: '/sources/', label: 'Sources and method' },
 ];
@@ -61,10 +59,7 @@ export const glyph = (stage) => raw(`<svg class="glyph glyph-${stage}" viewBox="
 
 const plural = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
 
-/** The credit for the digest, with their name linked: "Based on data from Artificial Analysis". */
-const basedOn = (models) => html`${DERIVED_LEAD} <a href="${models.attribution.url}">${models.attribution.name}</a>`;
-
-/** How many statements on the pages cite each source. A statement the digest withholds is not counted. */
+/** How many statements cite each source. */
 export function citationCounts(data) {
   const counts = new Map();
   const add = (ids) => {
@@ -76,15 +71,6 @@ export function citationCounts(data) {
     add(w.caveatSources);
     for (const e of w.evidence ?? []) add(e.sources);
     for (const m of w.milestones ?? []) add(m.sources);
-  }
-  const digest = shownDigest(data.models);
-  add(data.models.basisSources);
-  if (digest.levels) for (const scale of Object.values(data.models.scales)) add([scale.source]);
-  for (const p of digest.picks) add(p.sources);
-  for (const m of digest.models) {
-    for (const u of m.use) add(u.sources);
-    for (const u of m.avoid) add(u.sources);
-    if (m.tip) add(m.tip.sources);
   }
   for (const entry of data.changelog.entries) for (const item of entry.items ?? []) add(item.sources);
   return counts;
@@ -191,19 +177,6 @@ function workflowEntry(ctx, w, latestDate) {
   </article>`;
 }
 
-function picksBlock(ctx, { heading = 'h2', linkToProfiles = true, byline = true } = {}) {
-  const m = ctx.data.models;
-  const { picks } = shownDigest(m);
-  const open = raw(`<${heading}>`);
-  const close = raw(`</${heading}>`);
-  return html`${open}Which model for which job${close}
-    ${byline ? html`<p class="byline">${basedOn(m)}, read on ${shortDate(m.asOf)}${ctx.cite(m.basisSources)}.</p>` : ''}
-    <dl class="picks">
-      ${picks.map((p) => html`<div class="pick"><dt>${prose(p.job)}</dt><dd><strong>${prose(p.reach)}</strong> ${prose(p.why)}${ctx.cite(p.sources)}</dd></div>`)}
-    </dl>
-    ${linkToProfiles ? html`<p class="more"><a href="${ctx.link('/models/')}">All ${m.models.length} models, with what to use each for and what to avoid</a></p>` : ''}`;
-}
-
 /**
  * The lens: a slider that magnifies part of the overview strip and shows what
  * to do about the workflow in focus. It ships hidden, and src/client.js
@@ -237,19 +210,17 @@ function lensBlock(ctx, count) {
 const AREA_TEXT = {
   '/start/': () => 'New to this? Learn how to read it, act on it and keep up.',
   '/': ({ workflows }) => `See which of ${workflows} workflows to stop, wind down, keep or try.`,
-  '/models/': ({ models }) => `Choose among ${models} models for each job, and see what each is not for.`,
   '/log/': () => 'Check what changed, and what to do about it.',
 };
 
 /**
- * The site's areas, named right under the headline. The front page is long,
- * and the model digest sits at the end of it: without this, a reader who does
- * not scroll that far never learns the digest or the daily log exist. The
- * names are the navigation's own, and each line says what to do there. The
- * first line sends a newcomer to the page that explains the rest.
+ * The site's areas, named right under the headline. The front page is long:
+ * without this, a reader who does not scroll never learns the daily log
+ * exists. The names are the navigation's own, and each line says what to do
+ * there. The first line sends a newcomer to the page that explains the rest.
  */
 function areasBlock(ctx) {
-  const counts = { workflows: ctx.data.workflows.workflows.length, models: ctx.data.models.models.length };
+  const counts = { workflows: ctx.data.workflows.workflows.length };
   const areas = NAV.filter((n) => AREA_TEXT[n.path]);
   return html`<nav class="areas" aria-label="What is on this site">
         <ul>
@@ -305,11 +276,7 @@ export function timelinePage(ctx) {
     </div>
     </div>
 
-    <p class="scope">${prose(data.workflows.scope)} <button type="button" class="toggle-all" hidden>Open all evidence</button></p>
-
-    <section class="digest" id="picks">
-      ${picksBlock(ctx)}
-    </section>`;
+    <p class="scope">${prose(data.workflows.scope)} <button type="button" class="toggle-all" hidden>Open all evidence</button></p>`;
 
   return {
     path: '/',
@@ -317,93 +284,6 @@ export function timelinePage(ctx) {
     title: `${data.site.title}: ${data.site.tagline.charAt(0).toLowerCase()}${data.site.tagline.slice(1)}`,
     fullTitle: true,
     description: data.site.description,
-    main,
-  };
-}
-
-// ---- models page ---------------------------------------------------------------
-
-/** When the levels were read: one date, or two once some levels are refreshed more often than the rest. */
-function refreshLine(m) {
-  if (!m.automatedRefresh) return `Read on ${shortDate(m.asOf)}.`;
-  const names = (mode) => Object.values(m.scales).filter((scale) => scale.refresh === mode).map((scale) => scale.label.toLowerCase());
-  const list = (items) => (items.length > 1 ? `${items.slice(0, -1).join(', ')} and ${items.at(-1)}` : items[0]);
-  const often = list(names('api'));
-  return `${often.charAt(0).toUpperCase()}${often.slice(1)} read on ${shortDate(m.asOf)}; ${list(names('manual'))} on ${shortDate(m.manualAsOf)}.`;
-}
-
-function licenseText(model) {
-  return model.license === 'open' ? model.licenseNote ?? 'Open weights' : 'Proprietary';
-}
-
-export function modelsPage(ctx) {
-  const m = ctx.data.models;
-  // Which levels and lines are published is set in the data: see src/digest.mjs.
-  const digest = shownDigest(m);
-  const scaleKeys = Object.keys(m.scales);
-  const lines = (items) => html`<ul class="uses">${items.map((u) => html`<li>${prose(u.text)}${ctx.cite(u.sources)}</li>`)}</ul>`;
-  const main = html`
-    <section class="page-head">
-      <h1>Model digest</h1>
-      <p class="lede">What to use each leading model for, and what to avoid. Test on your own tasks before you commit: benchmarks are not your workload.</p>
-      <p class="byline">${basedOn(m)}. ${refreshLine(m)} ${m.indexVersion}${ctx.cite(m.basisSources)}. ${prose(m.note)} ${independence(ctx.data.site, m.attribution, 'This digest')}</p>
-    </section>
-
-    <section class="digest">
-      ${picksBlock(ctx, { linkToProfiles: false, byline: false })}
-    </section>
-
-    ${
-      digest.levels
-        ? html`<section class="levels-table">
-      <h2>Levels at a glance</h2>
-      <div class="table-wrap" tabindex="0" role="region" aria-label="Levels for each model">
-        <table>
-          <thead><tr><th scope="col">Model</th>${scaleKeys.map((k) => html`<th scope="col">${m.scales[k].label}</th>`)}</tr></thead>
-          <tbody>
-            ${digest.models.map(
-              (model) => html`<tr><th scope="row"><a href="${ctx.link('/models/', `m-${model.id}`)}">${model.name}</a></th>${scaleKeys.map((k) => html`<td>${m.scales[k].levels[model.levels[k]]}</td>`)}</tr>`,
-            )}
-          </tbody>
-        </table>
-      </div>
-      <details class="rules">
-        <summary>What the levels mean</summary>
-        <dl>
-          ${scaleKeys.map((k) => html`<div><dt>${m.scales[k].label}</dt><dd>${prose(m.scales[k].basis)}${ctx.cite([m.scales[k].source])}. ${prose(m.scales[k].rule)}</dd></div>`)}
-        </dl>
-      </details>
-    </section>`
-        : ''
-    }
-
-    <section class="models">
-      <h2>Model by model</h2>
-      ${digest.models.map(
-        (model) => html`<article class="model" id="m-${model.id}">
-        <h3>${model.name}</h3>
-        <p class="model-meta">${model.maker}. Released ${shortDate(model.released)}. ${prose(licenseText(model))}. <a href="${ctx.sourcesById.get(model.page).url}">Its figures on ${m.attribution.name}</a></p>
-        ${
-          digest.levels
-            ? html`<dl class="levels">
-          ${scaleKeys.map((k) => html`<div><dt>${m.scales[k].label}</dt><dd>${m.scales[k].levels[model.levels[k]]}</dd></div>`)}
-        </dl>`
-            : ''
-        }
-        ${model.use.length ? html`<h4>Use it for</h4>
-        ${lines(model.use)}` : ''}
-        ${model.avoid.length ? html`<h4>Not for</h4>
-        ${lines(model.avoid)}` : ''}
-        ${model.tip ? html`<p class="tip"><span class="lead">Tip.</span> ${prose(model.tip.text)}${ctx.cite(model.tip.sources)}</p>` : ''}
-      </article>`,
-      )}
-    </section>`;
-
-  return {
-    path: '/models/',
-    slug: 'models',
-    title: 'Model digest',
-    description: `What to use each leading model for and what to avoid, based on data from ${m.attribution.name} read on ${shortDate(m.asOf)}.`,
     main,
   };
 }
@@ -423,7 +303,7 @@ export function logPage(ctx) {
     path: '/log/',
     slug: 'log',
     title: 'Daily log',
-    description: 'What changed each day on the timeline and in the model digest, and what to do about it.',
+    description: 'What changed each day on the timeline, and what to do about it.',
     main,
   };
 }
@@ -453,7 +333,7 @@ function confidenceDefs() {
  */
 export function startPage(ctx) {
   const { data } = ctx;
-  const { site, models: m } = data;
+  const { site } = data;
   const workflows = data.workflows.workflows;
   const byId = new Map(workflows.map((w) => [w.id, w]));
   const inStage = (stage) => workflows.filter((w) => w.stage === stage).length;
@@ -467,14 +347,12 @@ export function startPage(ctx) {
   // One entry walked through, so the steps are not abstract. Everything said
   // about it is read from its own data, so the example cannot go stale.
   const example = byId.get('instruction-bloat') ?? workflows.find((w) => w.stage === 'dying') ?? workflows[0];
-  // The digest marks its strongest models with a level only while it shows levels.
-  const topTier = shownDigest(m).levels ? m.scales.capability?.levels?.top : null;
   const feed = ctx.single ? '' : html` Or follow the <a href="${ctx.asset('feed.xml')}">feed</a> in a feed reader, and the changes come to you.`;
 
   // The words a newcomer meets on the timeline, most used first.
   const words = [
     ['Workflow', 'A repeatable way of working with an AI model: a prompting habit, a set-up, a review step.'],
-    ['Frontier model', `One of the most capable models available now.${topTier ? ` The model digest marks them “${topTier}”.` : ''}`],
+    ['Frontier model', 'One of the most capable models available now.'],
     ['Agent', 'A model working in a loop: it reads, uses tools, checks the result and carries on until the task is done.'],
     ['Harness', 'The program around the model that gives it tools, files, memory and rules. A coding agent’s app is a harness.'],
     ['Tool', 'Something an agent can do besides write text: run a command, read a file, search the web.'],
@@ -489,13 +367,13 @@ export function startPage(ctx) {
   const main = html`
     <section class="page-head">
       <h1>Start here</h1>
-      <p class="lede">AI models change faster than working habits. This guide tells you which habits to stop, wind down, keep and try, and which model to use for which job.</p>
+      <p class="lede">AI models change faster than working habits. This guide tells you which habits to stop, wind down, keep and try.</p>
     </section>
 
     <section class="method">
       <h2>What this is for</h2>
       <p>A way of working with an AI model goes out of date. The careful prompt, the extra review step or the elaborate set-up that helped an older model can cost time, money or quality with a newer one. From the inside it is hard to tell which habits those are.</p>
-      <p>This guide keeps track. The <a href="${ctx.link('/')}">timeline</a> sorts ${workflows.length} ways of working, which it calls workflows, along a line from dead to being born. It says what to do about each one and shows the sources behind the call. The <a href="${ctx.link('/models/')}">model digest</a> says which of ${m.models.length} models to use for which job. The <a href="${ctx.link('/log/')}">daily log</a> records what changed each day.</p>
+      <p>This guide keeps track. The <a href="${ctx.link('/')}">timeline</a> sorts ${workflows.length} ways of working, which it calls workflows, along a line from dead to being born. It says what to do about each one and shows the sources behind the call. The <a href="${ctx.link('/log/')}">daily log</a> records what changed each day.</p>
 
       <h2>How it works</h2>
       <p>Every workflow sits in one of four stages, and the stage tells you what to do:</p>
@@ -510,7 +388,7 @@ export function startPage(ctx) {
       </ol>
       <p>How sure a call is tells you how firmly to act:</p>
       ${confidenceDefs()}
-      <p>${prose(data.workflows.scope)} The model digest reads the same way as the timeline: a pick for each kind of job, then each model with what to use it for and what it is not for.</p>
+      <p>${prose(data.workflows.scope)}</p>
       <p>An AI agent drafts each day’s update from <a href="${ctx.link('/sources/', 'watchlist')}">a list of sources it checks daily</a>, and ${maintainer} reviews it before it is published. Every statement on the timeline links to <a href="${ctx.link('/sources/', 'cited')}">its source</a>, so you can check it yourself. It will be wrong sometimes.</p>
 
       <h2>How to act on it</h2>
@@ -533,8 +411,8 @@ export function startPage(ctx) {
 
       <h2>How to keep up</h2>
       <p><strong>Every day, two minutes.</strong> Open the <a href="${ctx.link('/')}">front page</a> and read <a href="${ctx.link('/', 'today')}">Latest</a>. The line in bold names the change, and the sentence after it says what to do differently. On many days that is nothing.${feed}</p>
-      <p><strong>Every week, fifteen minutes.</strong> Open the <a href="${ctx.link('/log/')}">daily log</a> and skim the week. Follow each Moved, New and Confidence item to its entry, and decide whether it changes how you work. Then look over <a href="${ctx.link('/models/')}">which model for which job</a>.</p>
-      <p><strong>At every model release.</strong> Go through your own prompts and set-up, and delete what the new model no longer needs: see ${entry('reaudit-each-release', 'the entry on re-auditing at every model release')}. Then check the <a href="${ctx.link('/models/')}">model digest</a> for the new model.</p>
+      <p><strong>Every week, fifteen minutes.</strong> Open the <a href="${ctx.link('/log/')}">daily log</a> and skim the week. Follow each Moved, New and Confidence item to its entry, and decide whether it changes how you work.</p>
+      <p><strong>At every model release.</strong> Go through your own prompts and set-up, and delete what the new model no longer needs: see ${entry('reaudit-each-release', 'the entry on re-auditing at every model release')}.</p>
 
       <h2>Words you will meet</h2>
       <dl class="defs">
@@ -577,7 +455,7 @@ export function sourcesPage(ctx) {
 
       <h2>The rules</h2>
       <ol class="rules-list">
-        <li>Every statement on the timeline, in the model digest and in the daily log cites at least one source. What to do is this site’s advice, cited where it comes from a source.</li>
+        <li>Every statement on the timeline and in the daily log cites at least one source. What to do is this site’s advice, cited where it comes from a source.</li>
         <li>A settled call has support from two independent sites and no evidence against. A contested call shows the other side.</li>
         <li>Vendors are cited on their own products and labeled as vendors. Threads are cited only for pushback, by handle.</li>
         <li>A workflow moves only when a source gives a reason, and each move is dated in the daily log.</li>
@@ -621,7 +499,7 @@ export function notFoundPage(ctx) {
   const main = html`
     <section class="page-head">
       <h1>Nothing at this address</h1>
-      <p class="lede">The page may have moved. The <a href="${ctx.link('/')}">timeline</a> has every workflow, and the <a href="${ctx.link('/log/')}">daily log</a> has every change.</p>
+      <p class="lede">The page may have moved or been taken down. The <a href="${ctx.link('/')}">timeline</a> has every workflow, and the <a href="${ctx.link('/log/')}">daily log</a> has every change to it.</p>
     </section>`;
   return { path: '/404.html', slug: 'notfound', title: 'Nothing at this address', description: 'Page not found.', main };
 }
@@ -638,11 +516,10 @@ function header(ctx, currentPath) {
 }
 
 function footer(ctx) {
-  const { site, models, changelog } = ctx.data;
+  const { site, changelog } = ctx.data;
   const repo = site.repository;
   return html`<footer class="site-foot">
     <p>Drafted by an AI agent and reviewed by ${site.maintainer.url ? html`<a href="${site.maintainer.url}">${site.maintainer.name}</a>` : site.maintainer.name}. Updated ${shortDate(changelog.entries[0].date)}.</p>
-    <p>The model digest is based on data from <a href="${models.attribution.url}">${models.attribution.name}</a>. ${independence(site, models.attribution, 'It')}</p>
     <p class="foot-links"><a href="${ctx.link('/sources/')}">Sources and method</a>${ctx.single ? '' : html` <a href="${ctx.asset('feed.xml')}">Feed</a>`}${repo?.public && repo.url ? html` <a href="${repo.url}">Source</a>` : ''}</p>
   </footer>`;
 }

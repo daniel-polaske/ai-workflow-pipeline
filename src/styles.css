@@ -30,10 +30,10 @@
 
   /* The sizes. The root size grows a little with the screen, from 18px on a
    * phone to 20px on a desk, so these do too. */
-  --size-small: 0.9rem; /* labels, bylines, tables, citations */
+  --size-small: 0.9rem; /* labels and citations */
   --size-text: 1rem; /* everything meant to be read */
   --size-lead: 1.15rem; /* the opening paragraph of a page */
-  --size-name: 1.2rem; /* the name of a workflow or a model */
+  --size-name: 1.2rem; /* the name of a workflow */
   --size-section: 1.5rem; /* section headings */
   --size-title: clamp(1.9rem, 1.5rem + 2vw, 2.6rem); /* page titles and the four stage headings */
 
@@ -204,8 +204,7 @@ strong,
 
 .page > .hero,
 .page > .strip,
-.page > .tl-wrap,
-.page > .levels-table {
+.page > .tl-wrap {
   max-width: none;
 }
 
@@ -352,11 +351,6 @@ strong,
 
 .page-head h1 {
   font-size: var(--size-title);
-}
-
-.byline {
-  color: var(--ink-2);
-  font-size: var(--size-small);
 }
 
 /* ---- the overview strip ------------------------------------------------ */
@@ -699,9 +693,6 @@ strong,
 }
 
 .reading h2,
-.digest h2,
-.levels-table h2,
-.models > h2,
 .method h2,
 .watch h2,
 .cited h2 {
@@ -964,8 +955,7 @@ details > summary:hover {
   border-left-color: var(--ink-3);
 }
 
-.wf-more h4,
-.model h4 {
+.wf-more h4 {
   margin-top: 1rem;
   font-size: var(--size-small);
 }
@@ -1038,89 +1028,14 @@ details > summary:hover {
   }
 }
 
-/* ---- model digest ------------------------------------------------------ */
+/* ---- lists of terms and of advice --------------------------------------- */
 
-.digest {
-  margin-top: 3rem;
-  padding-top: 2rem;
-  border-top: 1px solid var(--rule);
-}
-
-.page-models .digest {
-  border-top: 0;
-  padding-top: 0;
-  margin-top: 2.2rem;
-}
-
-.picks {
-  margin: 1rem 0 0;
-  display: grid;
-  gap: 0.95rem;
-}
-
-.pick dt {
-  color: var(--ink-2);
-}
-
-.pick dd {
-  margin: 0.05rem 0 0;
-}
-
-.levels-table {
-  margin-top: 2.8rem;
-}
-
-.table-wrap {
-  overflow-x: auto;
-  margin-top: 0.8rem;
-}
-
-table {
-  border-collapse: collapse;
-  width: 100%;
-  min-width: 46rem;
-  font-size: var(--size-small);
-}
-
-th,
-td {
-  text-align: left;
-  vertical-align: top;
-  white-space: nowrap;
-  padding: 0.5rem 1rem 0.5rem 0;
-  border-bottom: 1px solid var(--rule);
-}
-
-thead th {
-  color: var(--ink-2);
-  font-weight: var(--bold);
-}
-
-tbody th {
-  font-weight: var(--bold);
-}
-
-/* Keep the model's name in view while the levels scroll sideways. */
-thead th:first-child,
-tbody th {
-  position: sticky;
-  left: 0;
-  background: var(--page);
-}
-
-.rules {
-  margin-top: 0.8rem;
-  max-width: var(--measure);
-}
-
-.rules dl,
 .defs {
   margin: 0.6rem 0 0;
   display: grid;
   gap: 0.7rem;
 }
 
-.rules dt,
 .defs dt {
   display: flex;
   align-items: center;
@@ -1128,52 +1043,8 @@ tbody th {
   font-weight: var(--bold);
 }
 
-.rules dd,
 .defs dd {
   margin: 0.1rem 0 0;
-}
-
-.models {
-  margin-top: 2.8rem;
-}
-
-.model {
-  padding: 1.5rem 0 0.4rem;
-  margin-top: 1.4rem;
-  border-top: 1px solid var(--rule);
-}
-
-.model h3 {
-  font-size: var(--size-name);
-}
-
-.model-meta {
-  margin-top: 0.25rem;
-  color: var(--ink-2);
-  font-size: var(--size-small);
-}
-
-.levels {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.55rem 1.2rem;
-  margin: 0.9rem 0 0;
-}
-
-@media (min-width: 34rem) {
-  .levels {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-
-.levels dt {
-  color: var(--ink-2);
-  font-size: var(--size-small);
-}
-
-.levels dd {
-  margin: 0;
-  font-weight: var(--bold);
 }
 
 .uses {
@@ -1181,10 +1052,6 @@ tbody th {
   padding-left: 1.1rem;
   display: grid;
   gap: 0.4rem;
-}
-
-.tip {
-  margin-top: 0.9rem;
 }
 
 /* ---- log, sources, method ---------------------------------------------- */

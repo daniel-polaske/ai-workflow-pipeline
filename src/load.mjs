@@ -3,7 +3,7 @@
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 
-export const DATA_FILES = ['site', 'sources', 'workflows', 'models', 'changelog', 'watchlist'];
+export const DATA_FILES = ['site', 'sources', 'workflows', 'changelog', 'watchlist'];
 
 /** Load every data file under <root>/data. Throws with the file name on a JSON error. */
 export async function loadData(root) {

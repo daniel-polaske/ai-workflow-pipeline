@@ -7,7 +7,6 @@ import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 
 import { stringify } from '../scripts/format-data.mjs';
-import { RANK_TALK, digestLines, rankTalk, shownDigest } from '../src/digest.mjs';
 import { DATA_FILES, loadData } from '../src/load.mjs';
 import { MAX_QUOTED_WORDS, MAX_STATEMENT_WORDS, PROCESS_TALK, namesWorkflow, siteOf, validate } from '../src/validate.mjs';
 
@@ -106,124 +105,11 @@ test('long quotations and long statements are refused', async () => {
 });
 
 test('a workflow id cannot collide with an id the page uses', async () => {
-  for (const id of ['dead', 'workflows', 'today', 'picks']) {
+  for (const id of ['dead', 'workflows', 'today', 'cited']) {
     const data = await fresh();
     data.workflows.workflows[0].id = id;
     expectError(data, /id is reserved/);
   }
-});
-
-test('model levels must come from their scale', async () => {
-  const data = await fresh();
-  data.models.models[0].levels.cost = 'astronomical';
-  expectError(data, /"astronomical" is not a level of cost/);
-});
-
-test('what the digest publishes is a setting, and it is always made', async () => {
-  for (const key of ['levels', 'ranks']) {
-    const unset = await fresh();
-    delete unset.models.publish[key];
-    expectError(unset, new RegExp(`publish\\.${key} must be true or false`));
-    const vague = await fresh();
-    vague.models.publish[key] = 'yes';
-    expectError(vague, new RegExp(`publish\\.${key} must be true or false`));
-  }
-  const missing = await fresh();
-  delete missing.models.publish;
-  expectError(missing, /publish\.levels must be true or false/);
-  // Each way of setting the two is valid, so long as the refresh rule below holds.
-  for (const publish of [{ levels: false, ranks: false }, { levels: true, ranks: false }, { levels: false, ranks: true }, { levels: true, ranks: true }]) {
-    const data = await fresh();
-    data.models.automatedRefresh = false;
-    data.models.publish = publish;
-    assert.deepEqual(validate(data), { errors: [], warnings: [] }, JSON.stringify(publish));
-  }
-});
-
-test('the daily run does not write levels that the pages do not show', async () => {
-  const data = await fresh();
-  data.models.automatedRefresh = true;
-  data.models.publish.levels = false;
-  expectError(data, /automatedRefresh is on while publish\.levels is off/);
-  data.models.publish.levels = true;
-  assert.deepEqual(errorsOf(data), []);
-});
-
-test('the digest file carries their credit itself', async () => {
-  const gone = await fresh();
-  delete gone.models.notice;
-  expectError(gone, /notice must open with "Based on data from Artificial Analysis\."/);
-  const reworded = await fresh();
-  reworded.models.notice = 'A digest of model data. Not endorsed by anyone.';
-  expectError(reworded, /notice must open with "Based on data from Artificial Analysis\."/);
-});
-
-test('a line that gives a model\'s rank is marked, and a line is withheld only by its mark', async () => {
-  const data = await fresh();
-  const marked = digestLines(data.models).filter(({ line }) => line.rank === true);
-  assert.ok(marked.length > 0);
-  // Every marked line reads like a rank, so the mark is not doing some other job.
-  for (const { where, text } of marked) assert.ok(rankTalk(text), `${where} is marked as a rank but does not read like one`);
-
-  // Taking a mark off draws a warning, not an error: the site still builds.
-  delete marked[0].line.rank;
-  const { errors, warnings } = validate(data);
-  assert.deepEqual(errors, []);
-  assert.equal(warnings.length, 1);
-  assert.match(warnings[0], /reads like a rank \("[^"]+"\); a model's place in one of their orderings is their data point, so mark the line "rank": true/);
-
-  const vague = await fresh();
-  vague.models.picks[0].rank = 'yes';
-  expectError(vague, /picks\[0\]: rank must be true or false/);
-
-  // With ranks off, exactly the marked lines are withheld; with ranks on, nothing is.
-  const count = (shown) => shown.picks.length + shown.models.reduce((n, model) => n + model.use.length + model.avoid.length + (model.tip ? 1 : 0), 0);
-  const all = await fresh();
-  const total = digestLines(all.models).length;
-  const ranked = digestLines(all.models).filter(({ line }) => line.rank === true).length;
-  all.models.publish = { levels: false, ranks: false };
-  assert.equal(count(shownDigest(all.models)), total - ranked);
-  assert.equal(shownDigest(all.models).levels, false);
-  all.models.publish = { levels: true, ranks: true };
-  assert.equal(count(shownDigest(all.models)), total);
-  assert.equal(shownDigest(all.models).levels, true);
-  // A file from before the switch existed publishes neither.
-  delete all.models.publish;
-  assert.deepEqual([shownDigest(all.models).levels, shownDigest(all.models).ranks], [false, false]);
-});
-
-test('the rank wording catches an exact place in one of their orderings, and nothing rougher', () => {
-  const ranks = [
-    'It ranks first on the Intelligence Index.',
-    'Ranks third among the models on the leaderboard.',
-    'Finance and legal analysis: third on both indexes.',
-    'A steady generalist: third or fourth on all six capability indexes.',
-    'Last of the fifteen models compared on those four indexes.',
-    'Sixth to eighth across the capability indexes, behind every top-tier model.',
-    'The most expensive model per task on the leaderboard by a wide margin.',
-    'It has the broadest recall measured, but answers wrongly more often than it holds back.',
-    'The lowest hallucination rate on the benchmark.',
-    'The highest score on the Intelligence Index of any open-weights model.',
-  ];
-  for (const text of ranks) assert.ok(rankTalk(text), text);
-  const notRanks = [
-    'Top-tier work on a budget: within a few points of the leader at a fraction of the per-task cost.',
-    'Token-frugal pipelines: among the most verbose models Artificial Analysis has measured.',
-    'Fact-sensitive work: one of the lowest hallucination rates on the benchmark, with top-tier scores.',
-    'Token-frugal pipelines: near the top of the verbosity ranking.',
-    'Interactive use at maximum effort: the longest wait for a first answer token of the models profiled.',
-    'High-volume simple work: the second-lowest per-task cost of the models profiled here.',
-    'Its second-highest effort setting matches its maximum score in a little over half the time.',
-    'At high effort it scores within three points of its maximum in roughly a third of the time.',
-    'Anything time-bound: among the slowest per task here, and lowering the effort saves only a little time.',
-    'Interactive use at full effort: minutes pass before the first answer token.',
-    'Interactive features: the quickest per task and the shortest wait of the models profiled, at the lowest per-task cost.',
-    'Low effort on hard tasks: its score halves between the top setting and the lowest.',
-    'Open-weights deployments: the highest score of the open-weights models profiled here.',
-  ];
-  for (const text of notRanks) assert.equal(rankTalk(text), null, text);
-  assert.equal(rankTalk(undefined), null);
-  for (const pattern of RANK_TALK) assert.ok(pattern instanceof RegExp && pattern.flags.includes('i'));
 });
 
 const logItems = (data) => data.changelog.entries.flatMap((entry) => entry.items ?? []);
@@ -269,7 +155,7 @@ test('a note left without a stance still publishes, with a warning', async () =>
 test('a log entry that describes how the site is made still publishes, with a warning', async () => {
   const told = [
     ['summary', 'The whole watchlist was checked. Nothing moved.', /summary: describes how the site is made \("watchlist"\)/],
-    ['summary', 'The model digest was not refreshed and still reads as of December 4.', /summary: describes how the site is made \("not refreshed"\)/],
+    ['summary', 'One entry was not refreshed and still reads as of December 4.', /summary: describes how the site is made \("not refreshed"\)/],
     ['title', 'No moves: two posts read today', /title: describes how the site is made \("read today"\)/],
   ];
   for (const [field, text, pattern] of told) {

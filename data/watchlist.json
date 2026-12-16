@@ -55,11 +55,6 @@
       "name": "arXiv (agent harness research)",
       "url": "https://arxiv.org/abs/2612.02442",
       "why": "Search for new harness and agent-evaluation preprints; label them as not peer reviewed."
-    },
-    {
-      "name": "Artificial Analysis",
-      "url": "https://artificialanalysis.ai/",
-      "why": "Independent model measurements. Its site terms bar automated scraping, so an unattended run reads it only through its API: see docs/UPDATE_PLAYBOOK.md."
     }
   ]
 }
