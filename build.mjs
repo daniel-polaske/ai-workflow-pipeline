@@ -51,7 +51,6 @@ const fontFaces = (fonts, urlOf) =>
 const PAGES = [
   { render: pages.timelinePage, file: 'index.html', depth: 0 },
   { render: pages.startPage, file: 'start/index.html', depth: 1 },
-  { render: pages.modelsPage, file: 'models/index.html', depth: 1 },
   { render: pages.logPage, file: 'log/index.html', depth: 1 },
   { render: pages.sourcesPage, file: 'sources/index.html', depth: 1 },
   { render: pages.notFoundPage, file: '404.html', depth: 0, absolute: true },
@@ -137,17 +136,16 @@ export function checkLinks(files) {
 
 /**
  * Validate and render. Returns { files: Map<path, content>, errors, warnings, summary }.
- * Nothing is written to disk here. `data` stands in for the data files, so a
- * test can build the site as it would be with a setting changed.
+ * Nothing is written to disk here.
  */
-export async function render({ root = ROOT, single = false, siteUrl = process.env.SITE_URL, data: given = null } = {}) {
-  const data = given ? structuredClone(given) : await loadData(root);
+export async function render({ root = ROOT, single = false, siteUrl = process.env.SITE_URL } = {}) {
+  const data = await loadData(root);
   if (siteUrl) data.site.url = siteUrl.replace(/\/+$/, '');
   const { errors, warnings } = validate(data);
-  const summary = `${data.workflows?.workflows?.length ?? 0} workflows, ${data.models?.models?.length ?? 0} models, ${data.sources?.sources?.length ?? 0} sources, latest reading ${data.changelog?.entries?.[0]?.date ?? 'none'}`;
+  const summary = `${data.workflows?.workflows?.length ?? 0} workflows, ${data.sources?.sources?.length ?? 0} sources, latest reading ${data.changelog?.entries?.[0]?.date ?? 'none'}`;
   if (errors.length) return { files: new Map(), errors, warnings, summary };
 
-  const { cite, byId } = makeCiter(data.sources.sources, { credit: data.models.attribution });
+  const { cite } = makeCiter(data.sources.sources);
   const fonts = await Promise.all(FONTS.map(async (font) => ({ ...font, bytes: await readFile(path.join(root, 'static', 'fonts', `${font.name}.woff2`)) })));
   const license = await readFile(path.join(root, 'static', 'fonts', 'OFL.txt'));
   const baseCss = await readFile(path.join(root, 'src', 'styles.css'), 'utf8');
@@ -160,7 +158,6 @@ export async function render({ root = ROOT, single = false, siteUrl = process.en
     const ctx = {
       data,
       cite,
-      sourcesById: byId,
       link: makeLinker({ single: true }),
       single: true,
       asset: () => '#page-home',
@@ -192,7 +189,6 @@ export async function render({ root = ROOT, single = false, siteUrl = process.en
     const ctx = {
       data,
       cite,
-      sourcesById: byId,
       link: makeLinker({ current, depth: page.depth, absolute: page.absolute }),
       asset,
       headAssets: raw(

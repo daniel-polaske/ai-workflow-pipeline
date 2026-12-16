@@ -49,7 +49,7 @@ export function stringify(value, indent = '') {
 async function main() {
   const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
   const check = process.argv.includes('--check');
-  const names = ['site', 'sources', 'workflows', 'models', 'changelog', 'watchlist'];
+  const names = ['site', 'sources', 'workflows', 'changelog', 'watchlist'];
   let changed = 0;
   for (const name of names) {
     const file = path.join(root, 'data', `${name}.json`);
