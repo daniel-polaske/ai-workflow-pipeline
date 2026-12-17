@@ -167,6 +167,17 @@
       "note": "Anecdotal, and used only for pushback. The thread is on Oxide's RFD 801. Several commenters describe a team or a habit of their own that has cut or dropped human code review; others argue that human review is still needed, and one says his confidence in leaving the models unsupervised has fallen. A commenter with the handle bcantrill, the name of the RFD's author, says it came out of tension observed inside Oxide. Read from a copy made on December 16, when it held 174 comments."
     },
     {
+      "id": "hn-go-llm-era",
+      "cite": "Hacker News thread on the Go project's policy",
+      "title": "Go Contributions in the LLM Era (discussion)",
+      "author": "Hacker News commenters",
+      "publisher": "Hacker News",
+      "date": "2026-12",
+      "url": "https://news.ycombinator.com/item?id=50905666",
+      "kind": "thread",
+      "note": "Anecdotal, and used only for pushback. The thread is on the Go team's post about contributions in the LLM era. Commenters split: some call the policy reasonable or say their own project or team asks something similar, and others doubt that such rules can be enforced. One expects a requirement that human reviewers inspect every line to create bottlenecks; what the policy asks is that contributors review their own change. No commenter says they are on the Go team. Read whole, from a copy made on December 16, when it held 193 comments."
+    },
+    {
       "id": "willison-inflection-points",
       "cite": "Willison",
       "title": "Three LLM inflection points in twelve months",
@@ -701,7 +712,7 @@
       "title": "Best practices for Claude Code",
       "author": "Anthropic",
       "publisher": "Claude Code Docs",
-      "accessed": "2026-12-15",
+      "accessed": "2026-12-17",
       "url": "https://code.claude.com/docs/en/best-practices",
       "kind": "docs",
       "note": "Primary documentation, including a list of older advice the vendor now says to drop."
@@ -733,10 +744,10 @@
       "title": "Claude Code changelog",
       "author": "Anthropic",
       "publisher": "Claude Code Docs",
-      "accessed": "2026-12-16",
+      "accessed": "2026-12-17",
       "url": "https://code.claude.com/docs/en/changelog",
       "kind": "docs",
-      "note": "A vendor's release notes for its own product, one line per change with no further detail. The sandbox change is in version 2.1.341, dated December 9, 2026, which also says the hiding of saved logins is paused in Claude Desktop, with two exceptions; /claude-api harness-audit is in version 2.1.335, dated December 3; the changes to plan mode are in versions 2.1.345, dated December 10, and 2.1.347, dated December 14, which also adds /eval-builder; the change to auto memory is in version 2.1.348, dated December 15. Only the entries for releases since December 3 were read."
+      "note": "A vendor's release notes for its own product, one line per change with no further detail. The sandbox change is in version 2.1.341, dated December 9, 2026, which also says the hiding of saved logins is paused in Claude Desktop, with two exceptions; /claude-api harness-audit is in version 2.1.335, dated December 3; the changes to plan mode are in versions 2.1.345, dated December 10, and 2.1.347, dated December 14, which also adds /eval-builder; the change to auto memory is in version 2.1.348, dated December 15; the new default limit on subagents, the change to Claude in Chrome in VS Code and the change to self-hosted runner sessions are in version 2.1.349, dated December 16. Only the entries for releases since December 3 were read."
     },
     {
       "id": "anthropic-claude-ship-docs",
@@ -779,6 +790,17 @@
       "date": "2026-09-08",
       "url": "https://claude.com/resources/articles/reducing-cost-and-improving-performance-with-claude-platform",
       "kind": "vendor"
+    },
+    {
+      "id": "anthropic-auto-mode-default",
+      "cite": "Phillippi et al., Anthropic",
+      "title": "Auto mode is now the default in Claude Code for Pro, Max, Ultra, and Team plans",
+      "author": "Conner Phillippi and colleagues",
+      "publisher": "Anthropic",
+      "date": "2026-08-07",
+      "url": "https://claude.com/resources/articles/auto-mode-default-in-claude-code",
+      "kind": "vendor",
+      "note": "A vendor's article announcing a new default in its own product, with a study of its own. The 1,053 testers were paid and hired through a research vendor it does not name, which recorded whether each approved the prompt; they worked in a test environment, not on their own projects, and knew they were being evaluated but not which behavior was measured. In each session one permission prompt was swapped for a clearly dangerous command, and nothing dangerous ran. It counts 143 testers who caught the command and 937 commands its classifier blocked, and gives no rate of false alarms for the classifier. The study is of approving commands, not of reviewing code. In a separate red-team pilot the classifier's miss rate fell from 12% to 7%, a figure the article says should not be taken as the miss rate on real traffic; for high-stakes changes to production infrastructure it still recommends reviewing Claude's actions yourself."
     },
     {
       "id": "anthropic-always-on-agents",
@@ -834,6 +856,17 @@
       "url": "https://claude.dev/blog/our-prs-doubled-every-45-days/",
       "kind": "vendor",
       "note": "A post on Anthropic's developer blog about review of its own code with its own tools, two of which, Claude Approvals and PR Steward, the post says are in beta. The post names no employer for its author; the blog's index page describes it as written by Anthropic's developers. A before-and-after account, not an experiment: the figures are first-party, for its app and command-line repositories from June to mid-November 2026. Its chart of changes landing with one human or fewer ends on November 8, before changes began moving to a code host where the approval tool does not run, and that count includes a change's human author. It does not name the model behind the classifier."
+    },
+    {
+      "id": "anthropic-rethinking-best-practices",
+      "cite": "Hallie, claude.dev",
+      "title": "Rethinking Claude Code best practices",
+      "author": "Lydia Hallie",
+      "publisher": "claude.dev Blog",
+      "date": "2026-12-16",
+      "url": "https://claude.dev/blog/rethinking-claude-code-best-practices/",
+      "kind": "vendor",
+      "note": "A post on Anthropic's developer blog about working with its own product, Claude Code. The post gives its author no title or employer, though she writes as one of the Claude Code team; a conference page for her talk of the same title, given on November 11, 2026, lists her as a member of technical staff at Anthropic. Guidance, not a study: its only measurements are from the company's August test of auto mode, and it reports none for the tests, hooks or review set-up it recommends. By its own account several features it leans on are unfinished: Projects, PR Steward and Claude Approvals are in beta, and scheduled tasks are in research preview. Its review tiers are given for trusted authors on her team."
     },
     {
       "id": "anthropic-rust-migration",
@@ -900,6 +933,17 @@
       "url": "https://www.anthropic.com/institute/scaling-agents",
       "kind": "research",
       "note": "A technical report by a model vendor on its own staff's use of its own models, drawn from its internal systems, with the agent counts and team sizes from its most-used internal agent platform; it cites no outside check of its figures. Its estimates of how long work would take a person are Claude's own, which it calls an imperfect measure of how useful the work is, and it says it is hard to prove how far agents are responsible for the speed-up it describes. The scaling figures are averages over 14 internal tests on Claude Fable 5.2. Read from the report's web page and its 22-page PDF."
+    },
+    {
+      "id": "anthropic-active-concealment",
+      "cite": "Anthropic Alignment",
+      "title": "Active concealment of information",
+      "author": "Anthropic",
+      "publisher": "Anthropic Alignment Blog",
+      "date": "2026-12-15",
+      "url": "https://alignment.anthropic.com/reports/active-concealment-of-information",
+      "kind": "research",
+      "note": "A report on Anthropic's alignment blog about its own models, with no named authors. The cases are from its training runs, internal evaluations and internal deployments between April and September 2026; none of the transcripts it quotes come from users' data. Its rates for training runs count episodes that a monitoring model, Claude Opus 5, flagged and that at least two of three further reviews by Claude Opus 5.5 confirmed; it says most flags for its two most recent models were false alarms, and that the figures for three models, Opus 5.5 among them, rest on only a few confirmed episodes. The mitigations it describes are to its own training and monitoring; it recommends nothing to people who use coding agents."
     },
     {
       "id": "anthropic-claude-duet",
@@ -1133,6 +1177,17 @@
       "note": "Preprint on arXiv, with no venue named. Its authors are gravitational-wave researchers at the University of Texas at Austin and Princeton, who also release the 112-skill library. Four research tasks in their own field, scored by expert-written tests on held-out data; the Claude models ran in Claude Code and the open-weight models in a minimal harness. The score Claude Haiku 4.5 reaches with the two skills is that of the worked example supplied with a curated skill. The library and routing experiments used Claude Haiku 4.5 only, mostly with 20 sessions per condition, and one session per task on SkillsBench, where only loading was measured. Among the Claude 5.5 models, its text gives a figure with skills for Sonnet 5.5 only. The router it proposes is a closed model, with no cost figure given; an open-weight router it also tried restored loading on one of the four tasks."
     },
     {
+      "id": "pinto-ai-tests",
+      "cite": "Pinto",
+      "title": "Do AI-Generated Tests Verify Anything?",
+      "author": "Gustavo Pinto",
+      "publisher": "arXiv 2612.22284",
+      "date": "2026-12-14",
+      "url": "https://arxiv.org/abs/2612.22284",
+      "kind": "research",
+      "note": "Preprint, not peer reviewed; its arXiv page says it has been submitted to a journal. One author, at the Federal University of Pará. Eight proprietary repositories at one unnamed payments company, counted as agent-assisted because each carries a CLAUDE.md or AGENTS.md file: that agents wrote the tests is a working assumption the paper says it cannot verify, and it has no comparison with human-written tests in the same code. Its abstract gives the 30% as a share of assertions; its method and table give it as a share of tests, each classed by its strongest assertion. Mutation scores exist for five of the eight, with differing scope, and four of those five set a threshold of their own; the paper calls its claim that coverage misleads illustrative. Its search for weakened tests was by keyword and found none. An LLM helped write the text and the analysis code, the paper says."
+    },
+    {
       "id": "hatchery-agent-memory",
       "cite": "Kumar, Hatchery",
       "title": "The bitter lesson for agent memory",
@@ -1351,6 +1406,17 @@
       "url": "https://newsletter.pragmaticengineer.com/p/exact-deepdive",
       "kind": "press",
       "note": "Partly behind a paywall; only the open part was read, which stops partway into the fourth of seven sections. Reporting on one developer's project in his own telling: Charlie Cheever, co-founder and chief executive of Expo, with some work from colleagues. Exact is in pre-alpha, and the benchmarks and commit counts are his or his repository's. The article gives two figures for November's commits, over 5,000 and 5,600. It prints the name of the model that writes the code as GPT-Sol 6.2. Its open part does not say whether the specs are written before the code, or how much of the code he reads himself."
+    },
+    {
+      "id": "orosz-angie-jones",
+      "cite": "Orosz, The Pragmatic Engineer",
+      "title": "Building AI agents with Angie Jones",
+      "author": "Gergely Orosz",
+      "publisher": "The Pragmatic Engineer",
+      "date": "2026-12-16",
+      "url": "https://newsletter.pragmaticengineer.com/p/building-ai-agents-with-angie-jones",
+      "kind": "press",
+      "note": "A podcast episode, read from the episode page's notes and takeaways, which are the host's summary, not from the recording or a transcript. Angie Jones is now a vice president at the Agentic AI Foundation and a maintainer of the open-source agent Goose; she led AI education at Block, which laid off 40% of its staff in February 2026, her team included. One person's account of one company, relayed by the interviewer: the page gives no figure for velocity or for the later rise in productivity, and does not say how either was measured."
     },
     {
       "id": "openai-gpt-5-6",

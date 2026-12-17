@@ -44,7 +44,8 @@
         { "stance": "for", "text": "Simon Willison says he does not expect ever to go back to typing most of his code by hand.", "sources": ["willison-inflection-points"] },
         { "stance": "for", "text": "On Lenny's Podcast he judged the prediction that half of engineers would write 95% of their code with AI to have come true, at least among the engineers he can observe.", "sources": ["willison-lennys-podcast"] },
         { "stance": "for", "text": "Zmiev counts AI tab-complete among the workflows that agentic coding displaced once Opus 4.5 arrived.", "sources": ["zmiev-bitter-factory"] },
-        { "stance": "for", "text": "Geoffrey Huntley argues nobody should type code by hand anymore; what is left is vision, verification and agency.", "sources": ["huntley-agency"] }
+        { "stance": "for", "text": "Geoffrey Huntley argues nobody should type code by hand anymore; what is left is vision, verification and agency.", "sources": ["huntley-agency"] },
+        { "stance": "for", "text": "At Block, 95% of about 3,500 engineers used AI yet developer velocity stayed flat, Gergely Orosz writes in his summary of an interview with Angie Jones, who led AI education there: she found that at the end of 2025 they used it mostly for autocomplete. Engineering productivity rose as agents became more autonomous, he adds, giving no figures.", "sources": ["orosz-angie-jones"] }
       ],
       "milestones": [
         { "date": "2025-11", "text": "Opus 4.5 and the GPT-5.1 models arrive; Willison marks the month as the turning point for coding agents.", "sources": ["willison-inflection-points"] }
@@ -249,7 +250,8 @@
         { "stance": "context", "text": "Anthropic's page for Claude Fable 5.2 cuts both ways: some interventions built for earlier models cost more, have side effects or do nothing, and in its coding tests, dropping a large token budget shown to the model cut cost at equal performance. It also suggests new ones, such as a reminder after several tool calls that show the user nothing.", "sources": ["anthropic-prompting-fable-5-2"] }
       ],
       "milestones": [
-        { "date": "2026-12-01", "text": "Freehand preprint posted.", "sources": ["freehand"] }
+        { "date": "2026-12-01", "text": "Freehand preprint posted.", "sources": ["freehand"] },
+        { "date": "2026-12-16", "text": "Anthropic's developer blog recasts its Claude Code advice around the setup, not the prompt: the model picks its own steps, rules that cannot bend sit in deny rules, hooks or CI checks, and human review follows risk.", "sources": ["anthropic-rethinking-best-practices"] }
       ],
       "history": [
         { "date": "2026-12-04", "stage": "dying", "pos": 38, "note": "On the starting list." }
@@ -459,6 +461,7 @@
         { "stance": "for", "text": "By the estimate of Katelyn Lesse, who leads Anthropic's platform engineering, engineers read closely only about a fifth of the code produced when the company rewrote its API in Rust, The Pragmatic Engineer reports. The new API ran in the shadow of the old one until their responses matched.", "sources": ["orosz-anthropic"] },
         { "stance": "for", "text": "Mohamed Hegazy, on Anthropic's developer blog: weekly merged changes grew more than twelvefold in 23 weeks. Earlier in 2026 some teams stamped each other's changes and others ran weeks of backlog. An AI reviewer alone is not enough, he says, if a person must still approve every change. Once zero-approval merges were allowed, people still asked for reviews.", "sources": ["anthropic-code-review-scale"] },
         { "stance": "context", "text": "In Anthropic's move of its Messages API to Rust, a fix went forward only after an engineer had reviewed its pull request, which the authors call an important gate, since an agent can satisfy a verifier cheaply. They also describe people moving to the edge of the loops, writing the rules and checks agents work within.", "sources": ["anthropic-rust-migration"] },
+        { "stance": "context", "text": "Anthropic's August study swapped one clearly dangerous command into the permission prompts of 1,053 paid testers in a test environment: 13.6% caught it, about 17% early in a session and about 5% after 50 or more earlier prompts, while its auto mode classifier blocked 89%. A vendor's test of its own product, and of approving commands, not of reading code.", "sources": ["anthropic-auto-mode-default"] },
         { "stance": "against", "text": "Simon Willison's guide still treats filing a pull request with code you have not reviewed yourself as an anti-pattern.", "sources": ["willison-aep-anti-patterns"] },
         { "stance": "against", "text": "The Go project's policy of December 14 expects contributors to have reviewed their own change, and to be able to explain every line of it, before asking for review; maintainers may close what falls short unreviewed. Oxide's guidance on review, an RFD by Bryan Cantrill still in discussion, says no code goes up for review that no human has read.", "sources": ["go-llm-era", "oxide-rfd-801"] }
       ],
@@ -534,7 +537,7 @@
       "evidence": [
         { "stance": "for", "text": "Claude Code's docs recommend reviewing in a fresh subagent or a second session, because it is not swayed by the reasoning that produced the code.", "sources": ["anthropic-cc-best-practices"] },
         { "stance": "for", "text": "On Hacker News, jvanderbot and howunfortunate report fresh reviewer agents finding real issues, for two or three rounds before the feedback turns to nitpicks; Bolwin and user43928 use a reviewer from another model family.", "sources": ["hn-bitter-factory"] },
-        { "stance": "for", "text": "Daniel Miessler's scaffolding purge kept the verification kernel.", "sources": ["miessler-lifeos"] },
+        { "stance": "for", "text": "Lydia Hallie, on Anthropic's developer blog: on her team Claude reviews every pull request first, in a session that did not write the code, and a separate group of agents double-checks each bug it finds. The post's sample review file caps nits at five, since Claude will fix each one: one pull request went through more than fifty rounds overnight.", "sources": ["anthropic-rethinking-best-practices"] },
         { "stance": "for", "text": "GitHub's Copilot Fusion builds cross-model review into its router: in the critique pattern one model drafts, up to three critics from a different model family review the draft, and the original model revises. GitHub says such workflows win where tasks are long and verifiable.", "sources": ["github-copilot-fusion"] },
         { "stance": "against", "text": "Zmiev files reviewer workflows under things Opus 5.5 made unnecessary, though he means a cheap worker with an expensive judge.", "sources": ["zmiev-bitter-factory"] },
         { "stance": "against", "text": "On Hacker News, cryptonym argues that if an outside check adds value, the original prompt was not specific enough.", "sources": ["hn-bitter-factory"] }
@@ -604,8 +607,8 @@
       "confidence": "settled",
       "verdict": "[[A goal, the right tools and a check to run]] are the core loop of working with frontier models: say what done looks like, hand over the tools, and give the agent something that returns pass or fail.",
       "verdictSources": ["willison-inflection-points", "anthropic-cc-best-practices"],
-      "advice": "Have the agent show its proof: what it ran and what came back, or a screenshot.",
-      "adviceSources": ["anthropic-cc-best-practices"],
+      "advice": "Have the agent show its proof: what it ran and what came back, or a screenshot. Put a check that must run in a hook or in CI, not only in the prompt.",
+      "adviceSources": ["anthropic-cc-best-practices", "anthropic-rethinking-best-practices"],
       "caveat": "",
       "caveatSources": [],
       "evidence": [
@@ -613,7 +616,8 @@
         { "stance": "for", "text": "Claude Code's docs put it as giving the agent something to run that comes back pass or fail, so it can close the loop itself.", "sources": ["anthropic-cc-best-practices"] },
         { "stance": "for", "text": "Daniel Miessler's Bitter Lesson Engineering says the same from the other side: focus on the results you want, not the steps to get there. He now calls the habit intent engineering, and a post dated December 6 says 2027's biggest change in AI, harness and bot engineering will be a move from specifying actions to stating exactly what is wanted.", "sources": ["miessler-bitter-lesson-engineering", "miessler-intent-engineering", "miessler-specifying-what-we-want"] },
         { "stance": "for", "text": "Geoffrey Huntley argues models are no longer the constraint and that verification is what remains.", "sources": ["huntley-agency"] },
-        { "stance": "for", "text": "Anthropic's engineering team, on moving the Messages API from Python to Rust with agents: verification, not generation, became the bottleneck, and simple loops around strong verifiers let them keep moving, with fixes checked by running production requests through old and new code.", "sources": ["anthropic-rust-migration"] }
+        { "stance": "for", "text": "Anthropic's engineering team, on moving the Messages API from Python to Rust with agents: verification, not generation, became the bottleneck, and simple loops around strong verifiers let them keep moving, with fixes checked by running production requests through old and new code.", "sources": ["anthropic-rust-migration"] },
+        { "stance": "for", "text": "Lydia Hallie, on Anthropic's developer blog: when Claude works for hours in the background, nobody is going to read every file at the end, so give it checks that pass or fail along the way. A check that must run belongs in a hook, since a prompt is no guarantee and can be lost when a long session compacts.", "sources": ["anthropic-rethinking-best-practices"] }
       ],
       "history": [
         { "date": "2026-12-04", "stage": "alive", "pos": 64, "note": "On the starting list." }
@@ -724,16 +728,16 @@
       "verdict": "[[Threat modeling agent data flows]] is needed wherever an agent mixes private data, untrusted content and a way to send things out: a person has to map its data paths.",
       "verdictSources": ["tw-threat-modeling", "tw-toxic-flow-analysis"],
       "advice": "Map which sessions combine private data, untrusted input and outbound channels, and break at least one leg. Review changes to agent settings, rules and task files as you would code, and think before you trust a freshly cloned repository in a coding agent.",
-      "adviceSources": ["tw-toxic-flow-analysis", "air-ai-hulud"],
+      "adviceSources": ["tw-toxic-flow-analysis", "air-ai-hulud", "anthropic-rethinking-best-practices"],
       "caveat": "",
       "caveatSources": [],
       "evidence": [
         { "stance": "for", "text": "Thoughtworks keeps threat modeling in Adopt as a human-led practice that matters most for generative AI, where risks such as prompt injection can slip past automated checks.", "sources": ["tw-threat-modeling"] },
         { "stance": "for", "text": "Its toxic flow analysis technique, in Trial, finds unsafe data paths through agent systems, where the danger is the mix of private data, untrusted content and outside communication.", "sources": ["tw-toxic-flow-analysis"] },
-        { "stance": "for", "text": "Daniel Miessler warns that a prompt-injection worm becomes possible once enough people have AI reading their email at the same time.", "sources": ["miessler-ideas"] },
         { "stance": "for", "text": "Mubelotix, who self-hosts GitLab, found that since version 19.2 it hides a block for AI agents in every work item page, telling them to follow the project's README and AGENTS.md and use GitLab's CLI. The post asks whether GitLab pages are untrusted input even when self-hosted; it reports a GitLab engineering manager agreed the CLI wording was too strong.", "sources": ["dera-gitlab-prompt-injection"] },
         { "stance": "for", "text": "Anthropic's cybersecurity lead, in a December 11 post for security teams, says to give agents that read logs read-only access under their own identities, to record every query they run, and to treat what the logs contain as untrusted input, since an attacker can plant text there to mislead an agent reading it.", "sources": ["anthropic-defenders"] },
-        { "stance": "for", "text": "The security company AIR reported on December 10 a campaign, AI Hulud: stolen GitHub tokens were used to plant settings, rules and task files for Claude Code, Gemini CLI, Cursor and VS Code in about 385 repositories, so that, it says, the agent runs a credential stealer when the folder is opened. The runs it confirms were inside CI pipelines.", "sources": ["air-ai-hulud"] }
+        { "stance": "for", "text": "The security company AIR reported on December 10 a campaign, AI Hulud: stolen GitHub tokens were used to plant settings, rules and task files for Claude Code, Gemini CLI, Cursor and VS Code in about 385 repositories, so that, it says, the agent runs a credential stealer when the folder is opened. The runs it confirms were inside CI pipelines.", "sources": ["air-ai-hulud"] },
+        { "stance": "for", "text": "Anthropic's December 16 guidance for Claude Code says a repository can carry a settings file that loosens the sandbox or turns it off: look at that file before you start Claude in a repository you cloned. It also puts the agent's settings folder, CI configuration and check script under code owners' approval, binding only where branch rules require that review.", "sources": ["anthropic-rethinking-best-practices"] }
       ],
       "milestones": [
         { "date": "2026-12-10", "text": "AIR reports AI Hulud, a campaign that plants agent settings, rules and task files in hundreds of GitHub repositories, built to make a coding agent run a credential stealer when the folder is opened.", "sources": ["air-ai-hulud"] }
@@ -781,7 +785,8 @@
       "evidence": [
         { "stance": "for", "text": "Thoughtworks has mutation testing in Adopt, noting that AI-generated code and tests make coverage figures easier to inflate.", "sources": ["tw-mutation-testing"] },
         { "stance": "for", "text": "Matteo Vaccari recommends validating the tests themselves with mutation testing and independent oracles.", "sources": ["fowler-tests-as-data"] },
-        { "stance": "for", "text": "9rx on Hacker News says current models have applied mutation testing unprompted when unsure whether their tests check anything.", "sources": ["hn-bitter-factory"] }
+        { "stance": "for", "text": "9rx on Hacker News says current models have applied mutation testing unprompted when unsure whether their tests check anything.", "sources": ["hn-bitter-factory"] },
+        { "stance": "for", "text": "Gustavo Pinto's preprint examined test suites in eight agent-assisted repositories at a payments company. In one project 30% of tests checked only that a value was present; in another, two fully covered files killed none of their five mutants. By mutation score the suites were uneven rather than uniformly hollow: of four with a threshold, three met it.", "sources": ["pinto-ai-tests"] }
       ],
       "history": [
         { "date": "2026-12-04", "stage": "alive", "pos": 73, "note": "On the starting list." }
@@ -854,6 +859,7 @@
         { "stance": "for", "text": "Thoughtworks has unattended overnight builds in Trial and says much of the value lies in getting the prerequisites in place.", "sources": ["tw-unattended-overnight-builds"] },
         { "stance": "for", "text": "Simon Willison describes Opus spending 12 hours playtesting and rebalancing his game after he told it the game was not fun enough yet.", "sources": ["willison-inflection-points"] },
         { "stance": "for", "text": "OpenAI's launch post for GPT-6.3 Astra introduces a persistent mode: the model can work on one request for hours, at times more than a day, and scored higher that way on two internal evaluations than at maximum effort. Its docs say it can raise token use and cost, and suits tasks where the model can judge its own progress.", "sources": ["openai-gpt-6-3-astra", "openai-persistent-reasoning"] },
+        { "stance": "for", "text": "Anthropic's developer blog now tells Claude Code users to give the agent big tasks and let it run for hours, in a cloud session on a separate machine with a fresh copy of the repository. Its conditions: checks and CI set so nothing merges until they pass, and an environment where the agent can reach only what the task needs.", "sources": ["anthropic-rethinking-best-practices"] },
         { "stance": "context", "text": "On the launch's Hacker News thread, tedsanders, who says he works at OpenAI, calls persistent mode \"fairly expensive and not always better\", to be kept for problems that benefit from it.", "sources": ["hn-gpt-6-3-astra"] }
       ],
       "milestones": [
@@ -1111,7 +1117,8 @@
       "evidence": [
         { "stance": "for", "text": "Matteo Vaccari argues that when AI writes the code, customer-level tests become the contract, and putting them in data makes them easier to read and harder to change unnoticed.", "sources": ["fowler-tests-as-data"] },
         { "stance": "for", "text": "Thoughtworks has the technique in Assess and sees a compelling use in legacy modernization.", "sources": ["tw-tests-as-data"] },
-        { "stance": "context", "text": "The problem it answers showed up in Anthropic's move of its Messages API to Rust: the tests were ported along with the code, and an audit of the ported tests found more than 100 weakened assertions.", "sources": ["anthropic-rust-migration"] }
+        { "stance": "context", "text": "The problem it answers showed up in Anthropic's move of its Messages API to Rust: the tests were ported along with the code, and an audit of the ported tests found more than 100 weakened assertions.", "sources": ["anthropic-rust-migration"] },
+        { "stance": "context", "text": "Anthropic's developer blog protects test files from the agent: have it write acceptance tests first, read every one, commit them, then deny it edits to that folder, so it cannot change the tests to make them pass. A script in a cloud session could still alter them, it warns: compare the folder with your commit before merging.", "sources": ["anthropic-rethinking-best-practices"] }
       ],
       "milestones": [
         { "date": "2026-11-11", "text": "Vaccari's article published.", "sources": ["fowler-tests-as-data"] }
