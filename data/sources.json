@@ -178,6 +178,17 @@
       "note": "Anecdotal, and used only for pushback. The thread is on the Go team's post about contributions in the LLM era. Commenters split: some call the policy reasonable or say their own project or team asks something similar, and others doubt that such rules can be enforced. One expects a requirement that human reviewers inspect every line to create bottlenecks; what the policy asks is that contributors review their own change. No commenter says they are on the Go team. Read whole, from a copy made on December 16, when it held 193 comments."
     },
     {
+      "id": "hn-claude-output",
+      "cite": "Hacker News thread on passing on Claude output",
+      "title": "I don't want your Claude output (discussion)",
+      "author": "Hacker News commenters",
+      "publisher": "Hacker News",
+      "date": "2026-12",
+      "url": "https://news.ycombinator.com/item?id=50927814",
+      "kind": "thread",
+      "note": "Anecdotal, and used only for pushback. A text post by pupppet with no link, about people passing on Claude output they do not understand; it names no medium, and its one workplace cue is an objection to someone's Claude assigning the poster work. Read in part: the opening of a copy made at 02:02 UTC on December 18, when the thread held 799 comments, all of that part being replies under frogperson's comment. frogperson objects to agents standing in for people, not to what the agents can do, and his own answer is to ask Claude directly. The replies there range over leadership, jobs, chat against email and AI output; one, rickydroll, finds constant interruptions worse than filtering LLM-written text."
+    },
+    {
       "id": "willison-inflection-points",
       "cite": "Willison",
       "title": "Three LLM inflection points in twelve months",
@@ -696,6 +707,17 @@
       "note": "A short definition of the technique. He credits a post by Harper Reed as the first good description he saw."
     },
     {
+      "id": "fowler-owning-the-story",
+      "cite": "Moghe, martinfowler.com",
+      "title": "Owning the story and outsourcing visuals to AI",
+      "author": "Sumeet Gayathri Moghe",
+      "publisher": "martinfowler.com",
+      "date": "2026-12-17",
+      "url": "https://martinfowler.com/articles/never-send-slides/owning-the-story.html",
+      "kind": "essay",
+      "note": "Edited practitioner writing, marked as a first draft, a detour in the author's series Never Send The Slides; the page describes him as global head of culture and organisational design at Thoughtworks. One presenter's account of his own slide decks and videos, made with Claude; the video frameworks he names are Hyperframes and Remotion, and he offers two skills for readers to download. He sets his two decks beside each other and compares them with nothing else, and measures nothing beyond counts of slides, builds and transitions. It is about presentations, not software, and about motion graphics, not still images; it makes no comparison with generated images, and advises against AI-generated footage short of high-end video models."
+    },
+    {
       "id": "anthropic-fold-subagents",
       "cite": "Anthropic",
       "title": "Building agents: When to fold subagents into your main agent loop",
@@ -744,10 +766,10 @@
       "title": "Claude Code changelog",
       "author": "Anthropic",
       "publisher": "Claude Code Docs",
-      "accessed": "2026-12-17",
+      "accessed": "2026-12-18",
       "url": "https://code.claude.com/docs/en/changelog",
       "kind": "docs",
-      "note": "A vendor's release notes for its own product, one line per change with no further detail. The sandbox change is in version 2.1.341, dated December 9, 2026, which also says the hiding of saved logins is paused in Claude Desktop, with two exceptions; /claude-api harness-audit is in version 2.1.335, dated December 3; the changes to plan mode are in versions 2.1.345, dated December 10, and 2.1.347, dated December 14, which also adds /eval-builder; the change to auto memory is in version 2.1.348, dated December 15; the new default limit on subagents, the change to Claude in Chrome in VS Code and the change to self-hosted runner sessions are in version 2.1.349, dated December 16. Only the entries for releases since December 3 were read."
+      "note": "A vendor's release notes for its own product, one line per change with no further detail. The sandbox change is in version 2.1.341, dated December 9, 2026, which also says the hiding of saved logins is paused in Claude Desktop, with two exceptions; /claude-api harness-audit is in version 2.1.335, dated December 3; the changes to plan mode are in versions 2.1.345, dated December 10, and 2.1.347, dated December 14, which also adds /eval-builder; the change to auto memory is in version 2.1.348, dated December 15; the new default limit on subagents, the change to Claude in Chrome in VS Code and the change to self-hosted runner sessions are in version 2.1.349, dated December 16; the changes to /code-review, to rules on an MCP tool's parameters, to /mcp, to the folder trust question and to event subscriptions, and the fix to /goal, are in version 2.1.352, dated December 17. Only the entries for releases since December 3 were read."
     },
     {
       "id": "anthropic-claude-ship-docs",
@@ -979,6 +1001,28 @@
       "note": "A model vendor on deploying agents with its own platform and products, built around a worked example of an invoice agent. The survey is of 15 of Anthropic's own forward deployed engineers. The eval sizes are advice and an example, not measurements, and the figure of 20 to 50 tasks is repeated from an earlier Anthropic article on evals, which was not opened."
     },
     {
+      "id": "anthropic-evaluate-new-models",
+      "cite": "Mote, Anthropic",
+      "title": "How to evaluate new models: four best practices from six teams",
+      "author": "Sara Mote",
+      "publisher": "Anthropic",
+      "date": "2026-12-17",
+      "url": "https://claude.com/resources/articles/how-teams-evaluate-new-models",
+      "kind": "vendor",
+      "note": "A model vendor's article on how six organizations (Optiver, Rogo, Deloitte, Walleye Capital, Factory and Box) test its new models against their own work. Most of its comparisons are between two of the vendor's own models, Claude Opus 5.5 and Claude Opus 5. The teams' figures are their internal results as the vendor relays them, with no outside check; the table of Optiver's exam scores is dated September 2026. It does not say whether the teams are customers. It gives eval sizes for Optiver and Rogo only, and recommends none."
+    },
+    {
+      "id": "anthropic-sdlc-start",
+      "cite": "Claxton et al., Anthropic",
+      "title": "The path to an AI-native SDLC: where and how to start",
+      "author": "Louis Claxton, Reshmi Krishna and Bernard Park",
+      "publisher": "Anthropic",
+      "date": "2026-12-17",
+      "url": "https://claude.com/resources/articles/the-path-to-an-ai-native-sdlc-where-and-how-to-start",
+      "kind": "vendor",
+      "note": "A model vendor's guide to bringing its own coding product into a company's whole delivery process, which expands on its earlier AI-native SDLC playbook; it says it draws on its own experience and on work with large, regulated enterprises. Guidance, not a study: its few figures are the vendor's own or come from companies it names, and its 20-day delivery example is an illustration. Several features it leans on are in beta by its own account, among them Claude Approvals, PR Steward, Claude Security and /eval-builder. It quotes Block's head of AI capabilities without giving a name. In it an intent.md is the file that states what to build, which an owner accepts or closes."
+    },
+    {
       "id": "anthropic-claude-changelog",
       "cite": "Claude changelog",
       "title": "Changelog",
@@ -1188,6 +1232,28 @@
       "note": "Preprint, not peer reviewed; its arXiv page says it has been submitted to a journal. One author, at the Federal University of Pará. Eight proprietary repositories at one unnamed payments company, counted as agent-assisted because each carries a CLAUDE.md or AGENTS.md file: that agents wrote the tests is a working assumption the paper says it cannot verify, and it has no comparison with human-written tests in the same code. Its abstract gives the 30% as a share of assertions; its method and table give it as a share of tests, each classed by its strongest assertion. Mutation scores exist for five of the eight, with differing scope, and four of those five set a threshold of their own; the paper calls its claim that coverage misleads illustrative. Its search for weakened tests was by keyword and found none. An LLM helped write the text and the analysis code, the paper says."
     },
     {
+      "id": "skill-libraries-help",
+      "cite": "Thangarajah et al.",
+      "title": "When Skill Libraries Help Coding Agents: Lessons for Practice",
+      "author": "Kishanthan Thangarajah, Boyuan Chen and Ahmed E. Hassan",
+      "publisher": "arXiv 2612.26833",
+      "date": "2026-12-16",
+      "url": "https://arxiv.org/abs/2612.26833",
+      "kind": "research",
+      "note": "Preprint, not peer reviewed. Two authors are at Huawei Canada's Centre for Software Excellence and one at Queen's University. The main study pairs three public skill libraries (Superpowers, mattpocock/skills and addyosmani/agent-skills) with three open-weight models, GLM-5.2, DeepSeek-V4-Flash and Qwen3.6-35B-A3B, in two harnesses, OpenCode and a commercial harness it does not name, on SWE-bench Verified, 283 SWE-bench Pro tasks and Terminal-bench 2.1: 54 settings, each run once, with up to 44 of the 500 SWE-bench Verified tasks left out of the paired analysis for Qwen. There, runs with a library were given a usage instruction that the baseline was not, and the token ratios are estimates from the text of the runs. The frontier-model figures come from a smaller motivating study: one commercial model it does not name, in its vendor's harness, on SWE-bench Verified. That section gives the resolve rates with no test or interval, and says of the other two libraries only that neither showed a statistically detectable improvement. The authors say the benchmark has documented contamination risks, which may inflate baseline results, and that their associations do not establish causality. Their own answer to their first question is that skill libraries do not consistently improve task resolution."
+    },
+    {
+      "id": "sharma-cost-of-a-bug",
+      "cite": "Sharma",
+      "title": "What does it cost an AI reviewer to find a bug?",
+      "author": "Tuhin Kanti Sharma",
+      "publisher": "arXiv 2612.25690",
+      "date": "2026-12-16",
+      "url": "https://arxiv.org/abs/2612.25690",
+      "kind": "research",
+      "note": "Preprint, not peer reviewed. One author, at Salesforce. Only its abstract was read: the full text did not load. By the abstract, the study covers seven models, 150 benchmark pull requests and 160 historical and 20 new open-source ones; its result under a two-comment cap is for five models, and the historical pull requests were replayed with two models only, where a bug counts as confirmed when two AI judges say so, not people. The abstract does not say which model the one-twelfth cost figure is measured against, or whether that comparison was under the cap. Its arXiv page links code and data."
+    },
+    {
       "id": "hatchery-agent-memory",
       "cite": "Kumar, Hatchery",
       "title": "The bitter lesson for agent memory",
@@ -1329,6 +1395,17 @@
       "url": "https://github.com/rhiever/superpowers-benchmark",
       "kind": "project",
       "note": "The repository that Randal Olson's post links to as its benchmark's, under the GitHub account rhiever. Its front page alone was read, in a copy made on December 13, 2026: it names the models as GPT-6.2 Sol, GPT-6.1 Terra and GPT-6 Luna and the plugin as Superpowers v7.0.2, counts 432 scored runs, and describes the plugin arm as Codex explicitly prompted to follow Superpowers after requirements are settled. Its methods file and its data were not opened."
+    },
+    {
+      "id": "surge-harness-benchmark",
+      "cite": "Heiner, Surge AI",
+      "title": "We Benchmarked Coding Agent Harnesses. Thinking Harder Beat All of Them.",
+      "author": "Nick Heiner",
+      "publisher": "Surge AI",
+      "date": "2026-11-03",
+      "url": "https://surgehq.ai/blog/benchmarking-coding-agent-harnesses",
+      "kind": "research",
+      "note": "A company blog post, not peer reviewed, by Surge AI's VP of product. Surge sells human data and evaluation for AI, by its own site, and the 100 tasks, the rubric and the grading come from its own benchmark, sudo L7. One model, Claude Opus 5.5 in Claude Code, at medium effort for the comparisons. Its text gives changes in score and multiples of cost, against plain Claude Code, but no absolute scores beyond one worked example, no number of runs per condition and no intervals, and does not say how cost was measured. Its body says Compound Engineering showed no statistically clear improvement, where the page's own summary says its most elaborate setup, at 8 times the cost, performed worse than plain Claude Code; it says nothing either way about the significance of the other results. It did not test xhigh effort together with the add-ons. The page carries two dates with no labels: November 3, 2026, taken here as the date of publication, and a later one that differs between copies of the page."
     },
     {
       "id": "chavda-skill-rules",
@@ -1549,6 +1626,17 @@
       "url": "https://openrouter.ai/state-of-ai/2026",
       "kind": "research",
       "note": "A model router's report on its own traffic from December 2025 through November 2026, not peer reviewed. It says OpenRouter is not the whole market and that token volume is an imprecise measure of usefulness. Some of its figures cover paid usage only, leaving out free models, bring-your-own-key traffic, resellers and internal accounts."
+    },
+    {
+      "id": "vercel-production-ai-2026",
+      "cite": "Vercel",
+      "title": "The State of Production AI in 2026",
+      "author": "Amelia Charles and Eric Dodds",
+      "publisher": "Vercel",
+      "date": "2026-12-09",
+      "url": "https://vercel.com/blog/the-state-of-production-ai-in-2026",
+      "kind": "research",
+      "note": "A platform vendor's report on anonymized traffic from paid teams on its own AI Gateway, from December 2025 through November 2026, not peer reviewed. Spend is estimated at list prices, not taken from billing; the 31% share for open-weight models is the end label of a chart, where the text gives their share of tokens, 62%. It covers that gateway's teams only, leaves out a one-week surge of new teams in late November, and gives no count of teams or tokens. Vercel sells the gateway and other tools for building AI applications."
     },
     {
       "id": "qwen-svg",
