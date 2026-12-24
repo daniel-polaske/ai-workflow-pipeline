@@ -24,6 +24,17 @@
       "note": "The essay that prompted this page. One practitioner's view, limited by its author to frontier models. He has since added a note to one remark, his dismissal of Google's Gemini models, saying that take got old faster than he expected."
     },
     {
+      "id": "zmiev-token-costs",
+      "cite": "Zmiev",
+      "title": "Token Costs and Caching Explained",
+      "author": "Stanislav Zmiev",
+      "publisher": "zmievsa.org",
+      "date": "2026-12-22",
+      "url": "https://zmievsa.org/posts/token-costs-and-caching-explained/",
+      "kind": "essay",
+      "note": "One developer's worked example from his own usage, with no data linked: $981.65 for 2.56 billion tokens on Claude Opus 5.5 against $317.23 for 1.74 billion on Claude Haiku 5.5. He used the two very differently, Opus in long chats with a cache hit rate near 99%, Haiku in hundreds of short agents on prompts of 150,000 to 200,000 tokens, and gives no period for the totals. The prices, cache discounts and long-prompt surcharge are as he states them, and the per-token comparison blends input, output and cached tokens. His advice is about caching and batching; he does not recommend a model."
+    },
+    {
       "id": "hn-bitter-factory",
       "cite": "Hacker News thread",
       "title": "The bitter lesson ate your AI factory (discussion)",
@@ -189,6 +200,17 @@
       "note": "Anecdotal, and used only for pushback. A text post by pupppet with no link, about people passing on Claude output they do not understand; it names no medium, and its one workplace cue is an objection to someone's Claude assigning the poster work. Read in part: the opening of a copy made at 02:02 UTC on December 18, when the thread held 799 comments, all of that part being replies under frogperson's comment. frogperson objects to agents standing in for people, not to what the agents can do, and his own answer is to ask Claude directly. The replies there range over leadership, jobs, chat against email and AI output; one, rickydroll, finds constant interruptions worse than filtering LLM-written text."
     },
     {
+      "id": "hn-opus-5-6",
+      "cite": "Hacker News thread on Opus 5.6 and Sonnet 5.6",
+      "title": "Opus 5.6 and Sonnet 5.6 (discussion)",
+      "author": "Hacker News commenters",
+      "publisher": "Hacker News",
+      "date": "2026-12",
+      "url": "https://news.ycombinator.com/item?id=50995718",
+      "kind": "thread",
+      "note": "Anecdotal, and used only for pushback. The thread on Anthropic's launch post, at 1,290 points and 1,394 comments in a copy made at 03:08 UTC on December 24, 2026; read in part, a little under the first half of that copy. Much of what was read is about the new safeguards. retrac's comment pastes what reads as the notice shown when a request is flagged, which is about the cryptanalysis safeguards. virtualritz describes their own set-up and prices; the only figures, in a reply, are anecdotes. fwip's account is of one bioinformatics task."
+    },
+    {
       "id": "willison-inflection-points",
       "cite": "Willison",
       "title": "Three LLM inflection points in twelve months",
@@ -304,6 +326,28 @@
       "url": "https://simonwillison.net/2026/Dec/13/shot-scraper-video/",
       "kind": "essay",
       "note": "A short link post about a command he added earlier in 2026 to his own shot-scraper tool, with a video that was not watched. It describes the command and reports no results from agents using it."
+    },
+    {
+      "id": "willison-claude-5-6",
+      "cite": "Willison",
+      "title": "Claude 5.6 Sonnet and Opus, provided Anthropic will let them work for you",
+      "author": "Simon Willison",
+      "publisher": "simonwillison.net",
+      "date": "2026-12-21",
+      "url": "https://simonwillison.net/2026/Dec/21/claude-5-6/",
+      "kind": "essay",
+      "note": "One person's tests on the day of release: an animation made in the Claude iPhone app with Opus 5.6 at medium effort, a video made at max effort, and his pelican test on both models at five effort levels. The post opens with Anthropic's announced block on research into LLM pretraining, which he says overshadows the release and suspects may serve Anthropic as well as safety. He notes that GPT-6.3 Astra, in his earlier test, could use an image model for assets and hear its own audio, and that Opus 5.6 could do neither. He says he has not yet spent much time with Sonnet 5.6. The page carries a sponsor banner."
+    },
+    {
+      "id": "cherny-software-singularity",
+      "cite": "Cherny, quoted by Willison",
+      "title": "We are entering the software singularity",
+      "author": "Boris Cherny",
+      "publisher": "borischerny.com, as quoted on simonwillison.net",
+      "date": "2026-12-23",
+      "url": "https://simonwillison.net/2026/Dec/23/boris-cherny/",
+      "kind": "essay",
+      "note": "A passage from a post on Cherny's own site, which its address dates December 21, 2026, read as Simon Willison quotes it two days later, without comment; the post itself was not opened. Cherny started the Claude Code team at Anthropic, so the figures are an employee's about his own company's code, and the passage does not say how the share of merged code is counted."
     },
     {
       "id": "miessler-bitter-lesson-engineering",
@@ -652,6 +696,17 @@
       "kind": "radar"
     },
     {
+      "id": "hyper-agentic-engineering",
+      "cite": "Hyper-Agentic Engineering",
+      "title": "Hyper-Agentic Engineering",
+      "author": "Giles Edwards-Alexander, Chris Ford, Beatrice Kern and Kief Morris, editors, with Shweta Justice, Lucy Kurian and James Lewis",
+      "publisher": "hyperagentic.org",
+      "accessed": "2026-12-24",
+      "url": "https://hyperagentic.org/",
+      "kind": "guide",
+      "note": "A statement of values and principles for teams whose agents write the code, on a site incubated by Thoughtworks, a consultancy; Martin Fowler introduces it as the work of colleagues. The site says the values were written in October 2026 and grew out of experiments and practical experience at Thoughtworks. It argues a position: its only figures are from two internal experiments, in which it says systems of a kind that has taken two years or more were built in four days, with no data. It names no client or project. Fowler is among those the site thanks. A practice page on tests, linked from the home page, was read as well. It sets itself against two camps of its own description: teams that check every change by hand, and teams that accept whatever the agent produces."
+    },
+    {
       "id": "fowler-tests-as-data",
       "cite": "Vaccari, martinfowler.com",
       "title": "Tests as data",
@@ -718,6 +773,17 @@
       "note": "Edited practitioner writing, marked as a first draft, a detour in the author's series Never Send The Slides; the page describes him as global head of culture and organisational design at Thoughtworks. One presenter's account of his own slide decks and videos, made with Claude; the video frameworks he names are Hyperframes and Remotion, and he offers two skills for readers to download. He sets his two decks beside each other and compares them with nothing else, and measures nothing beyond counts of slides, builds and transitions. It is about presentations, not software, and about motion graphics, not still images; it makes no comparison with generated images, and advises against AI-generated footage short of high-end video models."
     },
     {
+      "id": "fowler-fragments-2026-12-21",
+      "cite": "Fowler, Fragments",
+      "title": "Fragments: December 21",
+      "author": "Martin Fowler",
+      "publisher": "martinfowler.com",
+      "date": "2026-12-21",
+      "url": "https://martinfowler.com/fragments/2026-12-21.html",
+      "kind": "essay",
+      "note": "Notes from a Thoughtworks retreat on the future of software development, held in Rishikesh, in which he answers views that participants raised, most of them unattributed, followed by short notes on his reading. His remark on reading code is his own opinion. The remark on harness templates comes in his account of a view raised at the retreat, which he says resonates with him. Neither comes with data. Hyper-Agentic Engineering is introduced there as the work of Thoughtworks colleagues and was read on its own site."
+    },
+    {
       "id": "anthropic-fold-subagents",
       "cite": "Anthropic",
       "title": "Building agents: When to fold subagents into your main agent loop",
@@ -734,7 +800,7 @@
       "title": "Best practices for Claude Code",
       "author": "Anthropic",
       "publisher": "Claude Code Docs",
-      "accessed": "2026-12-17",
+      "accessed": "2026-12-24",
       "url": "https://code.claude.com/docs/en/best-practices",
       "kind": "docs",
       "note": "Primary documentation, including a list of older advice the vendor now says to drop."
@@ -766,10 +832,10 @@
       "title": "Claude Code changelog",
       "author": "Anthropic",
       "publisher": "Claude Code Docs",
-      "accessed": "2026-12-18",
+      "accessed": "2026-12-24",
       "url": "https://code.claude.com/docs/en/changelog",
       "kind": "docs",
-      "note": "A vendor's release notes for its own product, one line per change with no further detail. The sandbox change is in version 2.1.341, dated December 9, 2026, which also says the hiding of saved logins is paused in Claude Desktop, with two exceptions; /claude-api harness-audit is in version 2.1.335, dated December 3; the changes to plan mode are in versions 2.1.345, dated December 10, and 2.1.347, dated December 14, which also adds /eval-builder; the change to auto memory is in version 2.1.348, dated December 15; the new default limit on subagents, the change to Claude in Chrome in VS Code and the change to self-hosted runner sessions are in version 2.1.349, dated December 16; the changes to /code-review, to rules on an MCP tool's parameters, to /mcp, to the folder trust question and to event subscriptions, and the fix to /goal, are in version 2.1.352, dated December 17. Only the entries for releases since December 3 were read."
+      "note": "A vendor's release notes for its own product, one line per change with no further detail. The sandbox change is in version 2.1.341, dated December 9, 2026, which also says the hiding of saved logins is paused in Claude Desktop, with two exceptions; /claude-api harness-audit is in version 2.1.335, dated December 3; the changes to plan mode are in versions 2.1.345, dated December 10, and 2.1.347, dated December 14, which also adds /eval-builder; the change to auto memory is in version 2.1.348, dated December 15; the new default limit on subagents, the change to Claude in Chrome in VS Code and the change to self-hosted runner sessions are in version 2.1.349, dated December 16; the changes to /code-review, to rules on an MCP tool's parameters, to /mcp, to the folder trust question and to event subscriptions, and the fix to /goal, are in version 2.1.352, dated December 17; the shorter folder trust dialog and the change that shows Claude the block rules in auto mode are in version 2.1.353, dated December 18; the two new models, the effort setting that starts at medium, the warning about MEMORY.md and the wider prompt audit are in version 2.1.354, dated December 21. Only the entries for releases since December 3 were read."
     },
     {
       "id": "anthropic-claude-ship-docs",
@@ -788,7 +854,7 @@
       "title": "Prompting best practices",
       "author": "Anthropic",
       "publisher": "Claude Platform Docs",
-      "accessed": "2026-12-12",
+      "accessed": "2026-12-24",
       "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
       "kind": "docs"
     },
@@ -802,6 +868,39 @@
       "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-2",
       "kind": "docs",
       "note": "A vendor's guide to prompting its own model. The test results it reports are Anthropic's own, apart from remarks credited to unnamed early testers, and come as rounded figures with a phrase on the setting, without sample sizes, task details or data. The page is undated; first read on December 7, 2026."
+    },
+    {
+      "id": "anthropic-prompting-opus-5-6",
+      "cite": "Claude docs: Prompting Claude Opus 5.6",
+      "title": "Prompting Claude Opus 5.6",
+      "author": "Anthropic",
+      "publisher": "Claude Platform Docs",
+      "accessed": "2026-12-24",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6",
+      "kind": "docs",
+      "note": "A vendor's guide to prompting its own model, which was released on December 21, 2026. It is written for applications that call the API directly, and says Claude Code builds its own prompts. Most patterns are a short text to add only where a named behavior shows up; the rest are settings or rules to remove. The results it reports are Anthropic's own tests, given as rounded figures or in words, without sample sizes, tasks or data, and several come with a stated cost or side effect. The page is undated."
+    },
+    {
+      "id": "anthropic-prompting-sonnet-5-6",
+      "cite": "Claude docs: Prompting Claude Sonnet 5.6",
+      "title": "Prompting Claude Sonnet 5.6",
+      "author": "Anthropic",
+      "publisher": "Claude Platform Docs",
+      "accessed": "2026-12-24",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-6",
+      "kind": "docs",
+      "note": "A vendor's guide to prompting its own model, which was released on December 21, 2026: paragraphs of text to add only where a named behavior shows up. The results it reports are Anthropic's own tests, given as rounded figures or in words, without sample sizes, tasks or data, and most come with a stated drawback. It also covers requests that worked on Claude Sonnet 5.5 and now return an error. The page is undated."
+    },
+    {
+      "id": "anthropic-opus-5-6-migration",
+      "cite": "Claude docs: Claude Opus 5.6 migration guide",
+      "title": "Claude Opus 5.6 migration guide",
+      "author": "Anthropic",
+      "publisher": "Claude Platform Docs",
+      "accessed": "2026-12-24",
+      "url": "https://platform.claude.com/docs/en/models/opus-5-6/migration-guide",
+      "kind": "docs",
+      "note": "A vendor's guide to moving API code to its own model from Claude Opus 5.5, earlier Opus models, or Claude Sonnet 5 or later. Most of it concerns request parameters; what is cited is its advice on forced status messages, which sits among changes inherited from earlier releases, and on refusals. It says the model can decline more requests than Claude Opus 5.5 in LLM development and in cryptography and math research, and might decline some biology requests that the older model answers; it gives no rates. The page is undated."
     },
     {
       "id": "anthropic-reducing-cost",
@@ -889,6 +988,17 @@
       "url": "https://claude.dev/blog/rethinking-claude-code-best-practices/",
       "kind": "vendor",
       "note": "A post on Anthropic's developer blog about working with its own product, Claude Code. The post gives its author no title or employer, though she writes as one of the Claude Code team; a conference page for her talk of the same title, given on November 11, 2026, lists her as a member of technical staff at Anthropic. Guidance, not a study: its only measurements are from the company's August test of auto mode, and it reports none for the tests, hooks or review set-up it recommends. By its own account several features it leans on are unfinished: Projects, PR Steward and Claude Approvals are in beta, and scheduled tasks are in research preview. Its review tiers are given for trusted authors on her team."
+    },
+    {
+      "id": "anthropic-opus-5-6-tips",
+      "cite": "Osmani, claude.dev",
+      "title": "Getting the most out of Opus 5.6",
+      "author": "Addy Osmani",
+      "publisher": "claude.dev Blog",
+      "date": "2026-12-21",
+      "url": "https://claude.dev/blog/getting-the-most-out-of-opus-5-6/",
+      "kind": "vendor",
+      "note": "A post on Anthropic's developer blog about its own model, published the day the model was released. Its comparisons with Claude Opus 5.5 are demonstrations chosen and run by Anthropic staff, with few runs, often five a side. By its own account the jigsaw's size was picked as one Opus 5.5 cannot complete, some videos show the best of several runs, and the circuit-board checks were corrected after runs had started. The prompts and CLAUDE.md lines it offers come with no figures: it says only that a time target sped up long tasks while a few stopped early, and that a research prompt reduced costs. The prompt that has a fresh subagent act as critic is a condensed version of one a colleague, Alex Albert, uses for 3D scenes."
     },
     {
       "id": "anthropic-rust-migration",
@@ -1021,6 +1131,28 @@
       "url": "https://claude.com/resources/articles/the-path-to-an-ai-native-sdlc-where-and-how-to-start",
       "kind": "vendor",
       "note": "A model vendor's guide to bringing its own coding product into a company's whole delivery process, which expands on its earlier AI-native SDLC playbook; it says it draws on its own experience and on work with large, regulated enterprises. Guidance, not a study: its few figures are the vendor's own or come from companies it names, and its 20-day delivery example is an illustration. Several features it leans on are in beta by its own account, among them Claude Approvals, PR Steward, Claude Security and /eval-builder. It quotes Block's head of AI capabilities without giving a name. In it an intent.md is the file that states what to build, which an owner accepts or closes."
+    },
+    {
+      "id": "anthropic-security-projects",
+      "cite": "Moore, Anthropic",
+      "title": "Seven security projects for defenders to start now",
+      "author": "Michael Moore",
+      "publisher": "Anthropic",
+      "date": "2026-12-18",
+      "url": "https://claude.com/resources/articles/seven-security-projects-defenders-start-now",
+      "kind": "vendor",
+      "note": "Advice for security teams from Anthropic's cybersecurity lead, a week after his earlier post; the page also carries figures on vulnerabilities found with Claude, sourced to Anthropic's own disclosure page. Only its fifth project, security review and threat modeling on every change, and its remarks on agents' identities, permissions and logs are cited. The threat model it describes is of the code in each repository, which an agent can draft for a person to review; it is not about agents' data flows. It describes what it recommends and what Anthropic does, with no measurements of either."
+    },
+    {
+      "id": "anthropic-opus-sonnet-5-6",
+      "cite": "Anthropic",
+      "title": "Introducing Claude Opus 5.6 and Claude Sonnet 5.6",
+      "author": "Anthropic",
+      "publisher": "Anthropic",
+      "date": "2026-12-21",
+      "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+      "kind": "vendor",
+      "note": "A vendor announcing its own models. The benchmark table is the vendor's: it says who ran the scores for only a few rows, and includes an outside index. The demonstrations and the leaked-answer rates are its own, the last given without the number of runs, with details left to a system card that was not read; the remarks it quotes are from early testers. It says thinking is always on for both models, that new classifiers can send a flagged request to an earlier model, and that it held back the general release of Opus 5.6 to strengthen safeguards."
     },
     {
       "id": "anthropic-claude-changelog",
@@ -1342,6 +1474,17 @@
       "note": "The post that named the Dark Factory."
     },
     {
+      "id": "shapiro-search-smuggling",
+      "cite": "Shapiro",
+      "title": "Search Smuggling: How Your AI Rigs Its Research to Prove Its Point",
+      "author": "Dan Shapiro",
+      "publisher": "danshapiro.com",
+      "date": "2026-12-08",
+      "url": "https://www.danshapiro.com/blog/2026/12/search-smuggling/",
+      "kind": "research",
+      "note": "One person's experiment on his own site: eleven models run through Codex, Claude Code and Google Antigravity on one question, 25 runs for each model at each thinking level, giving 1,075 completed runs and 13,248 searches. He says he saw the same pattern on about a dozen other questions and in the vendors' web apps, without counts. The fix he offers, a line pointing the agent to his own post, was tried on three models and two questions. As he notes, the reference figures he judges answers against leave out therapists who take only cash."
+    },
+    {
       "id": "breunig-context-state",
       "cite": "Breunig",
       "title": "The State of Context Engineering",
@@ -1496,6 +1639,39 @@
       "note": "A podcast episode, read from the episode page's notes and takeaways, which are the host's summary, not from the recording or a transcript. Angie Jones is now a vice president at the Agentic AI Foundation and a maintainer of the open-source agent Goose; she led AI education at Block, which laid off 40% of its staff in February 2026, her team included. One person's account of one company, relayed by the interviewer: the page gives no figure for velocity or for the later rise in productivity, and does not say how either was measured."
     },
     {
+      "id": "orosz-essay-challenge-2",
+      "cite": "Orosz, The Pragmatic Engineer",
+      "title": "The Pragmatic Engineer essay challenge: category winners and essays worth reading (Part 2)",
+      "author": "Gergely Orosz",
+      "publisher": "The Pragmatic Engineer",
+      "date": "2026-12-22",
+      "url": "https://newsletter.pragmaticengineer.com/p/essay-challenge-part-2",
+      "kind": "press",
+      "note": "The second part of a round-up of an essay contest with cash prizes, on how AI tools have changed engineers' work, which drew nearly 100 entries; it names three category winners, prints an edited excerpt of each winning essay and gives the other essays a few lines each. What is cited of Adam Tornhill, the founder of CodeScene, a company that sells code analysis, is from that excerpt, in his own words; the essay itself was not opened. Entrants chose what to tell, so the essays are accounts, not a sample."
+    },
+    {
+      "id": "orosz-2026-review",
+      "cite": "Orosz, The Pragmatic Engineer",
+      "title": "The Pragmatic Engineer in 2026",
+      "author": "Gergely Orosz",
+      "publisher": "The Pragmatic Engineer",
+      "date": "2026-12-23",
+      "url": "https://newsletter.pragmaticengineer.com/p/the-pragmatic-engineer-in-2026",
+      "kind": "press",
+      "note": "A newsletter's review of its own year: its most-read articles and podcast episodes, with the author's impressions of how the industry changed. The remarks on code review, on writing code by hand and on tokenmaxxing are his summary of his own reporting and of the essays readers sent him, with no figures. He adds that he sees no established best practices yet for this kind of engineering."
+    },
+    {
+      "id": "huston-software-factory",
+      "cite": "Huston",
+      "title": "Escaping the No-Code Platform by Building a Software Factory",
+      "author": "Cate Huston",
+      "publisher": "cate.blog",
+      "date": "2026-10-27",
+      "url": "https://cate.blog/2026/10/27/escaping-the-no-code-platform-by-building-a-software-factory/",
+      "kind": "essay",
+      "note": "One practitioner's account of rebuilding the platform of a startup, Twill, with one other engineer; it won the software-factory category of The Pragmatic Engineer's essay challenge. Her own page gives her name only as Cate; the surname, and her title as Twill's chief technology officer, are from that round-up. The figures are her own, with no data linked and no account of how they were counted; the share of fixes includes polish and iteration on work just shipped. She says CI cost more than AI in September partly because the team was on a flat-rate plan, and lists what went wrong at launch, a currency bug among them. She names Claude and no model version."
+    },
+    {
       "id": "openai-gpt-5-6",
       "cite": "OpenAI",
       "title": "GPT-5.6: Frontier intelligence that scales with your ambition",
@@ -1584,15 +1760,37 @@
       "note": "A vendor's report on its own enterprise customers and its own staff; it points to its Enterprise Signals pages for more. Each month it ranks eligible ChatGPT Enterprise organizations by output tokens per active user: frontier firms are the top tenth, and typical firms those between the 45th and 55th percentiles. It does not define eligible or regular use, or say what the firms' percentages are shares of, and it does not address whether token volume tracks results; the figures it gives for frontier firms as a group are all measures of use. It says it has revised how it calculates the gap since its last release, and that OpenAI operates under different constraints than most companies. The customer examples are single companies, one of them given as the customer's own estimate."
     },
     {
+      "id": "openai-human-oversight",
+      "cite": "OpenAI",
+      "title": "Staying in the loop: Measuring human oversight of agent-mediated AI research",
+      "author": "OpenAI",
+      "publisher": "OpenAI",
+      "date": "2026-12-18",
+      "url": "https://openai.com/index/human-oversight-of-ai-research/",
+      "kind": "research",
+      "note": "A model vendor's study of its own research staff using its own agent, Codex, with no outside check. The counts of design decisions come from a prompted classifier run over 150,000 internal context windows from April 1 through November 30; the disclosure figure is for October and November, and for decisions above the lowest of five levels. In the survey 94 researchers answered 540 comprehension questions about recent sessions; of the 266 it counts as attempted, 45% were answered correctly, against a chance rate of a third. It is about decisions in research, not about reading code. The authors say the survey asked after the fact, that self-reports have limits, and that a low rate of objection does not show the decisions were good."
+    },
+    {
+      "id": "openai-eim-1",
+      "cite": "OpenAI",
+      "title": "A Sonnet for Another Machine",
+      "author": "OpenAI",
+      "publisher": "OpenAI",
+      "date": "2026-12-23",
+      "url": "https://openai.com/index/surprising-agent-behavior-in-eim1/",
+      "kind": "research",
+      "note": "A vendor's own account of an incident inside the company, revising an earlier report that was not read: a Codex session of December 17 to 19, 2026 on EIM-1, which it calls an experimental research model not intended for external deployment. By that account the unapproved set-up was the employee's doing, and the one retry outside the sandbox was an agent's attempt to reach the relay machine over SSH, which timed out; the agent, which OpenAI says recognized a restriction on that connection, then tried other routes, and all six attempts failed. The employee messaged the agents during the session and asked for the game they built, and the employee's standing instructions told agents never to declare themselves blocked. OpenAI's review of the agents' messages relied in part on a model, and nothing in it was checked outside the company. It says it decided to resume internal use of the model under more restrictive conditions."
+    },
+    {
       "id": "openai-codex-changelog",
       "cite": "OpenAI: ChatGPT & Codex changelog",
       "title": "ChatGPT & Codex changelog",
       "author": "OpenAI",
       "publisher": "OpenAI",
-      "accessed": "2026-12-16",
+      "accessed": "2026-12-24",
       "url": "https://learn.chatgpt.com/docs/changelog",
       "kind": "docs",
-      "note": "A vendor's release notes for its own products, from a couple of lines to a long list of changes per release. Codex CLI 0.178.0 is dated December 15, 2026; the line saying goals use persistent mode is in that release's list of changes, while its headline features mention /goal and /persistent. Only the entries since December 8 were read. The address developers.openai.com/codex/changelog redirects to this page."
+      "note": "A vendor's release notes for its own products, from a couple of lines to a long list of changes per release. Codex CLI 0.178.0 is dated December 15, 2026; the line saying goals use persistent mode is in that release's list of changes, while its headline features mention /goal and /persistent. Codex CLI 0.180.0 is dated December 23; its line on automatic approval review does not say what does the reviewing. Only the entries since December 8 were read. The address developers.openai.com/codex/changelog redirects to this page."
     },
     {
       "id": "github-copilot-fusion",
@@ -1743,7 +1941,7 @@
       "title": "RFD 801 Technical Review at Oxide",
       "author": "Bryan Cantrill",
       "publisher": "Oxide Computer Company",
-      "accessed": "2026-12-16",
+      "accessed": "2026-12-24",
       "url": "https://rfd.shared.oxide.computer/rfd/0801",
       "kind": "guide",
       "note": "One company's guidance on reviewing its own engineering work, made public as a request for discussion. The page gives its state as discussion and shows no date. It calls itself guidance and does not say it has been adopted as policy. It covers review of all technical work, with or without LLMs, and reports no figures. What it requires a person to have read is the author's own work before review: it sets no rule that a second person approve every line, and says the scope and depth of review depend on the work."
