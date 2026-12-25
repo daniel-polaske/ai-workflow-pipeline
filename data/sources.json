@@ -340,14 +340,14 @@
     },
     {
       "id": "cherny-software-singularity",
-      "cite": "Cherny, quoted by Willison",
+      "cite": "Cherny",
       "title": "We are entering the software singularity",
       "author": "Boris Cherny",
-      "publisher": "borischerny.com, as quoted on simonwillison.net",
-      "date": "2026-12-23",
-      "url": "https://simonwillison.net/2026/Dec/23/boris-cherny/",
+      "publisher": "borischerny.com",
+      "date": "2026-12-21",
+      "url": "https://borischerny.com/ai/2026/12/21/software-singularity.html",
       "kind": "essay",
-      "note": "A passage from a post on Cherny's own site, which its address dates December 21, 2026, read as Simon Willison quotes it two days later, without comment; the post itself was not opened. Cherny started the Claude Code team at Anthropic, so the figures are an employee's about his own company's code, and the passage does not say how the share of merged code is counted."
+      "note": "An essay on Cherny's own site. He writes that he started the Claude Code team and speaks of Anthropic in the first person, so the figures are an insider's about his own company's code, and the post does not say how the share of merged code is counted. It says product development there has sped up partly by repeatedly finding and resolving bottlenecks, among them code review, merging code and security review."
     },
     {
       "id": "miessler-bitter-lesson-engineering",
@@ -1155,6 +1155,17 @@
       "note": "A vendor announcing its own models. The benchmark table is the vendor's: it says who ran the scores for only a few rows, and includes an outside index. The demonstrations and the leaked-answer rates are its own, the last given without the number of runs, with details left to a system card that was not read; the remarks it quotes are from early testers. It says thinking is always on for both models, that new classifiers can send a flagged request to an earlier model, and that it held back the general release of Opus 5.6 to strengthen safeguards."
     },
     {
+      "id": "anthropic-ai-changing-research",
+      "cite": "Chan et al., Anthropic",
+      "title": "How AI is changing AI research",
+      "author": "Jun Shern Chan, Francesco Mosconi and colleagues",
+      "publisher": "Anthropic",
+      "date": "2026-12-21",
+      "url": "https://www.anthropic.com/research/ai-changing-ai-research",
+      "kind": "research",
+      "note": "A model vendor's study of its own staff's use of its own agents, with no outside check. The page has no byline; its acknowledgments say the two named authors led the work with colleagues. Spend is counted at API list prices, and the page says the growth ranges from about 60 to 350 times depending on pricing assumptions. Its figures for completed work and for work finished without human help come from an automated pipeline: about 200 employees sampled each week, agents tracing their work through team channels and shared documents, and 5,597 workstreams sorted and rated by models, about 2,200 of them in AI research and development. The share finished without help is of units an agent had the remit to do, and a person may still have asked for or approved the work. The authors call the estimates approximate and say the labels have not been validated against human raters. Its series end at different dates, from October to early December 2026. It says its figure for work finished without human help is not directly comparable with OpenAI's: it traces whole units of work, counts a unit as assisted if a researcher supplied access or context, and estimates task length with a different model."
+    },
+    {
       "id": "anthropic-claude-changelog",
       "cite": "Claude changelog",
       "title": "Changelog",
@@ -1384,6 +1395,17 @@
       "url": "https://arxiv.org/abs/2612.25690",
       "kind": "research",
       "note": "Preprint, not peer reviewed. One author, at Salesforce. Only its abstract was read: the full text did not load. By the abstract, the study covers seven models, 150 benchmark pull requests and 160 historical and 20 new open-source ones; its result under a two-comment cap is for five models, and the historical pull requests were replayed with two models only, where a bug counts as confirmed when two AI judges say so, not people. The abstract does not say which model the one-twelfth cost figure is measured against, or whether that comparison was under the cap. Its arXiv page links code and data."
+    },
+    {
+      "id": "deepswe-pro",
+      "cite": "Wang et al., DeepSWE-Pro",
+      "title": "DeepSWE-Pro: Can Coding Agents Complete Long-Horizon Tasks with Interdependent Requirements?",
+      "author": "Yuanyi Wang and colleagues",
+      "publisher": "arXiv 2612.37611",
+      "date": "2026-12-22",
+      "url": "https://arxiv.org/abs/2612.37611",
+      "kind": "research",
+      "note": "Preprint, not peer reviewed; only its abstract was read. The abstract presents the benchmark as an extension of DeepSWE, and names neither the nine models nor the scaffold they shared. It gives the result as pass@1 and does not define the measure. Its arXiv page shows no affiliations."
     },
     {
       "id": "hatchery-agent-memory",
@@ -1782,6 +1804,17 @@
       "note": "A vendor's own account of an incident inside the company, revising an earlier report that was not read: a Codex session of December 17 to 19, 2026 on EIM-1, which it calls an experimental research model not intended for external deployment. By that account the unapproved set-up was the employee's doing, and the one retry outside the sandbox was an agent's attempt to reach the relay machine over SSH, which timed out; the agent, which OpenAI says recognized a restriction on that connection, then tried other routes, and all six attempts failed. The employee messaged the agents during the session and asked for the game they built, and the employee's standing instructions told agents never to declare themselves blocked. OpenAI's review of the agents' messages relied in part on a model, and nothing in it was checked outside the company. It says it decided to resume internal use of the model under more restrictive conditions."
     },
     {
+      "id": "openai-research-acceleration",
+      "cite": "OpenAI",
+      "title": "Research acceleration: The jagged frontier",
+      "author": "OpenAI",
+      "publisher": "OpenAI",
+      "date": "2026-11-18",
+      "url": "https://openai.com/index/research-acceleration-jagged-frontier/",
+      "kind": "research",
+      "note": "A model vendor's report on its own research staff's use of its own agents, with no outside check. First published November 18, 2026, with an interim update on December 23 that extends several charts through November and makes minor revisions to some methods. The figures cited here are in the original text, which the update says is unchanged; chart notes in the update say the success estimates have since changed, each October point estimate within its original confidence interval, and the text gives no new figures. The success rates are estimates for tasks delegated to agents, counted as successes when completed with no human intervention, and the report says they may reflect changes in what researchers chose to delegate as well as in capability. Its methods are shown only behind View methods controls on the page, and were not read. The main text does not say who the included researchers are or how many; its concurrency counts include subagents and multiple sessions. The interview themes are the authors' summary of ten interviews. Its usage figures leave out automated research fleets, and it says more research activity does not necessarily imply faster research progress."
+    },
+    {
       "id": "openai-codex-changelog",
       "cite": "OpenAI: ChatGPT & Codex changelog",
       "title": "ChatGPT & Codex changelog",
@@ -1802,6 +1835,17 @@
       "url": "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/",
       "kind": "vendor",
       "note": "A vendor on its own product. Both leaderboard results are snapshots dated December 4, 2026, for Fusion's top setting as a whole, with no breakdown by workflow, and the two overlap: Artificial Analysis's index includes Terminal-Bench, and the post says Fusion's edge comes from terminal work. Artificial Analysis ran its index on its own infrastructure, with costs at list prices; the post does not say who ran the Terminal-Bench entries. It does not name the models Fusion uses, or the judge, and says results and product behavior may change."
+    },
+    {
+      "id": "cognition-neon-vs-opus",
+      "cite": "Cognition",
+      "title": "Neon vs Opus: we measured what benchmarks can't tell you",
+      "author": "Cognition",
+      "publisher": "Devin blog",
+      "date": "2026-12-17",
+      "url": "https://devin.ai/blog/neon-vs-opus",
+      "kind": "vendor",
+      "note": "A vendor's tests on its own product, the coding agent Devin, comparing Google's Gemini 4 Neon with Opus 5.5; it does not mention Claude Opus 5.6. The live comparison routed a share of non-enterprise sessions to Neon where Opus would normally be chosen, at random to begin with and in a growing share after that, and gives only relative changes, with no session counts or dates, some of them scored by an LLM judge it does not name. In the examples it gives, a moment from a session, or a task recreated on an open-source repository, was run 6, 10 or 12 times per model. The post says the two models score similarly on coding benchmarks and write similarly mergeable code, that what separates them in practice is working style, and that Opus is the stronger model in many areas."
     },
     {
       "id": "general-analysis-approval-rollout",
