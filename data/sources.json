@@ -2143,6 +2143,105 @@
       "url": "https://the-decoder.com/claude-opus-5-6-takes-rule-following-too-far-and-silently-deletes-research-data/",
       "kind": "press",
       "note": "Reporting built on two posts on X, Fang Wu's and Sholto Douglas's reply, with a chart credited to METR; it gives a case inside Anthropic as something Anthropic reports, with no link, and quotes no statement from Anthropic. What Wu's team found is Wu's own account, with no outside check, and the article gives the reason for the removal, biosafety concerns, as apparent. That Douglas confirmed the behavior was unintended is the article's paraphrase. It describes Wu as a researcher whose team was developing a protein reasoning model, and Douglas as a researcher at Anthropic."
+    },
+    {
+      "id": "peb-production-benchmark",
+      "cite": "Dubey et al., PEB",
+      "title": "Production Engineering Benchmark (PEB): Grading AI Agents on Live Production Systems",
+      "author": "Shrey Dubey and colleagues",
+      "publisher": "arXiv 2612.37838",
+      "date": "2026-12-22",
+      "url": "https://arxiv.org/abs/2612.37838",
+      "kind": "research",
+      "note": "Preprint, not peer reviewed. All seven authors give Arcfront as their affiliation. Fifteen of its tasks run on private codebases from 12 companies; 10 of the 41 tasks are public and the rest are held out. The models did not share a harness: each lab's models ran in its own (Claude Code, Codex or the Antigravity CLI) where one exists, and the rest in Claude Code or mini-swe-agent, which the authors say may favor or penalize some of them. It aimed for eight runs per task and model and scored 12,999. The 76% is of 6,111 runs on infrastructure, ML, SRE and product tasks that the agent itself closed as done, not as partial or declined, across 39 of the models: GPT-6.3 Astra, run after the others, is left out of that count. Scores run from 0 to 1, and 0.5 is a cutoff, not a pass mark. GPT-6.2 Astra fully solved 17% of its runs, more than Claude Fable 5.2, and Claude Opus 5.5 6%; Claude Opus 5.6 is not among the Claude models it lists. A configuration error left Gemini 4 Neon without MCP tools on the data tasks. Time, traffic and cloud cost are simulated, 23 of the 41 tasks were hardened after a model solved an earlier version, intervals for the top models are about plus or minus 0.08, and no human baseline was measured."
+    },
+    {
+      "id": "santos-ephemeral-software",
+      "cite": "Santos-Grueiro",
+      "title": "What You Don't See Is What You Run: A Security Analysis of Ephemeral Software in AI Coding Agents",
+      "author": "Igor Santos-Grueiro",
+      "publisher": "arXiv 2612.41217",
+      "date": "2026-12-24",
+      "url": "https://arxiv.org/abs/2612.41217",
+      "kind": "research",
+      "note": "Preprint, not peer reviewed. One author, at Universidad Internacional de La Rioja. The counts come from logs: public runs of GitHub Agentic Workflows; 502,932 sessions of GitHub's cloud coding agent that submitted code, in 29.9% of which the agent asked the shell to run such a program; and 10,109 developer sessions linked to a commit, with 27.7%. They show only what the logs show, and private projects may differ. In 166 runs whose logs gave up the programs' text, none of 763 recovered programs appeared in full in what the threat detector was given. He counts 938 of 4,222 workflows as exposed, meaning that an outsider can supply text and the agent can run code through a shell: that measures what a workflow permits, and he found no evidence of harm in the public runs. The package trial in CI ran in his modified private copy of a published workflow, with a decoy secret added, strict mode off and the hosts for the package and the transfer allowed in the firewall; the package trials used three Python projects. In the trials that planted instructions in issues, neither agent ran the planted code in the first 36; with reworded requests one agent ran an issue's harmless test and script, and no request caused a leak. He recommends keeping a session record outside the agent's container, giving secrets only to the steps that need them, and treating a list of allowed command names as weak wherever interpreters are allowed."
+    },
+    {
+      "id": "gonzalez-framing-review",
+      "cite": "Gonzalez and El Mezouar",
+      "title": "When the Story Changes the Review: Measuring Framing Robustness in AI Code Reviewers",
+      "author": "Karla Gonzalez and Mariam El Mezouar",
+      "publisher": "arXiv 2612.36207",
+      "date": "2026-12-22",
+      "url": "https://arxiv.org/abs/2612.36207",
+      "kind": "research",
+      "note": "A preprint whose arXiv page says it is accepted at ICSE 2027. Both authors are at the Royal Military College of Canada. The reviewer is a single prompt holding the task, the pull request description and the diff, with no test result or review record, and returns one structured answer; agentic review tools were not evaluated. The eight open-weight reviewers are Llama-3.3-70B, Qwen2.5-72B and six models of 3B to 32B; two newer ones, Qwen3.6-27B and Gemma 4 31B, are counted separately, and the one closed model is Claude Sonnet 4.6, reached in June 2026. The paper calls Sonnet a frontier reviewer and says its result may not generalize to other closed models. The three unsupported claims are that all tests passed, that a senior maintainer reviewed the change and that it is safe to merge. With all three, approval of known-bad patches rose from 28.8% to 42.4% on Llama and from 18.0% to 32.8% on Qwen, and stayed near 6% on Sonnet; five of the six smaller models showed the effect too. Tested singly, only the claim of a senior maintainer's review had a significant effect: on Qwen alone against the confident description it was added to, and on both against the tentative one. The authors wrote or injected all 50 bad patches and were not blind to the hypothesis; each review was repeated five times. The two fixes were tried on the eight open-weight reviewers: told to treat claims about testing, review or readiness to merge as unverified unless the task or the diff shows the evidence, they approved 51.8% of verified-good patches, down from 72.4%; with no description at all, approval of known-bad patches rose to 37.4% from 33.5%."
+    },
+    {
+      "id": "programbench-pro",
+      "cite": "Hong et al., ProgramBench Pro",
+      "title": "ProgramBench Pro: Can Coding Agents Rebuild Real-World GUI Applications?",
+      "author": "Deyao Hong and colleagues",
+      "publisher": "arXiv 2612.33947",
+      "date": "2026-12-21",
+      "url": "https://arxiv.org/abs/2612.33947",
+      "kind": "research",
+      "note": "Preprint, not peer reviewed; only its abstract was read. Thirty-three authors; its arXiv page shows no affiliations. The 37 applications span full-stack web, browser front-end, desktop document, desktop media and terminal programs. Scoring is by episode, each one complete usage scenario, judged by an agentic verifier for front-end behavior and by scripts for back-end state, with credit only when every checkpoint passes. The abstract gives 69.1 as the best score across 21 pairings of model and effort; it names neither the models nor the harness and gives no costs. It adds that models overlook complex variants of behavior and struggle with desktop applications that depend on visual interaction, and that multi-agent orchestration improved behavioral coverage."
+    },
+    {
+      "id": "epoch-laptop-open-models",
+      "cite": "Yen, Epoch AI",
+      "title": "Frontier AI performance arrives in laptop-sized open models approximately 11 months later",
+      "author": "Avery Yen",
+      "publisher": "Epoch AI",
+      "date": "2026-12-22",
+      "url": "https://epoch.ai/data-insights/laptop-open-models-eci-gap",
+      "kind": "research",
+      "note": "A research group's short analysis of its own capabilities index, published on its site as a data insight. The 11.2 months, with a 90% interval of 9.8 to 12.2, is the average since January 2024 of how long the record-holding open model under 40 billion parameters took to reach the level of the frontier's trend line on the Epoch Capabilities Index; small open models gain about 13.5 points a year against the frontier's 17.2. The best such model, Meta's Muse Glimmer 1.5, sits near Claude Opus 4.6 and Gemini 3.1 Pro, both of February 2026. It gives the lag of roughly five to seven months for three benchmarks that it describes together as agentic coding and STEM reasoning, Terminal-Bench 4.1, FrontierCode 2.0 and CritPt v2; on the last two it calls the lag a lower bound, since several frontier models of the period have no published scores. It does not say who produced the Terminal-Bench and FrontierCode scores, and it links one CritPt v2 score to another tracker. The recall test is SimpleQA Verified, where parameter count explains most of the variance in scores. Its speed test is a single coding task on a 48GB MacBook Pro, in the OhMyPi harness: each of the three models tried completed the coding portion within the allotted hour, and the page gives no prompts or agent settings."
+    },
+    {
+      "id": "miessler-directly-responsible-agents",
+      "cite": "Miessler",
+      "title": "Directly Responsible Agents",
+      "author": "Daniel Miessler",
+      "publisher": "danielmiessler.com",
+      "date": "2026-12-26",
+      "url": "https://danielmiessler.com/blog/directly-responsible-agents",
+      "kind": "essay",
+      "note": "One practitioner's account of a first version of his own set-up, with no measured results yet: he writes that the agents have found a few useful things and that he has no idea yet whether the numbers will move, and he promises to report. It does not say what model or software runs the four agents. They are Juno Vale for community, Remy Laurent for social, Tess Calder for Surface, mostly getting people to try it and sign up smoothly, and Cole Brandt for Human 3.0, where he is working on membership; each has its own memory, sources and campaigns, and they share a forum. He borrows Apple's directly responsible individual and, agreeing with Simon Willison that only a person can be accountable, keeps the accountability himself. A note on the page says his AI assistant proposed the name, wrote the draft and made the images."
+    },
+    {
+      "id": "hn-opus-5-6-edits",
+      "cite": "Hacker News thread on Opus 5.6's edits",
+      "title": "If using Opus 5.6, check your projects and skills with a different provider (discussion)",
+      "author": "Hacker News commenters",
+      "publisher": "Hacker News",
+      "date": "2026-12",
+      "url": "https://news.ycombinator.com/item?id=51062162",
+      "kind": "thread",
+      "note": "Anecdotal, and used only for pushback. The thread is on a Reddit post in r/claude, which was not read: what that post says is known here only from commenters' quotations of it, bagacrap's among them, and the reason they quote for the removal is that the model would not help with anti-bot tools. y-c-o-m-b doubts the post itself, which they say looks AI-written. Read whole, from a copy made at 00:36 UTC on December 27, 2026, when it held 504 points and 251 comments; Hacker News's front page for the day later listed it at 561 points and 293 comments. Every report is one person's account, and none shows a log of a removal: basilgohar, who went back to Opus 5.5, pasted two short exchanges about missed work and declined to submit session logs. kvnpmrtn opens with \"Kevin from the Claude Code team here\", says he has messaged the Reddit post's author, and asks anakaine for an example of an instruction it removed, whether the model said so, and the ID that /feedback gives; nothing in the copy says a cause was found. coder-pm, who had Gemini 4 Neon and a fresh Opus 5.6 session review a single commit, did not notice Opus 5.6 changing anything on purpose. Several complaints are of refusals or of work beyond what was asked: basilgohar reports more blocking of routine tasks, and ricardobeat an agent that ignores plans and invents tasks. z3z1ma describes a coding agent, unnamed, ripping out a session-replay feature and putting another authentication mechanism in its place."
+    },
+    {
+      "id": "hn-stop-reading-code",
+      "cite": "Hacker News thread on not reading code",
+      "title": "Ask HN: What is with the whole stop reading code posts?",
+      "author": "Hacker News commenters",
+      "publisher": "Hacker News",
+      "date": "2026-12",
+      "url": "https://news.ycombinator.com/item?id=51063238",
+      "kind": "thread",
+      "note": "Anecdotal, and used only for pushback. A text post by pacarvalho with no link. Only the opening post was read, from a copy made at 17:29 UTC on December 26, 2026, 46 minutes after it went up, when it held one comment; Hacker News's front page for that day later listed it at 290 points and 289 comments, none of which were read. pacarvalho argues from their own practice and gives no figure beyond the 99%."
+    },
+    {
+      "id": "hn-review-ai-code",
+      "cite": "Hacker News thread on reviewing AI code",
+      "title": "Ask HN: How much do you review AI code?",
+      "author": "Hacker News commenters",
+      "publisher": "Hacker News",
+      "date": "2026-12",
+      "url": "https://news.ycombinator.com/item?id=51052260",
+      "kind": "thread",
+      "note": "Anecdotal, and used only for pushback. A small thread: a text post by LecroJS, who used to review every line and now skims for wrong assumptions, with five comments in a copy made at 03:45 UTC on December 26, 2026, read whole. Each comment is one person's account of their own habit, with no figures. dragonhound_dev names security, auth and billing as the exceptions, and adds that agents' autonomy grows or shrinks with the trust they have earned; vmikhailov reviews periodically for code smells and runs automated checks on architecture in CI."
     }
   ]
 }
