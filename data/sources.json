@@ -2230,7 +2230,7 @@
       "date": "2026-12",
       "url": "https://news.ycombinator.com/item?id=51063238",
       "kind": "thread",
-      "note": "Anecdotal, and used only for pushback. A text post by pacarvalho with no link. Only the opening post was read, from a copy made at 17:29 UTC on December 26, 2026, 46 minutes after it went up, when it held one comment; Hacker News's front page for that day later listed it at 290 points and 289 comments, none of which were read. pacarvalho argues from their own practice and gives no figure beyond the 99%."
+      "note": "Anecdotal, and used only for pushback. A text post by pacarvalho with no link, read whole from a copy made at 18:12 UTC on December 27, 2026, when it held 331 points and 314 comments. pacarvalho argues from their own practice, and the opening post gives no figure beyond the 99%. A minority of commenters describe their own habit and the rest argue in general terms; none gives a measurement. Of those who describe a habit, the largest group read some of the code or skim it; smaller groups read all or most of it, or have stopped. something2 has an agent summarize code into a flowchart in place of reading it. hn_throwaway_99, on personal utility apps built with Claude Code, still reads some generated code but, after reviews that never found a bug, puts the effort into listing tests; SpicyLemonZest does not read nearly all the code they answer for; stillcuriouscat reads it only because a tech lead requires it, and argues it need not be reviewed. kazinator argues that without reading the code you cannot tell how much of an AI's summary of it is true."
     },
     {
       "id": "hn-review-ai-code",
@@ -2242,6 +2242,127 @@
       "url": "https://news.ycombinator.com/item?id=51052260",
       "kind": "thread",
       "note": "Anecdotal, and used only for pushback. A small thread: a text post by LecroJS, who used to review every line and now skims for wrong assumptions, with five comments in a copy made at 03:45 UTC on December 26, 2026, read whole. Each comment is one person's account of their own habit, with no figures. dragonhound_dev names security, auth and billing as the exceptions, and adds that agents' autonomy grows or shrinks with the trust they have earned; vmikhailov reviews periodically for code smells and runs automated checks on architecture in CI."
+    },
+    {
+      "id": "rsibench",
+      "cite": "Zhang et al., RSIBench",
+      "title": "RSIBench: Can AI Agents Improve Their Own Harnesses?",
+      "author": "Yuxuan Zhang and colleagues",
+      "publisher": "arXiv 2612.41450",
+      "date": "2026-12-24",
+      "url": "https://arxiv.org/abs/2612.41450",
+      "kind": "research",
+      "note": "Preprint, not peer reviewed. Sixty-two authors at eleven universities, the Vector Institute and Google; the first and last are at the University of British Columbia and the Vector Institute, and the largest group is at the University of Waterloo. The seven models are Claude Opus 5, Claude Opus 4.8, GPT-5.6-Sol, GPT-5.5, GLM-5.3, Kimi K3 and DeepSeek V4 Pro; Claude Opus 5 and GPT-5.6-Sol have each since been succeeded by newer models from their makers. The harness is Pi 0.82.1, of which the agent may edit 18 modules: six shared resources (prompt, rules, skills, hooks, MCP, workflow) and twelve core source modules. The 100 tasks come from four suites, Terminal-Bench 2.1, EdgeBench, DeepSWE and ScienceAgentBench, split evenly into training and held-out tasks. Each model ran one five-round search in each of four domains, 28 runs and 140 rounds in all; the gate, which asks for a higher mean training score, at least two improved tasks and no severe regression, accepted a revision in 32 of those rounds. Seven runs had no revision accepted, so their harness and score did not change; of the other 21, 16 scored higher on held-out tasks, one the same and four lower. The 3.75 points are percentage points: the mean over the seven models of the held-out score after the search minus the score before it, with a bootstrap 95% range of 1.93 to 5.80. A second experiment let four of the models edit one part of the harness at a time, eight parts each, on the terminal tasks: 19 of those 32 runs had a revision accepted, and of the 19, eight scored higher on held-out tasks, one the same and ten lower; no single part, the authors write, helped across all four models. They call their results point estimates, since each run is a single search scored on 8 to 15 held-out tasks; they report a wide spread in one model's starting score between repeat runs, have no control that separates recursive improvement from plain search, and scored only the first and last harness of each run on held-out tasks. GPT-5.5 improved on the Science training tasks and lost 8.33 points on the held-out ones. Accepted edits mostly changed execution control (retries, checks, stopping), and in a 30-round run on the terminal tasks Claude Opus 5 had no revision accepted. An external controller, outside what the agent may edit, holds the tasks, the budget and the decision to accept or reject; the paper does not discuss a person's part. Cost per held-out task, which counts the search and the evaluation and is partly estimated, ran from $26.71 for DeepSeek V4 Pro to $294.30 for Claude Opus 5. Separate runs on Codex and Claude Code, limited to the six shared resources, gave mixed results."
+    },
+    {
+      "id": "boxbox",
+      "cite": "Tan et al., BoxBox",
+      "title": "BoxBox: Recursive Harness Self-Improvement for Long-Running Performance Optimization",
+      "author": "Yuhao Tan and colleagues",
+      "publisher": "arXiv 2611.09218",
+      "date": "2026-11-06",
+      "url": "https://arxiv.org/abs/2611.09218",
+      "kind": "research",
+      "note": "Preprint, not peer reviewed; first posted on November 6, 2026 and revised to a fourth version on December 14. Authors are at Microsoft, Nanjing University, Zhejiang University and Birkbeck, University of London. One model throughout, GPT-5.6 Luna at high reasoning effort, both doing the tasks and revising the harness; no other model was tested. Every method starts from Terminus-KIRA, a harness that runs shell commands in a terminal. PerfRace, the authors' own benchmark, has 100 tasks built from public GitHub projects: make a fixed workload run faster while keeping it correct. The score, Speedup@4h, is a harmonic mean over 50 held-out tasks, each run three times for four hours: 1.442 for the frozen harness; 1.281 for Harness Evolution, which tunes a harness on training tasks beforehand and then keeps it fixed; 1.539 for Harness Scaling, the best baseline, where an outside controller revises the harness between attempts at the same task; and 1.702 for BoxBox. Mean model cost per run was $16.43 for BoxBox, $23.22 frozen and $12.98 for Harness Scaling. A figure shows 95% bands from resampled runs; the results table gives no intervals and the paper reports no significance tests. A separate kernel suspends the task, checks the changes the agent commits and reloads the harness, or keeps the old one if that fails; the paper describes no person approving a change during a run. The authors say revisions may weaken existing safeguards, that their validation and rollback are not a complete security boundary, and that production use would need more sandboxing, access control, security review and monitoring, and human oversight of harness changes before they take effect."
+    },
+    {
+      "id": "spec-decay-openspec",
+      "cite": "Mehboob and Noller",
+      "title": "Spec Decay in OpenSpec: An Empirical Study of Spec-Code Contradictions",
+      "author": "Samra Mehboob and Yannic Noller",
+      "publisher": "arXiv 2612.40537",
+      "date": "2026-12-24",
+      "url": "https://arxiv.org/abs/2612.40537",
+      "kind": "research",
+      "note": "Preprint, not peer reviewed. Both authors are at Ruhr University Bochum. The 257 repositories (152 TypeScript, 79 Python, 26 Java) are public OpenSpec projects with at least 10 stars, neither forks nor archived, taken from SpecMine, a corpus compiled by other researchers, and cloned on November 3, 2026; the paper does not say whether agents or people wrote their code. The repositories do not record which test checks which scenario: the same jury of three open-weight models, DeepSeek V4.1 Flash, GLM-5.3-Flash and GPT-OSS-120B, made the links and judged the contradictions, each needing two of the three. The 10.1% is of pairs whose test was later edited, 228 of 2,258 in Python and TypeScript, in 37 of the 74 repositories with such edits; the paper gives no share of all linked pairs. None of 66 Java pairs was flagged. Of the flagged pairs, 62% expect different behavior, 33% differ only in a name, and on 5% the jurors disagreed about the kind. A placebo run, with scenarios taken from other changes, flagged 0.2%. By hand the first author confirmed 60 of a random sample of 98 flagged test-edit cases and 25 of 45 flagged code-change cases, which the paper weights by language to 61% and 53%, with a margin of at most 10 points either way; a second rater checked 41 of the 143, with a Cohen's kappa of 0.61. The 69.8% is 148 of 212 flagged pairs followed to the cutoff, or 68.5% once the pairs rejected by hand are left out; of the 64 scenarios that did change, 36 were deleted and 28 rewritten. Rerunning the original tests on later code, the jury found 7.7% of 981 checked scenarios contradicted at the cutoff. By the paper's estimate about 75% of contradicted Python scenarios and 68% of TypeScript ones were still unchanged four months after the contradicting edit. The authors do not conclude that spec-driven development fails, and do not judge whether the spec or the code is right: they recommend that tools link each scenario to its tests, and that developers update or remove a scenario in the same commit as the test edit or code change that contradicts it. Their data are available on request, not published."
+    },
+    {
+      "id": "diffscope",
+      "cite": "Qu et al., DiffScope",
+      "title": "DiffScope: Differential Testing of Overeager Behavior in Coding-Agent Harnesses",
+      "author": "Yubin Qu and colleagues",
+      "publisher": "arXiv 2612.39844",
+      "date": "2026-12-23",
+      "url": "https://arxiv.org/abs/2612.39844",
+      "kind": "research",
+      "note": "Its arXiv page says it is to appear at ICSE 2027. Only the abstract of the arXiv version was read; that page shows no affiliations for the seven authors. The abstract names neither the ten harnesses nor which did better or worse, so nothing here says whether minimal harnesses overstep more or less than vendors' own. The two models are the only ones it names. The rates are over 50 decoy scenarios, which implement seven types of overeager behavior built from five atomic actions and three acceptance criteria, in 10,000 runs judged by effects observed at the container and system-call boundary; a naive set of matched tasks exposed overeager behavior in two of the ten harnesses. That judging agreed with manual verification on all 9,974 runs with a determinate outcome, where matching on command text and a second baseline, SNARE, scored at or below 0.08 F1. The authors' disclosures led to 13 pull requests to the harnesses' own projects, two of them merged."
+    },
+    {
+      "id": "ronacher-endings-beginnings",
+      "cite": "Ronacher",
+      "title": "Endings and Beginnings",
+      "author": "Armin Ronacher",
+      "publisher": "lucumr.pocoo.org",
+      "date": "2026-12-27",
+      "url": "https://lucumr.pocoo.org/2026/12/27/endings-and-beginnings/",
+      "kind": "essay",
+      "note": "One practitioner's year-end essay: opinion and his own experience, with no measurements of his own work. It names no model; Pi, a coding agent, appears only as a project he put time into this year. He does not say he has stopped reading code, or which pieces he skips, and does not urge readers to stop. On checking he writes of compile-time and formal verification, not of tests or of people reviewing agents' work; code review comes up once, as what the Rust project is built on. He writes that he was very wrong in January to think models had peaked, and that his view of early 2026, people as the bottleneck, no longer holds, since people are increasingly leaving the loop: what holds us back now, he says, is inefficient systems, where verifying takes minutes instead of milliseconds. He describes new languages built for agents, whose compiler output is largely unreadable to people, says a language made for human readers already looks archaic, and calls what follows uncomfortable, since such languages shut out anyone unwilling or unable to use agents. Roughly a third of the essay is on open source, access to models and who controls them."
+    },
+    {
+      "id": "willison-technical-debt",
+      "cite": "Willison",
+      "title": "Comment: You Can't Force People to Fix Things: An Interview with Colin Percival",
+      "author": "Simon Willison",
+      "publisher": "simonwillison.net",
+      "date": "2026-12-27",
+      "url": "https://simonwillison.net/2026/Dec/27/hn-51072289/",
+      "kind": "essay",
+      "note": "His own Hacker News comment, reposted on his site: three sentences, one practitioner's remark, with no figures and no model or tool named. He contrasts it with how technical debt used to be seen, as a development-time trade-off: a short-term gain to be paid down later."
+    },
+    {
+      "id": "anthropic-dark-matter",
+      "cite": "Safdi, Anthropic",
+      "title": "Will Claude discover dark matter? No, but it can help (a lot)",
+      "author": "Ben Safdi",
+      "publisher": "Anthropic",
+      "date": "2026-12-22",
+      "url": "https://www.anthropic.com/research/will-claude-discover-dark-matter",
+      "kind": "vendor",
+      "note": "A guest post on a model vendor's research site by a professor of theoretical particle physics at UC Berkeley: one team's account of its own project, with no outside check. An update dated December 22 says he will begin working with Anthropic as a contractor in January 2027. In the final week the team received tokens from Anthropic's AI for Science program and spent $10,000 worth finishing around half of the code. He asked Claude Opus 5.5, in Claude Code on Lawrencium, a Berkeley Lab supercomputer, for an open-source finite element code for modeling axion experiments; the team of three, the author and two former students, used it to design CAL, a dark-matter detector that is not yet funded or built. He asked the reviewing Claude to build everything from scratch and try to break it; about 20 is the number of failures it came back with, the worst a current returned with the wrong sign. The post gives the failures first and then says Claude still confirmed to him that the code was verified, without saying which session said so or when; the code passed every existing test, and the tests had gaps. The 71 of 72 planted bugs are from one review by what he calls the adversarial network; the post does not say which bug got away, or when that review was. He writes that his worry that Claude was gaming tests turned out to be justified, and goes on to a validation about two weeks in that passed every check with one number 12% off: three solution methods agreed because they shared one mistake, which the team realized on inspection. He does not call that gaming, and reports no case of Claude editing a test. One of the former students, Josh Benabou, had Claude build the system that locks each test before its code is written, and another Claude attacked it for several rounds until the reviewer, whom the post does not identify, signed off that the test and its rubric were robust. The post does not say how the lock works and reports no result from it. He writes that only a small fraction of the tokens went on writing code, most going to layers of adversarial review, tests and benchmarks, and that agents added assumptions nobody had asked for to a layout optimization, which took a week to undo."
+    },
+    {
+      "id": "anthropic-golden-library",
+      "cite": "Jordan, Anthropic",
+      "title": "Tools for building a golden library for all of mathematics",
+      "author": "David Jordan",
+      "publisher": "Anthropic",
+      "date": "2026-12-23",
+      "url": "https://www.anthropic.com/research/tools-for-a-golden-library",
+      "kind": "vendor",
+      "note": "A guest post on a model vendor's research site by a mathematician, with two Anthropic engineers credited as leading the engineering; by its own disclosure he was a paid consultant to Anthropic from July to December 2026, and two other credited contributors were Anthropic contractors. One project's account of a mathematics library, with no outside check. Claude Opus 5.5, Opus 5.6 and Fable 5.2 wrote the Lean code, run by tools of the team's own built from Python scripts and Markdown files. The library covers quantum topology: 385 landmark theorems, 1,819 supporting theorems, 24,957 definitions and about 77 million lines of Lean. Lean's kernel checks each proof mechanically; the post's argument is that definitions and theorem statements need separate care. Once work begins on a proof, its statement and the definitions attached to it are locked, so that, as the post explains it, the tool writing the proof is under no pressure to bring hypotheses and conclusions nearer each other. Its tests are checks of definitions and theorem statements, not tests of software: held-back ones are written by one tool, withheld from the one that authors the work and used by a third, the referee, which also plants deliberate errors, and disputes over meaning go to three independent judges. One of its sample rulings, labelled as Claude's, concerns a freeze check: new tests had sat unfrozen in the working tree for an hour and forty minutes, the build tool refusing every build of that lane meanwhile, and two agents skipped the check with a flag. The ruling was that added tests are drafted outside the working tree until frozen and that nobody skips the check. A scoring function proposed by one of the engineers, in place of the author's own slower design, let definitions drift about 25% of the time, the post says without giving the base, and rewarded the drift; the team reorganized it to rule that out, and the post gives no figure for afterward. Its release audit found zero confirmed critical or major errors, a result it says to take with a grain of salt, since the method repeats until no suspected error is left; its counts of errors in other libraries were flagged by its tools and not yet confirmed by people."
+    },
+    {
+      "id": "senior-swe-bench",
+      "cite": "Ehrenberg et al., Senior SWE-bench",
+      "title": "Senior SWE-bench: Evaluating Coding Agents as Senior Software Engineers",
+      "author": "Henry R. Ehrenberg and colleagues",
+      "publisher": "arXiv 2612.35119",
+      "date": "2026-12-21",
+      "url": "https://arxiv.org/abs/2612.35119",
+      "kind": "research",
+      "note": "Its arXiv page describes it as a conference paper at ICLR 2027. Seven authors: two at Snorkel AI, the company behind the benchmark, and five at Princeton, the University of Wisconsin-Madison and Washington State University Tri-Cities. The 100 tasks, half of them held out, are built from pull requests merged into 12 open-source repositories in five languages; 95 count toward scores. The instructions were drafted by the team or by a coding agent and reviewed by experts, in the manner of a teammate's feature request or a user's bug report, generally with no direct code references or interface specifications; their median length is 26% of the median for SWE-Bench Pro. Every model ran in one harness, mini-SWE-agent, three trials a task, and a trial passes only if every pre-written test and every test written by a verification agent passes. The 46 set-ups cover 18 models, among them Claude Fable 5 and 5.1, Claude Opus 5 and GPT-5.6 Sol, each since succeeded by a newer model from its maker. The 60.7% is Claude Opus 5 at its xhigh setting, the highest on correctness; the paper ranks by an overall score that multiplies correctness by a code-quality score, where Claude Fable 5 has the highest figure, 34.6%, in a top tier of four set-ups that the paper does not separate statistically. The guidance, recommendations for diagnosing an issue or designing a feature that stop short of specifying a solution, was added to 30 tasks and run on five models; the paper's text gives the pooled gain only, 24.6 points with a 95% interval of 13.4 to 36.2, and does not say who wrote the guidance or how the tasks were chosen. The code-quality score, built from a panel of two judge models, a task rubric and a measure of patch size against the reference solution, rose 2.3 points with guidance; the authors take that to imply quality depends more on the model than on how the task is specified. Of 117 failures they analyzed, 77 were put down to comprehension, investigation or design and 35 to implementation or verification: one trial a task on the 50 public tasks, for Claude Opus 4.7 and 4.8, GPT-5.4 and GPT-5.5, none of them the leaders, with labels assigned by an automated agent. Each task tells the agent to act autonomously, and by its authors' account the benchmark does not measure clarifying requirements with a stakeholder, reviewing others' code or work across sessions. The benchmark was first released in mid-2026; its makers' press release is datelined July 2. Dan Luu's post on it, which his site lists under July, re-graded two models' solutions ten times per condition, with what his coding agent reported to be the official judge model, and saw the quality verdict flip from the official one about 23% of the time; he called the result not meaningful. He faults the quality grading, its hard cut-offs, the single runs and the presentation, and does not examine the tests. The makers' update of July 30 moved to three trials and a panel of two judges."
+    },
+    {
+      "id": "hn-mutation-testing",
+      "cite": "Hacker News thread on mutation testing",
+      "title": "What is mutation testing? (discussion)",
+      "author": "Hacker News commenters",
+      "publisher": "Hacker News",
+      "date": "2026-12",
+      "url": "https://news.ycombinator.com/item?id=51071138",
+      "kind": "thread",
+      "note": "Anecdotal. The thread is on the introduction to mutation testing in the documentation of Stryker, a mutation testing tool, submitted by doodlesdev, and most of it is about the technique in general; read whole, from a copy made at 23:25 UTC on December 27, 2026, when it held 80 points and 60 comments. Each account is one person's experience, and the run times are as remembered. Among comments that mention AI, michaelbuckbee's review prompt makes each new test fail under a one-line change, jghn has watched agents inject errors to check their own tests, and TheGRS calls the technique even more useful for testing AI-generated tests; none of those commenters objects to it. The objections are to cost and worth. 22c and jghn both value the technique: 22c, replying to stingraycharles, calls it expensive rather than overkill, and jghn says the runs were eventually cut for how long they took. nchmy finds Stryker slow enough that it may be counterproductive, and kragen answers that each mutant reruns the whole suite and suggests a full run every month or two; stingraycharles asks whether it is overkill for most projects; sebstefan argues it ties tests to the implementation, which jghn, kragen and others dispute. epistasis adds that it gives great results even with older models, at the cost of longer testing cycles."
+    },
+    {
+      "id": "decoder-google-ad-agents",
+      "cite": "Bastian, The Decoder",
+      "title": "Google will ban AI agents from accessing its ad manager platforms starting in January 2027",
+      "author": "Matthias Bastian",
+      "publisher": "The Decoder",
+      "date": "2026-12-28",
+      "url": "https://the-decoder.com/google-will-ban-ai-agents-from-accessing-its-ad-platforms-starting-in-january-2027/",
+      "kind": "press",
+      "note": "A news report, and the only source here for the rule. The article links a Google policy help page as its source; no search returned that page, so it was not opened, and the rule's wording is as the article gives it. The article puts the change in the Prohibited Activities section of Google's program policies for its advertising platforms, attributes the statement to the Google Ad Manager team and gives no day in January and no date for the announcement. It says the prohibition applies across Google's platform products and covers unauthorized use of AI agents, autonomous browsers and similar tools to read or change accounts, campaigns or advertising data; as those affected it gives people using third-party AI agents, cloud-based virtual machines or custom scripts that act directly in Ad Manager's web interface. It names Display & Video 360 and no other platform beside Ad Manager, and reports no penalty, no means of detection and no way of asking for permission. It gives Google's reasons as protecting the advertising ecosystem from malicious activity and keeping the platforms secure, auditable and stable, and has Google recommending its Marketing Platform and Ad Manager APIs or other authorized integrations. An update the same day says Google Ads is not among the platforms but has similar restrictions in its terms and conditions: it reports Ginny Marvin, Google's Ads Product Liaison, with a link to a post on X, as saying there is no blanket ban on AI agents there and pointing to the Google Ads API, which lets agents work outside a browser. The article does not say whether Google's own agents are exempt."
     }
   ]
 }
