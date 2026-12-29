@@ -1,6 +1,18 @@
 {
   "entries": [
     {
+      "date": "2026-12-29",
+      "title": "A Claude that had not written a physics team's code reported about 20 failures in it on the first evening; the team went on to lock each test before its code was written",
+      "summary": "No call moved. Have a session that did not write the code review it: a physics team's fresh reviewer reported about 20 failures on the first evening. Lock tests before their code is written. The Decoder reports agents will need Google's permission to work Ad Manager's web interface from January: plan a move to its APIs.",
+      "items": [
+        { "type": "note", "workflow": "fresh-reviewer", "stance": "for", "text": "Ben Safdi, a Berkeley physicist writing on Anthropic's site, had Claude Opus 5.5 build simulation code for axion dark-matter experiments. On the first evening a Claude that had not written it, asked to break it, reported about 20 failures, though Claude still told him the code was verified; one review caught 71 of 72 bugs the team had planted.", "sources": ["anthropic-dark-matter"] },
+        { "type": "note", "workflow": "tests-as-data", "stance": "context", "text": "Ben Safdi's physics team, writing on Anthropic's site, had Claude build a harness that locks each test before its code is written, fearing Claude was gaming tests. David Jordan's agent-built Lean library locks each theorem statement and its definitions once proof work begins, so that the agent writing a proof cannot ease it by adjusting what it must show.", "sources": ["anthropic-dark-matter", "anthropic-golden-library"] },
+        { "type": "note", "workflow": "grilling", "stance": "context", "text": "Senior SWE-bench, by Snorkel AI and university researchers, gives agents requests as terse as a teammate's: Claude Opus 5, the best of 46 set-ups on correctness, passed 60.7% of its attempts. Advice on diagnosis or design, added to 30 tasks, lifted five models' pass rate 24.6 points on average; the benchmark does not test agents asking questions.", "sources": ["senior-swe-bench"] },
+        { "type": "note", "workflow": "mutation-testing", "stance": "both", "text": "On Hacker News, commenters who mention AI mostly favor mutation testing in AI-assisted work; epistasis calls it a godsend in their AI workflows. 22c, who caught important bugs with it, says a full run of the Stryker tool took about three days, and jghn saw it cut at every job over run time; p0w3n3d never found value in Stryker.", "sources": ["hn-mutation-testing"] },
+        { "type": "note", "workflow": "computer-use", "stance": "context", "text": "From January 2027 AI agents and autonomous browsers will need Google's explicit permission to access Ad Manager and several other ad platforms, Display & Video 360 among them, The Decoder reports; Google points to its APIs. Google Ads is outside the rule: its terms carry similar restrictions, but Google's Ads liaison says there is no blanket ban on agents there.", "sources": ["decoder-google-ad-agents"] }
+      ]
+    },
+    {
       "date": "2026-12-28",
       "title": "Agents revising their own harness: a benchmark finds a few points gained on unseen tasks, unevenly; in OpenSpec repositories, scenarios a later test edit contradicts mostly stay unchanged",
       "summary": "No call moved. If an agent revises its own harness, keep only revisions that pass a gate, and check the result on tasks it was not tuned on: in one benchmark 16 of 21 such runs improved there; limited to one part of the harness, 8 of 19. Update or remove a spec scenario in the commit that contradicts it.",
