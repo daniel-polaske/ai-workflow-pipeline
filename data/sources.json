@@ -865,10 +865,10 @@
       "title": "Claude Code changelog",
       "author": "Anthropic",
       "publisher": "Claude Code Docs",
-      "accessed": "2026-12-24",
+      "accessed": "2026-12-30",
       "url": "https://code.claude.com/docs/en/changelog",
       "kind": "docs",
-      "note": "A vendor's release notes for its own product, one line per change with no further detail. The sandbox change is in version 2.1.341, dated December 9, 2026, which also says the hiding of saved logins is paused in Claude Desktop, with two exceptions; /claude-api harness-audit is in version 2.1.335, dated December 3; the changes to plan mode are in versions 2.1.345, dated December 10, and 2.1.347, dated December 14, which also adds /eval-builder; the change to auto memory is in version 2.1.348, dated December 15; the new default limit on subagents, the change to Claude in Chrome in VS Code and the change to self-hosted runner sessions are in version 2.1.349, dated December 16; the changes to /code-review, to rules on an MCP tool's parameters, to /mcp, to the folder trust question and to event subscriptions, and the fix to /goal, are in version 2.1.352, dated December 17; the shorter folder trust dialog and the change that shows Claude the block rules in auto mode are in version 2.1.353, dated December 18; the two new models, the effort setting that starts at medium, the warning about MEMORY.md and the wider prompt audit are in version 2.1.354, dated December 21. Only the entries for releases since December 3 were read."
+      "note": "A vendor's release notes for its own product, one line per change with no further detail. The sandbox change is in version 2.1.341, dated December 9, 2026, which also says the hiding of saved logins is paused in Claude Desktop, with two exceptions; the same release has /compact, automatic compaction and /rewind write the summary directly, skipping the draft, a change it presents as a gain in compaction speed and that says nothing about what a summary holds; /claude-api harness-audit is in version 2.1.335, dated December 3; the changes to plan mode are in versions 2.1.345, dated December 10, and 2.1.347, dated December 14, which also adds /eval-builder; the change to auto memory is in version 2.1.348, dated December 15; the new default limit on subagents, the change to Claude in Chrome in VS Code and the change to self-hosted runner sessions are in version 2.1.349, dated December 16; the changes to /code-review, to rules on an MCP tool's parameters, to /mcp, to the folder trust question and to event subscriptions, and the fix to /goal, are in version 2.1.352, dated December 17; the shorter folder trust dialog and the change that shows Claude the block rules in auto mode are in version 2.1.353, dated December 18; the two new models, the effort setting that starts at medium, the warning about MEMORY.md and the wider prompt audit are in version 2.1.354, dated December 21. Only the entries for releases since December 3 were read."
     },
     {
       "id": "anthropic-claude-ship-docs",
@@ -2363,6 +2363,127 @@
       "url": "https://the-decoder.com/google-will-ban-ai-agents-from-accessing-its-ad-platforms-starting-in-january-2027/",
       "kind": "press",
       "note": "A news report, and the only source here for the rule. The article links a Google policy help page as its source; no search returned that page, so it was not opened, and the rule's wording is as the article gives it. The article puts the change in the Prohibited Activities section of Google's program policies for its advertising platforms, attributes the statement to the Google Ad Manager team and gives no day in January and no date for the announcement. It says the prohibition applies across Google's platform products and covers unauthorized use of AI agents, autonomous browsers and similar tools to read or change accounts, campaigns or advertising data; as those affected it gives people using third-party AI agents, cloud-based virtual machines or custom scripts that act directly in Ad Manager's web interface. It names Display & Video 360 and no other platform beside Ad Manager, and reports no penalty, no means of detection and no way of asking for permission. It gives Google's reasons as protecting the advertising ecosystem from malicious activity and keeping the platforms secure, auditable and stable, and has Google recommending its Marketing Platform and Ad Manager APIs or other authorized integrations. An update the same day says Google Ads is not among the platforms but has similar restrictions in its terms and conditions: it reports Ginny Marvin, Google's Ads Product Liaison, with a link to a post on X, as saying there is no blanket ban on AI agents there and pointing to the Google Ads API, which lets agents work outside a browser. The article does not say whether Google's own agents are exempt."
+    },
+    {
+      "id": "breunig-master-a-tool",
+      "cite": "Breunig",
+      "title": "Can You Master a Tool You Can't Understand?",
+      "author": "Drew Breunig",
+      "publisher": "dbreunig.com",
+      "date": "2026-12-29",
+      "url": "https://www.dbreunig.com/2026/12/29/can-you-master-a-tool-you-can-t-understand.html",
+      "kind": "essay",
+      "note": "One practitioner's analysis of his own agent traces, on his own site. The post gives no count of sessions or compactions behind its figures, beyond saying that one row rests on two compactions, and no Claude Code version numbers; it never states outright that the sessions ran in Claude Code, though its subject is that tool's compaction, studied from his traces and its public source. What he reports of Opus 5.6, on a project he was working on, SideQuestions: several variables changed at once, instructions seemingly ignored, goals picked up from elsewhere and tests botched, in longer sessions and above all on returning to a task after automatic compaction. He began clearing sessions and writing recaps before he looked into it, and asks whether that was cargo culting; the post does not say whether it helped or whether he still does it. His three findings: the compaction prompt lost its analysis scratchpad on December 9, after seven candidate prompts tried over what he describes as two months, and compaction got faster; with Opus 5.6 and no analysis step, the summary's section on files and code was 47% shorter by median length, 56% of those sections held a code snippet under Opus 5.5 and 9% under Opus 5.6, and the sections on problem solving and on the user's messages more than doubled, the messages listed mostly detached from their context; and Opus 5.6 opened more files per call and asked for more lines per read than three earlier Opus models. The post does not separate the model's effect on the summaries from the prompt change's: the only Opus 5.5 row without the analysis step, in its timing table, rests on two compactions. He notes that the compaction prompt still shows the same template for writing about files. In the first turn after a compaction the files Opus 5.6 read averaged 39,150 characters against a summary of 14,900, a ratio of 2.6; for Opus 5.5 the figures were 11,366 and 15,603, a ratio of 0.7. The section lengths are medians. He does not claim the summaries cause what he saw: his repositories, prompting, leftover skill files and AGENTS.md could each play a part, and it could also be, he writes, Anthropic's safeguards or its anti-competitiveness. The remark about agentic tricks is his own experience, with no measurement, and what he draws from it is tentative. He lists where the default path may not be open: work outside what models were trained on, a legacy project, business constraints, caring how the work is done, and novel work; defaults, he adds, may shift from one model to the next. He says the Anthropic engineers he talks to often encourage working with a model's defaults, and recommends a tool for browsing traces; the page discloses no sponsor."
+    },
+    {
+      "id": "miessler-two-files",
+      "cite": "Miessler",
+      "title": "The Two Files That Run Our AI",
+      "author": "Kai Magnus, Daniel Miessler's AI assistant",
+      "publisher": "danielmiessler.com",
+      "date": "2026-12-29",
+      "url": "https://danielmiessler.com/blog/two-files-run-our-ai",
+      "kind": "essay",
+      "note": "The byline is Kai Magnus, which signs as Daniel Miessler's AI assistant. A note on the page says he gave the idea and the points to cover, and the assistant devised and ran the count and produced the text, diagrams and header image; the page labels itself AI created from a human's basic idea. So this is an account of one practitioner's set-up, LifeOS, written by its assistant, with no outside check. In LifeOS the assistant loads two files every session: a Constitution, on what counts as good work whoever runs LifeOS, and Preferences, on how one particular person wants results to come out; two identity files load beside them. The three-model count covers the public copy of the Constitution, the released template: Claude Opus 5.6, Gemini 4 Neon and an OpenAI model the page calls Astra each labeled its 541 statements, all three agreeing on 434 and at least two on 537. By share of words: facts nobody could guess 24%, who may do what 23%, exact shapes and commands 17%, how to do the work 14%, what good looks like 12%, what counts as proof 9%. Model by model, the how-to share ran from 12.5% to 16.9%. The labels are judgments made against definitions the assistant wrote. The assistant sorted the working copies afterward, reading every how-to line itself, and found 22 spots that told it how to work; the page does not say how their percentages were reached. How-to went from 15% to 13.9% of the working Constitution and from 21% to 18.5% of Preferences, about 1% of the words in all; a replay of past sessions with the old and the new files gave about the same results, on a sample the page calls too small to say more. The page does not say who wrote the test for how-to lines, and ties the idea to Rich Sutton's Bitter Lesson and to Miessler's earlier writing. Four kinds of how-to are kept: safety gates, verified gotchas, tool contracts and output formats. The files have grown: the July release had five rule files totaling 41 KB, and the two current files total 87 KB. The page does not say which model runs LifeOS. Its advice to readers is to take how-to lines out of their own instructions singly and keep any removal that leaves results no worse."
+    },
+    {
+      "id": "kansal-single-run-testing",
+      "cite": "Kansal, single-run testing",
+      "title": "Did My Change Break the Agent? How Often Single-Run Testing Gets It Wrong",
+      "author": "Tanu Kansal",
+      "publisher": "arXiv 2612.45641",
+      "date": "2026-12-28",
+      "url": "https://arxiv.org/abs/2612.45641",
+      "kind": "research",
+      "note": "Preprint, not peer reviewed; one author, with no affiliation on its arXiv page. Only its abstract was read. The abstract names neither model, calling the second open-weight; the author's repository, linked from the arXiv page, names both. One benchmark domain, retail. The 52% to 73% is the share of do-nothing changes that one run before and one run after labeled a gain or a loss at a 2-point threshold. Raising the threshold cut those errors, at the price of overlooking most of the small gains that were real. The regressions confined to one task type come from simulations calibrated to the runs: a test on totals flagged them in about 5% of cases, no more often than it raises false alarms, and more runs did not help. A gate that checks each task type after every run caught large planted regressions in the larger types 96% to 100% of the time; what it can detect is set more by how many tasks a type has than by how many runs are made. One change's effect ran in opposite directions on the two models. 28,500 graded conversations in all. The comments line gives 19 pages and links the code and the data."
+    },
+    {
+      "id": "kansal-single-run-repo",
+      "cite": "Kansal, repository",
+      "title": "tau2-change-eval: How often does single-run testing misjudge AI agent changes? Code and results on τ-bench",
+      "author": "tanukansalgit",
+      "publisher": "GitHub",
+      "accessed": "2026-12-30",
+      "url": "https://github.com/tanukansalgit/tau2-change-eval",
+      "kind": "project",
+      "note": "The repository that the paper's arXiv page links as its code, under the GitHub account tanukansalgit. Its front page alone was read, in a copy made on December 30, 2026, whose README still said the arXiv link was coming soon. It names the models: gpt-4.1-mini ran the unchanged agent, a repeat and all 13 changes, and Qwen-3-32B the unchanged agent, a repeat and 8 of the changes. It does not name the model that plays the customer or give either model's pass rate. The retail domain is customer service with a simulated customer: 114 tasks in 7 task types. At a 2-point threshold the do-nothing figures are 58% to 70% on gpt-4.1-mini and 52% to 73% on Qwen-3-32B; a 5-point threshold brought them down to 18% to 44% across both models and, on gpt-4.1-mini, failed 58% of the time to register small real gains. Over 20 runs with nothing changed, single runs were as much as 11.4 points apart. Dropping a single policy rule raised gpt-4.1-mini's score by 3.5 points and lowered Qwen-3-32B's by 5.4. The regressions hidden in one task type were planted so that the total stayed level, which is why a test on totals was expected to miss them. Its advice: make ten runs of the unchanged agent a single time and keep them as the baseline for every change; each time the changed agent is run, check the total and each task type; block the change once either is clearly worse; ship if nothing is flagged after five runs. It also finds that an effect may not carry over from one model to another. Its stated limits include two agent models, a simulated customer and a single domain; none of the 13 changes produced a significant hidden regression; overall effects under about 3 points may be missed. Its data files were not opened."
+    },
+    {
+      "id": "github-copilot-ptc",
+      "cite": "GitHub changelog",
+      "title": "Programmatic tool calling in GitHub Copilot",
+      "author": "GitHub",
+      "publisher": "GitHub Changelog",
+      "date": "2026-12-10",
+      "url": "https://blog.github.com/changelog/2026-12-10-programmatic-tool-calling-in-github-copilot/",
+      "kind": "docs",
+      "note": "A vendor's changelog entry for its own product, a couple of hundred words, described here as it stood on the day it was published. It promises fewer trips back to the model, quicker work on tasks of several steps, a less crowded context window and fewer tokens spent where a workflow is predictable, with no figures, and names no models. The program runs through a tool called run_program, locally, in a restricted JavaScript environment that reaches files, the network and the shell only through the tools Copilot already has. Minimum versions: Copilot CLI 1.0.123, the Copilot app 1.7.0 and the Copilot SDK 2.0.11. For Business and Enterprise plans, whether it is available depends on the Copilot policies an organization already has. It uses the term programmatic tool calling only and does not mention MCP."
+    },
+    {
+      "id": "dclar-bench",
+      "cite": "Li et al., DClar-Bench",
+      "title": "When Requirements Leave Choices Open: How Coding Agents Ask, Assume, and Implement",
+      "author": "Kunyi Li and colleagues",
+      "publisher": "arXiv 2612.46079",
+      "date": "2026-12-29",
+      "url": "https://arxiv.org/abs/2612.46079",
+      "kind": "research",
+      "note": "Preprint, not peer reviewed, read from its PDF. Six authors at Zhejiang University and WeChat Pay, Tencent. The 50 tasks are feature tasks sampled from the public SWE-Bench Pro set, across 11 repositories. The 95 open decisions were drawn up automatically, by Claude Opus 4.6, each backed by the requirement or the acceptance tests; a human reviewer audited 32 of them, from 16 tasks, and judged 28 valid. Each task has two variants: one names the open point and withholds its answer, the other leaves out both. The three models ran in one harness, OpenHands, with a budget of 20 turns and an instruction to ask the user if anything unclear would affect the implementation. The paper does not characterize the models. The share of decisions raised as questions is an average over tasks: 34.7%, 37.7% and 61.7% where the point was named, and 12.7%, 20.0% and 33.3% where it was not, for GPT-5.5, DeepSeek-V4-Flash and GLM-5.3-Flash in that order. GPT-5.5 asked nothing on 25 and 30 of the 50 tasks. A question counted when GPT-5.5, acting as matcher, tied it to a decision; on 30 sampled questions it agreed with a human reviewer on 28. Matched questions were answered from the reference. Only DeepSeek-V4-Flash and GLM-5.3-Flash were followed through implementation, and the paper does not say why. Whether a decision came out as intended was judged by a GPT-5.5 evaluator that did not see the questions, with no human check reported: 98.1% of 53 and 94.2% of 86 decisions asked about, and 66.4% of 137 and 60.6% of 104 not asked about, both variants together. Where they did not ask and the repository's existing code pointed away from what was wanted, the decision came out right 8.3% and 12.5% of the time, on 12 and 8 cases; where the code pointed the right way, 93.5% and 81.0%. Agents asked more when the repository could not settle a decision, 44.8% against 22.0%, and not reliably more as the cost of a wrong choice grew. The authors call the gap between asked and unasked decisions an observational association, since the agents chose what to ask, and their protocol a single round of questions before implementation, unlike interleaved real work."
+    },
+    {
+      "id": "smat",
+      "cite": "Zhang et al., SMAT",
+      "title": "Self-Managing Agent Teams Achieve Collective Intelligence",
+      "author": "Xinglang Zhang and colleagues",
+      "publisher": "arXiv 2612.34628",
+      "date": "2026-12-21",
+      "url": "https://arxiv.org/abs/2612.34628",
+      "kind": "research",
+      "note": "Preprint, not peer reviewed. Six authors, all listed at Microsoft Research Asia; two also list Huazhong University of Science and Technology and Fudan University, and a footnote marks those two as having worked during an internship there. The contact address is Microsoft's. The team runs on a harness called Agensh. A member may recruit a peer or wake a teammate, and decides for itself when to wait or retire; all can post to, edit and delete from a shared board. ProgramBench asks an agent to rebuild a program from a reference executable and its documentation. The figures are shares of hidden tests passed, averaged over five tasks (FFmpeg, PHP, GROMACS, Pandoc and Ctags) chosen as the hardest of the benchmark's 200 by mean pass rate across models; costs are totals over the five. The paper says it ran GPT-6.2 Sol at high effort through GitHub Copilot on this benchmark, without restating the model for each baseline. It does not say how many times each set-up was run there and gives no error bars. The single agent's 24 hours scored 51.66 for $1,029 and Copilot's lead agent with subagents 55.84 for $1,368; the paper says the self-managing team passed both within 75 minutes, where its table has it at 67.78 for $765, a lead of 16.12 and 11.94 points, and after three hours it stood at 73.05 for $1,731, with 16.5 members on average. Sixteen independent runs averaged 40.09 each and 63.04 pooled, for $1,861. Fixed teams of 4, 16 and 32 agents scored 45.17, 60.65 and 64.14, the last for $3,051, so every team but the smallest beat the single agent. On GROMACS the self-managing team trailed the pooled independent runs, which the authors put down to a flaw in the task. On Terminal-Bench 4.1, 56 of 66 tasks over three rounds, it scored 68.45 against 65.48 for the best measure of independent runs, at lower cost; on a bug-fixing benchmark the baselines' figures come from another study. A solver for logic problems, built in three hours on GPT-6.3 Astra for $4,595.80 at list prices by a team that peaked at 147 active agents, was scored on the authors' own machine and not by the competition whose winners it is compared with. The authors write that how well members use their authority depends on the model."
+    },
+    {
+      "id": "agenticops",
+      "cite": "Duan et al., AgenticOps",
+      "title": "AgenticOps: Accepting the Work of Coding Agents on Evidence, Not Agreement",
+      "author": "Yongyao Duan and colleagues",
+      "publisher": "arXiv 2612.45715",
+      "date": "2026-12-29",
+      "url": "https://arxiv.org/abs/2612.45715",
+      "kind": "research",
+      "note": "Preprint, not peer reviewed. Only its abstract was read. Seven authors, with no affiliations on the arXiv page; the merge records are from what the abstract calls the authors' own organization, which it does not name. The abstract does not name the coding agents or models, say who wrote the hidden tests, or state outright who built the 21 implementations, though the tests it sets beside the hidden ones are agent-written. It says a trace can show every step running as planned while the implementation leaves out a requirement, and that agent-written tests can miss a requirement both agents misread. Its system also logs each task's owner, lets a successor pick up from a commit already published, and lets agents flag defects but not approve changes. Of 15 pairs, nine had peer agents' tests preferring the implementation with the lower hidden-test score. In six weeks of merge records, 297 of 380 changes went in with neither approval nor agent review, on branches that did not require approval. It closes by suggesting that agent-written tests serve for finding defects, and that merging wait for an independent check. The comments line gives 14 pages."
+    },
+    {
+      "id": "harnesscheck",
+      "cite": "Xie et al., HarnessCheck",
+      "title": "Tell Only What You Know: An Empirical Study of How Coding-Agent Harnesses Report Interrupted Tool Calls",
+      "author": "Shuyang Xie and colleagues",
+      "publisher": "arXiv 2612.46686",
+      "date": "2026-12-29",
+      "url": "https://arxiv.org/abs/2612.46686",
+      "kind": "research",
+      "note": "Preprint, not peer reviewed. Only its abstract was read. Five authors, with no affiliations on the arXiv page. The abstract names neither the 15 harnesses, tested in 16 versions, nor the models, and does not say what the totals 315 and 314 count, or whether the five harnesses the fix was tried on are among the 15. Its examples of tool calls with side effects are deploying services, calling paid APIs and sending email. It says a resumed model at first sees only what the harness recorded, and that interrupted commands often keep running. The failures it describes are harnesses dropping calls already started when they recover, or handing back stock failure or cancellation errors with no check of state, which can lead a model to repeat an action with side effects or to report missing output too early. The fix carries the record of each call through recovery, and where an error has no support it substitutes a stop or crash message saying the outcome is unknown and advising a check of state; it was tried on five harnesses and five families of models. The testbed is called HarnessCheck. The comments line gives 21 pages."
+    },
+    {
+      "id": "willison-advent-retrospective",
+      "cite": "Willison",
+      "title": "Datasette video advent calendar retrospective",
+      "author": "Simon Willison",
+      "publisher": "simonwillison.net",
+      "date": "2026-12-29",
+      "url": "https://simonwillison.net/2026/Dec/29/advent-calendar-retrospective/",
+      "kind": "essay",
+      "note": "One practitioner's account of a month of short daily videos about Datasette: 25 from December 1 to 25, of which he recorded 22 and Alex Garcia three. He names GPT-6.3 Astra and Claude Opus 5.6 as the models and Codex and Claude Code as the tools: Codex first edited a video on day 15, and on day 25 Claude, handed a screenshot in Claude Code, recovered a lost recording from an editing app's cache and built the final edit from it; the page is silent on the other days and on how many \"the last few\" were, and gives no costs or times for the AI steps. His judgment of the edits comes with his remark that video editing is not something he has experience in. Both models work with ffmpeg and sheets of frames; Astra takes audio and frames of video as input, while Opus 5.6 takes no audio and works from waveform images and code that analyzes the audio. His usual flow ends with watching a private upload as a final preview; the page does not say this of the videos the models edited. Claude also built an annotated transcript page for each video, a pattern that Claude Code later turned into a skill in his skills repository on GitHub. The page carries a sponsor banner."
+    },
+    {
+      "id": "willison-jarvis",
+      "cite": "Willison",
+      "title": "Jarvis",
+      "author": "Simon Willison",
+      "publisher": "simonwillison.net",
+      "date": "2026-12-30",
+      "url": "https://simonwillison.net/2026/Dec/30/jarvis/",
+      "kind": "essay",
+      "note": "A one-sentence note on his own site: one person's remark about one experience, with no detail on errors, time taken, retries or cost, and nothing on whether he has done it more than once. It does not say how Skydive drives the application; OpenAI's own account of Skydive is cited beside it for that. The page carries a sponsor banner."
     }
   ]
 }
