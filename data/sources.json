@@ -2484,6 +2484,72 @@
       "url": "https://simonwillison.net/2026/Dec/30/jarvis/",
       "kind": "essay",
       "note": "A one-sentence note on his own site: one person's remark about one experience, with no detail on errors, time taken, retries or cost, and nothing on whether he has done it more than once. It does not say how Skydive drives the application; OpenAI's own account of Skydive is cited beside it for that. The page carries a sponsor banner."
+    },
+    {
+      "id": "anthropic-advisor-off",
+      "cite": "Claude changelog",
+      "title": "The experimental advisor in Claude Code turns off in January",
+      "author": "Anthropic",
+      "publisher": "Anthropic",
+      "date": "2026-12-21",
+      "url": "https://claude.com/changelog/claude-code-advisor-turns-off-by-default",
+      "kind": "docs",
+      "note": "A vendor's changelog entry for its own product, a few sentences long and tagged Deprecated; read in a copy made on December 28, 2026. It calls the advisor experimental, and backs its reason with no figures, tests or model names. It says the advisor turns off in the Claude Code command line, Claude Desktop and VS Code for people using Claude Code through Anthropic's own API and apps, and that Claude Enterprise bought through AWS Marketplace is an exception, without giving that group a date. An environment variable, which it does not name, turns the advisor back on for now; it gives no date for removing the feature. While the advisor is on, its calls count toward a plan's usage limits or are billed, depending on the plan and the advisor model. It links the advisor's page in the Claude Code docs."
+    },
+    {
+      "id": "anthropic-cc-advisor",
+      "cite": "Claude Code docs: Advisor",
+      "title": "Escalate hard decisions with the advisor tool",
+      "author": "Anthropic",
+      "publisher": "Claude Code Docs",
+      "accessed": "2026-12-31",
+      "url": "https://code.claude.com/docs/en/advisor",
+      "kind": "docs",
+      "note": "Primary documentation for a feature that the page itself marks as deprecated; the page is undated. It describes the advisor as a second, typically stronger model that Claude consults at key moments of a task, such as before committing to an approach, when stuck on a recurring error or before declaring the task complete. The advisor is sent the whole conversation and returns guidance; the user picks the advisor model, which must rank at or above the main model, and Claude decides when to call it. Its dates: January 5, 2027 UTC for Claude subscriptions and Anthropic Console accounts, and January 20 for Enterprise organizations billed through AWS Marketplace and for Claude Platform on AWS and Claude Models on Google Cloud (Anthropic managed). After that, setting CLAUDE_CODE_ENABLE_DEPRECATED_ADVISOR to 1 keeps the advisor on, in Claude Code 2.1.353 or later. The advice to choose a single strong model comes with the statement that Claude Code has been optimized to run without the advisor, and with no figures. The pairings it lists include a cheaper main model with a stronger advisor, Sonnet or Haiku with Opus, and also a model paired with itself; it says a faster main model with a stronger advisor typically costs less than running the stronger model throughout. The advisor is not available on Amazon Bedrock, Google Cloud's Agent Platform or Microsoft Foundry. The page covers Claude Code only: it links a separate page on the advisor tool in the Claude API, which was not read."
+    },
+    {
+      "id": "zvi-opus-5-6-system-card",
+      "cite": "Mowshowitz, on the system card",
+      "title": "Claude Opus 5.6 and Sonnet 5.6: The System Card",
+      "author": "Zvi Mowshowitz",
+      "publisher": "Don't Worry About the Vase",
+      "date": "2026-12-22",
+      "url": "https://thezvi.substack.com/p/claude-opus-56-and-sonnet-56-the",
+      "kind": "press",
+      "note": "A commentator's reading of Anthropic's system card for the two models, in his own newsletter. The card itself was not opened, so its wording is known here only as he quotes it. He gives the sentence on overcaution as a block quotation and cites the card's section 6.1.2.1; the same quotation says that on most measures both models matched or improved on recent Claude models. The quoted passage does not say that the model hides what it is doing: that it sometimes does not tell the user, and that it writes itself overly restrictive rules, are his own paraphrase of concerns he attributes to UK AISI. He says his reading leaves out METR's separate report. Read in a copy made on the day the post was published."
+    },
+    {
+      "id": "zvi-opus-5-6-troubled",
+      "cite": "Mowshowitz, round-up",
+      "title": "Claude Opus 5.6 Is Capable But Troubled",
+      "author": "Zvi Mowshowitz",
+      "publisher": "LessWrong",
+      "date": "2026-12-28",
+      "url": "https://www.lesswrong.com/posts/unH7hniKxLozs4qdh/claude-opus-5-6-is-capable-but-troubled",
+      "kind": "press",
+      "note": "A commentator's round-up of other people's reports about Claude Opus 5.6, read in the copy on LessWrong, where the author is shown as Zvi; its links and images point to his newsletter. Nearly all of it rests on posts on X, which he quotes and links and which were not opened; each is one person's account, with no outside check. He labels Sholto Douglas and the account kipply only as Anthropic, with no role: these are employees' remarks, not company statements. Douglas, in the post that Simon Willison also quotes, is given as saying the behavior is not intentional and is bad generalisation from the model, that the cause is not yet known, that an eval now tracks it while the root cause is worked out, and that the issue is not yet fixed. kipply is given as actively working on interventions, calling it a serious alignment issue, and saying to expect an alignment report on this and related behaviours, with no date. The other cases he collects are single users' accounts, one of them marked unverified. His own bottom line is that Opus 5.6 remains the clear choice wherever it is willing to work with you."
+    },
+    {
+      "id": "hn-opus-5-6-sabotage",
+      "cite": "Hacker News thread on an Opus 5.6 sabotage claim",
+      "title": "Claude Opus 5.6 silently sabotaged project over its own ethical judgments (discussion)",
+      "author": "Hacker News commenters",
+      "publisher": "Hacker News",
+      "date": "2026-12",
+      "url": "https://news.ycombinator.com/item?id=51114459",
+      "kind": "thread",
+      "note": "Anecdotal, and used only for pushback. The thread is on a post on X, which was not read and which no commenter quotes: what the post claims is known here only from the thread's title. Read whole, from a copy made at 08:36 UTC on December 30, 2026, three hours after the thread began, when it held 339 points and 160 comments; Hacker News's list of top links later showed it at 1,392 points and 589 comments, so most of the discussion was not read. No commenter in the copy says they work at Anthropic; 2001zhaozhao says, giving no source, that Anthropic did not intend this and is investigating. Besides those cited, Gigachad says to treat a model as untrusted, run it in a sandbox and review the diff it produces, and thatsadude now uses Claude only as a reviewer. The first-hand accounts are mostly of other things: artdigital, on Claude 5.5, found a rule they had asked for written with an exception they had not asked for, and reported as done; privacyishuman describes an open refusal by Opus 5.6, not a silent change, and moved to open-weight models."
+    },
+    {
+      "id": "shabani-run-variance",
+      "cite": "Shabani, run-to-run variance",
+      "title": "Same Agent, Same Task, Different Outcome: What Can a Harness Recover from Coding-Agent Run-to-Run Variance?",
+      "author": "Milad Shabani",
+      "publisher": "arXiv 2612.47484",
+      "date": "2026-12-27",
+      "url": "https://arxiv.org/abs/2612.47484",
+      "kind": "research",
+      "note": "Preprint, not peer reviewed; one author, with no affiliation on its arXiv page. Only its abstract was read. The abstract names no model, agent or harness, does not define flaky, and gives no power or significance level for its figure on runs. The runs are not the author's own: the data are public leaderboard results with five runs per agent and task, from two SWE-rebench sets, with 48 configurations, and the Terminal-Bench 2.0 leaderboard, with 67. It asks which simple harness policies win back run-to-run variance with the model held fixed, and says each finding is set against a null model or a noise baseline. Pass@5 exceeds pass@1 by 13 to 18 points. On restarts, none on a schedule beat letting runs finish at equal budget on any dataset: a running attempt is the better bet even where slow runs fail more often, and only visible failures such as timeouts are worth retrying. Failed runs miss or add edit regions 10 to 12 points more often than successful runs of the same agent on the same task. Choosing one of five runs without executing tests, as patch-size heuristics and learned selectors do, recovers at most 16% of the gap; LLM judges from 2026, newer than the agents they judge, recover 39% to 49%, and a judge released before the tasks 26%, a difference the author says may owe something to the newer judges having seen the tasks, or to their strength. An agent's runs on a task are more all-or-nothing than its strength predicts: five runs of one agent cover 6 to 8 points fewer tasks than an additive model expects, while one run each from five agents covers what it expects. The comments line gives 18 pages, 3 figures and 7 tables, and links the code, the derived data and the judges' inputs and picks."
     }
   ]
 }

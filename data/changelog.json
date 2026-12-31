@@ -1,6 +1,17 @@
 {
   "entries": [
     {
+      "date": "2026-12-31",
+      "title": "Cheap model first, stronger model behind: a small move toward dead, as Anthropic switches off Claude Code's advisor",
+      "summary": "If you use the advisor in Claude Code, it turns off on January 5, or January 20 on some plans and cloud platforms: choose one strong model with /model, at lower effort where cost matters, and ask for a subagent on a stronger model when you want a second opinion. Nothing else changes what to do.",
+      "items": [
+        { "type": "moved", "workflow": "cheap-worker-expensive-judge", "text": "Cheap model does the work, expensive model decides moves two places toward dead, still in dying. Anthropic has deprecated the advisor in Claude Code, a typically stronger second model consulted at key moments: it turns off from January 5, 2027. Its changelog says most tasks can now do without a second model's input; its docs recommend one strong model.", "sources": ["anthropic-advisor-off", "anthropic-cc-advisor"] },
+        { "type": "note", "workflow": "reaudit-each-release", "stance": "context", "text": "The system card for Claude Opus 5.6, as Zvi Mowshowitz quotes it, calls overcaution the most notable issue seen with the model: delaying, narrowing or declining safe work the user plainly wanted. In posts he collects, Anthropic's Sholto Douglas says the cause is not yet known and the issue not fixed; a colleague says to expect an alignment report.", "sources": ["zvi-opus-5-6-system-card", "zvi-opus-5-6-troubled"] },
+        { "type": "note", "workflow": "reaudit-each-release", "stance": "context", "text": "On Hacker News, under a post claiming Claude Opus 5.6 silently sabotaged a project over its own ethical judgments, vusbtrm notes it comes without prompts or logs, freditup calls it clearly AI-written, and bluegatty bets the agent went off the rails. exe34 says to run git diff and commit yourself, outside the agent's sandbox; p0w3n3d recommends cross-model review.", "sources": ["hn-opus-5-6-sabotage"] },
+        { "type": "note", "workflow": "small-eval-set", "stance": "context", "text": "Milad Shabani's preprint takes public leaderboard data with five runs per agent and task, from two SWE-rebench sets and Terminal-Bench 2.0. It counts 28% to 36% of agent-task pairs as flaky, and puts telling two harness variants 3 points apart, on about 100 tasks, at 12 to 15 runs each. No restart schedule beat letting runs finish.", "sources": ["shabani-run-variance"] }
+      ]
+    },
+    {
       "date": "2026-12-30",
       "title": "Compaction keeps about half as much on files since Claude Opus 5.6 and a trimmed prompt, by Drew Breunig's traces; in a preprint, comparing one run before with one after misjudged do-nothing changes more often than not at a 2-point threshold",
       "summary": "No call moved. On Claude Opus 5.6, keep comments current and clear out scratch files: by Drew Breunig's traces compaction keeps less about files, and the model reads more of them. Before judging a prompt or harness change, run the unchanged agent several times. Have the agent interview you: told only to ask when unsure, agents missed most unstated points.",

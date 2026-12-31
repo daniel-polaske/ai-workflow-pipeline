@@ -380,25 +380,30 @@
       "name": "Cheap model does the work, expensive model decides",
       "also": "",
       "stage": "dying",
-      "pos": 46,
+      "pos": 44,
       "confidence": "contested",
-      "verdict": "[[Having a cheap model do the work while an expensive one decides]] assumed the strong model was too costly to drive the work itself. Zmiev argues that stopped being true with Opus 5.5, though GitHub now ships a version inside a router and reports the router's top setting first on two overlapping coding-agent leaderboards at lower cost.",
-      "verdictSources": ["zmiev-bitter-factory", "github-copilot-fusion"],
+      "verdict": "[[Having a cheap model do the work while an expensive one decides]] assumed the strong model was too costly to drive the work itself. Zmiev argues that stopped being true with Opus 5.5, and Anthropic is retiring Claude Code's advisor; GitHub ships a version inside a router, reporting its top setting first on two overlapping coding-agent leaderboards at lower cost.",
+      "verdictSources": ["zmiev-bitter-factory", "anthropic-advisor-off", "github-copilot-fusion"],
       "advice": "Try the strong model at a lower effort setting before building a two-tier pipeline. If your tool ships a router, compare the two on a few tasks of your own.",
       "adviceSources": ["anthropic-reducing-cost"],
       "caveat": "",
       "caveatSources": [],
       "evidence": [
         { "stance": "for", "text": "Zmiev says these reviewer set-ups, which caught on as a way around Fable's cost, stopped paying off for frontier work with Opus 5.5.", "sources": ["zmiev-bitter-factory"] },
+        { "stance": "for", "text": "Anthropic has deprecated the advisor in Claude Code, a second, typically stronger model that the main one consults at key moments: it turns off from January 5, 2027. Its changelog says models are now capable enough that most tasks can do without a second model's input; its docs recommend choosing a single strong model.", "sources": ["anthropic-advisor-off", "anthropic-cc-advisor"] },
         { "stance": "against", "text": "_andrei_ on Hacker News defends parallel advisors and multi-model fan-outs as mechanics that still improve outcomes.", "sources": ["hn-bitter-factory"] },
         { "stance": "against", "text": "GitHub's Copilot Fusion, generally available on all Copilot plans, ships a version of the arrangement inside a router. In its cascade an efficient model attempts the task, a read-only judge scores the result from 1 to 5, and a score below 3 sends the work to a stronger model to repair.", "sources": ["github-copilot-fusion"] },
         { "stance": "against", "text": "GitHub reports Fusion's top setting first on Terminal-Bench 4.1, 5.4 points ahead of Claude Code on Opus 5.5 or Fable 5.2 at maximum effort, at under half the evaluation cost. It also reports it first of 17 agents on Artificial Analysis's coding-agent index, which includes Terminal-Bench, at about a third of the per-task cost of Claude Code on Opus 5.5.", "sources": ["github-copilot-fusion"] },
         { "stance": "context", "text": "The same post limits the claim: most turns still go to a single model, the multi-model workflows won where tasks are long and verifiable, and on multi-turn conversational tasks no workflow beat the best single model.", "sources": ["github-copilot-fusion"] },
         { "stance": "for", "text": "On Hacker News, user43928 says Opus 5.5 at medium effort costs about a quarter as much as at maximum, the setting Fusion is measured against, and netcraft argues a router picking a model as a thread starts cannot know the task's complexity. anttiharju says Fusion seemed lazy next to GPT-6 Astra alone; remify says it halved a monthly bill.", "sources": ["hn-copilot-fusion"] }
       ],
+      "milestones": [
+        { "date": "2026-12-21", "text": "Anthropic's changelog announces that the advisor in Claude Code turns off from January 5, 2027.", "sources": ["anthropic-advisor-off"] }
+      ],
       "history": [
         { "date": "2026-12-04", "stage": "dying", "pos": 44, "note": "On the starting list." },
-        { "date": "2026-12-09", "stage": "dying", "pos": 46, "note": "Moved two places toward alive. GitHub's Copilot Fusion, generally available on all Copilot plans, ships a version of the arrangement inside a router: an efficient model attempts the task and a judge decides whether a stronger one must repair it. GitHub reports its top setting first on two overlapping coding-agent leaderboards, at lower cost. It is a vendor's account of its own product, and the post says no workflow beat the best single model on multi-turn conversational tasks, so the entry stays in dying." }
+        { "date": "2026-12-09", "stage": "dying", "pos": 46, "note": "Moved two places toward alive. GitHub's Copilot Fusion, generally available on all Copilot plans, ships a version of the arrangement inside a router: an efficient model attempts the task and a judge decides whether a stronger one must repair it. GitHub reports its top setting first on two overlapping coding-agent leaderboards, at lower cost. It is a vendor's account of its own product, and the post says no workflow beat the best single model on multi-turn conversational tasks, so the entry stays in dying." },
+        { "date": "2026-12-31", "stage": "dying", "pos": 44, "note": "Moved two places toward dead. Anthropic has deprecated the advisor in Claude Code, a built-in version of the arrangement in which the main model consults a second, typically stronger one at key moments: it turns off from January 5, 2027, with an environment variable that keeps it on for now. Its changelog says models are now capable enough that most tasks can do without a second model's input, and its docs recommend choosing a single strong model. It is a vendor's reasoning about its own product, given without figures, and GitHub's router still ships a version, so the move is small and the entry stays contested." }
       ]
     },
     {
