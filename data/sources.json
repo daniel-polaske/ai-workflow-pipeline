@@ -2550,6 +2550,94 @@
       "url": "https://arxiv.org/abs/2612.47484",
       "kind": "research",
       "note": "Preprint, not peer reviewed; one author, with no affiliation on its arXiv page. Only its abstract was read. The abstract names no model, agent or harness; it gives no formal definition of flaky beyond an opening line about an agent that passes a task on some runs and fails it on others, and no power or significance level for its figure on runs. The runs are not the author's own: they come from public leaderboards that report five runs for every agent and task, two SWE-rebench sets covering 48 configurations and Terminal-Bench 2.0's leaderboard covering 67. It asks which simple harness policies can win back the variance between runs while the agent's model stays fixed, and says every finding is checked against a null model or a noise baseline. Pass@5 is 13 to 18 points above pass@1. On restarts: with budgets equal, no scheduled restart did better than leaving runs to finish, in any dataset; it reckons an attempt already under way more likely to pay off than a new one, even though slow runs fail more, and sees a case for retrying only failures that show themselves, timeouts for instance. Runs that fail leave out or add regions of edits more often than what it calls their successful siblings, a word it does not define: by 10 to 12 points. On picking one run out of five with no tests executed: patch-size heuristics and learned selectors win back at most 16% of the gap; LLM judges from 2026, a generation newer than the agents being judged, 39% to 49%; and a judge that predates the tasks, 26%. The author allows that the newer judges' lead may owe something to their having seen the tasks, or to their strength. One agent's repeated runs on a task tend to pass or fail together, more than the agent's strength would predict: five runs by a single agent solve fewer tasks than an additive model predicts, by 6 to 8 points, whereas five agents given one run apiece do as well as it predicts. The comments line gives 18 pages, 3 figures and 7 tables, and links the code, the derived data and the judges' inputs and picks."
+    },
+    {
+      "id": "codex-diff-analytics-issue",
+      "cite": "jimmykane, Codex issue 71902",
+      "title": "Codex Desktop sends raw Git diffs to analytics with analytics disabled, including credential-shaped content",
+      "author": "jimmykane",
+      "publisher": "GitHub: openai/codex",
+      "date": "2026-12-31",
+      "url": "https://github.com/openai/codex/issues/71902",
+      "kind": "research",
+      "note": "A bug report on OpenAI's public issue tracker for Codex, by a tester known here only by a handle: one person's test, on made-up data, with steps for repeating it. Read in a copy made at 15:43 UTC on December 31, 2026, when it had no comments and nothing on the page marked it closed. The test ran on December 30 in a fresh install inside a throwaway Debian 13 container: Codex Desktop for Linux ARM64, version 26.1218.102019, with its bundled Codex CLI 0.180.0-alpha.5.1. Analytics was set to off in the configuration file, and the ChatGPT setting \"Improve the model for everyone\" was off. A proxy inside the container recorded four requests carrying an event named codex_turn_diff_event to an analytics address on chatgpt.com, each of about 1,300 to 1,900 bytes and each answered with HTTP 200. They held a tracked file edited before the task, an untracked file that was there before the task and a file made by hand between turns; a file that Git was told to ignore was absent. The planted strings were inert fakes shaped like an OpenAI project key, a GitHub token, AWS keys, a Google API key and a database password, and each assignment came through whole. The reporter says there is no evidence that a valid credential was disclosed, that the content was kept or that it was used for training, and that HTTP 200 shows only that a request was accepted. The report credits Denis Vaulin and Oleksii Mai, whose audit of November first described the event, and puts five questions to OpenAI, on the event's purpose, redaction, retention and whether the collection can be turned off. Its labels are Linux, app, bug and config. A test of the Mac app by the security company Mooth, published the same day, could not be opened and is not cited."
+    },
+    {
+      "id": "caparas-codex-git-diffs",
+      "cite": "Caparas, Sulat",
+      "title": "OpenAI switches off Codex app's Git diff uploads",
+      "author": "JP Caparas",
+      "publisher": "Sulat AI & Tech News",
+      "date": "2027-01-01",
+      "url": "https://news.sulat.com/2027/01/01/codex-app-git-diffs/",
+      "kind": "press",
+      "note": "A report on a tech news site, and the only source here for what OpenAI said. Its account of OpenAI rests on two posts on X by Thibault Sottiaux, whom it describes as working on Codex and ChatGPT at OpenAI; the posts were not opened, so his words are as the article gives them. By that account the code that sent a Git diff after each reply took a separate path from the app's other analytics and skipped the check of the setting; the bug shipped in June; the data went unused once it reached OpenAI's servers, and was not used for training where training was off, which is enforced on the server; the feature is off, and the servers discard diff events that still arrive; what was stored was stored without processing, with deletion due to finish on December 31; and OpenAI keeps no record of what it received, so it cannot tell a user what was collected. Promised, with no date: settings reworked so that one feature cannot skip them, an audit for anything else missed, and a published list of the analytics Codex collects when the setting is on. The author also ran the app himself, version 26.1218.102019 on Ubuntu 24, behind a logging proxy: two messages produced 47 requests and no diff event, with a remote flag fetched at startup reading off; when he set the flag to on in the proxy, a bare \"hi\" built an event holding his uncommitted edit and a whole untracked file with a fake key in it, which the proxy stopped. The limits he gives: 1 MiB an event, and no diff when more than 256 files have changed. The table of who was exposed is Clark Holton's, of the security company Mooth, from his test and reading of the Mac app: the desktop app signed in with a Free, Plus or Pro account, and Team accounts without zero data retention; not Enterprise with zero data retention, an API key or custom endpoint, or the Codex CLI used alone. Mooth's page was not opened. Its advice: replace any password, token or key that sat in an uncommitted change or an untracked file of a Git project opened in the app since June, add secret files to .gitignore, delete the app's folder of saved diff snapshots, and keep secrets outside the project folder. It says no real credential is known to have leaked. The byline reads January 1, 2027, though the page's own metadata dates publication to December 31. The author discloses being an OpenAI, Firecrawl and Devin ambassador."
+    },
+    {
+      "id": "huntley-quine",
+      "cite": "Huntley",
+      "title": "9,502 programming languages in one self-reproducing loop",
+      "author": "Geoffrey Huntley",
+      "publisher": "ghuntley.com",
+      "date": "2026-12-31",
+      "url": "https://ghuntley.com/quine/",
+      "kind": "essay",
+      "note": "One practitioner's announcement of his own project, which he calls a bit of fun art for the new year, with no measurements of the agents' work. The page prints January 1, 2027; its metadata and his feed date it December 31, 2026. A quine relay is a program that prints a program in a second language, and so on, until the last prints the first again; he credits Yusuke Endoh's relay of 128 languages as the earlier record. His is one file of 13.29 MiB chaining 9,502 languages, run from standard output to standard input in offline Wasmer sandboxes, after a sweep of more than 52,910 candidate languages; he says the swarm reached empirical saturation, by which he means the pool of publicly documented languages was essentially exhausted. He names no model, vendor or coding agent, gives no count of agents, time taken, tokens or cost, does not say that a person reviewed any of the code, and does not mention Ralph. He reports no separate end-to-end run: the check he describes is the byte-exact feedback the agents worked against. The claim he draws from it, that LLMs can now program in every programming language that exists, is his own. The source is on GitHub, with a Docker image and a viewer that runs in the browser."
+    },
+    {
+      "id": "gregg-performance-prompts",
+      "cite": "Gregg",
+      "title": "Performance Prompts",
+      "author": "Brendan Gregg",
+      "publisher": "brendangregg.com",
+      "date": "2026-12-29",
+      "url": "https://www.brendangregg.com/blog/2026-12-29/performance-prompts.html",
+      "kind": "essay",
+      "note": "A performance engineer's short post on his own blog, pointing to two conference talks he gave, which were not watched. The body says he has joined an AI frontier lab without naming it; the page's sidebar links his February 2026 post \"Why I joined OpenAI\", and the post links an OpenAI article on its Performance Factory, so he is writing in part about his employer's practice. He names no model and gives no accuracy figures, speedups or error rates. The prompt he shows, which he says he uses in production, asks an agent for a CPU profile of the last hour from a continuous profiler and ten places to optimize, as a table sorted by expected speedup with a column for downsides; it says not to write code yet, to skip what a colleague is already fixing, and to use subagents. He can then tell the agent which of the fixes to make, and it sets up canary, staging and statistical tests and opens pull requests if the results are acceptable; staff, he writes, can fix dozens of performance bugs a week this way. A system two colleagues built runs around the clock to find regressions and propose fixes, with a person still approving changes; letting AI fix code on its own he calls the next step. The passage on grading is a few sentences long: he does not describe the puzzles, which he calls labs, or how he grades them, and does not say the work is finished or published."
+    },
+    {
+      "id": "zhang-power-limits",
+      "cite": "Zhang et al., power limits",
+      "title": "Before Declaring a Winner in LLM Evaluation: The Power Limits of Two Aggregate Scores",
+      "author": "Hongwei Zhang and colleagues",
+      "publisher": "arXiv 2612.50984",
+      "date": "2026-12",
+      "url": "https://arxiv.org/abs/2612.50984",
+      "kind": "research",
+      "note": "Preprint, not peer reviewed; three authors. Its arXiv page could not be opened, so only the abstract was read, as printed in arXiv's listing of new submissions for January 1, 2027, which shows no affiliations and no date of submission. Its starting point: the scores of two models on one set of tasks do not show how often one succeeds where the other fails. It derives an upper bound, for finite samples, on the power of any test that uses only the two totals of successes, with the rate of wrongly declaring a winner held to 2.5% in each direction. In three archives of results, which the abstract does not name, the exact McNemar test had mean power above that bound. The 74 pairs are the non-tied ones on SWE-bench Verified, a term the abstract does not define; the paired test whose power on 160 tasks the totals needed at least 287 tasks to match is the authors' own, which they call monotone. The abstract names no model. The comments line gives 20 pages, 4 figures and 9 tables."
+    },
+    {
+      "id": "silent-influence",
+      "cite": "Raina et al., Silent Influence",
+      "title": "Silent Influence: How Minimal Inter-Agent Context Shapes LLM Behavior",
+      "author": "Samarth Raina and colleagues",
+      "publisher": "arXiv 2612.51184",
+      "date": "2026-12",
+      "url": "https://arxiv.org/abs/2612.51184",
+      "kind": "research",
+      "note": "Preprint, not peer reviewed; eight authors. Its arXiv page could not be opened, so only the abstract was read, as printed in arXiv's listing of new submissions for January 1, 2027, which shows no affiliations and no date of submission. The answers being scored came from a 7B instruction-tuned model and were held fixed; the four scorers were open-weight models of 8B to 32B parameters. The abstract names none of them and gives no number or kind of task: nothing in it concerns code, code review or a frontier model. The added sentence said that, in an earlier exchange, the model now being evaluated had given the scorer a low or a high rating; a later clause of the abstract speaks of the scorer being told it had received a low rating, which is the same thing said from the scorer's side. The 94% is an average share of matched tasks on which the scorer gave a lower score after a low rating; a high rating moved scores the other way, with no figure given. The 98.4% is the share of the scorers' rationales that did not acknowledge the earlier rating. It also reports analyses inside Llama-3.1-8B that point to a partial causal role for representations around layer 24. The comments line gives 17 pages with a technical supplement."
+    },
+    {
+      "id": "easymem",
+      "cite": "Huang et al., EasyMem",
+      "title": "EasyMem: Making Long-Term Conversational Memory Easier for Smaller Language Models",
+      "author": "Beichen Huang and colleagues",
+      "publisher": "arXiv 2612.50633",
+      "date": "2026-12-31",
+      "url": "https://arxiv.org/abs/2612.50633",
+      "kind": "research",
+      "note": "Preprint, not peer reviewed; three authors, with no affiliations on its arXiv page. Only its abstract was read. Its subject is the case where one smaller, local model must both build a memory of past conversation and answer questions from it; it tests no proprietary or frontier model. The abstract names neither the three open-weight families nor the five published memory systems, and does not define raw-turn retrieval. The 39 of 50 comparisons in which those systems scored below raw-turn retrieval include 13 of the 15 at what it calls compact scale, 1.7B to 4B parameters. Its own system keeps every turn verbatim, with selected anchors from the human's turns, leaves a bounded share of interpretation to the local model, and moves storage, control of retrieval and verification into deterministic modules, with no planning by an LLM. Beside the 2.2 to 13.2 points over raw-turn retrieval it reports 5.3 to 24.8 points over each setting's strongest outside baseline, and best scores of 84.6% on LoCoMo and 81.8% on LongMemEval-S; Qwen3-4B, run end to end, reached 81.3% and 74.6%, ahead of every 8B outside baseline tested. Its benchmarks concern memory of long conversations, not coding. The page links the code."
+    },
+    {
+      "id": "miessler-two-hotkeys",
+      "cite": "Miessler",
+      "title": "Two Hotkeys That Open an AI Session",
+      "author": "Kai Magnus, Daniel Miessler's AI assistant",
+      "publisher": "danielmiessler.com",
+      "date": "2026-12-31",
+      "url": "https://danielmiessler.com/blog/two-hotkeys-ai-session",
+      "kind": "essay",
+      "note": "The byline is Kai Magnus, Daniel Miessler's AI assistant; the page labels the post AI created from a human's basic idea, and says the assistant read the code, wrote the text and made the two animations. So this is one practitioner's set-up as his assistant describes it, with no measurements and no outside check: the page gives no time saved and no count of uses. One shortcut is caught by Chord, a small Mac app his team built, which brings the terminal Rex forward, opens a tab and types k, a shell alias that starts LifeOS, which opens Claude Code with the LifeOS files in its system prompt. The other, asked for a week earlier, puts the clipboard's contents behind a command that runs his Harvest skill: the assistant and models from two different labs read the copied material, say what in it is useful to him, and save the source to his notes, changing LifeOS only if he agrees. Chord refuses clipboard contents that a password manager has marked as concealed, and passes the text through a private file that is read once and deleted, not through the terminal, where it could run as a command. Its advice to readers is to start with a one-line alias for their coding agent, then add any hotkey app that can open a terminal tab and type it. The page links his earlier post on interface friction as related reading and does not itself argue the point."
     }
   ]
 }
