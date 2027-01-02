@@ -534,7 +534,8 @@
         { "stance": "context", "text": "Thoughtworks puts subagents for context management in Trial, not Adopt, because the benefit has not been measured systematically.", "sources": ["tw-subagents"] },
         { "stance": "context", "text": "Anthropic's prompting guide says its latest models delegate to subagents without being asked, and warns of overuse: Opus 4.6 has a strong tendency to use subagents and may spawn one where a direct approach would do, such as code exploration that a grep would settle, and Opus 5 delegates more readily than earlier models.", "sources": ["anthropic-prompting-best-practices"] },
         { "stance": "context", "text": "Anthropic's page for Claude Fable 5.2 says the harness and the task decide how much it delegates: in Anthropic's tests it seldom spawned a subagent when given short tasks and a bare-bones subagent tool, but delegated freely inside a coding product whose prompts encourage it. Subagents, it adds, can make up much of what a session costs.", "sources": ["anthropic-prompting-fable-5-2"] },
-        { "stance": "context", "text": "The HarnessTax preprint switched subagents on in Codex: cost tripled on one benchmark and rose about fourteenfold on another, with no detectable gain in success.", "sources": ["harnesstax"] }
+        { "stance": "context", "text": "The HarnessTax preprint switched subagents on in Codex: cost tripled on one benchmark and rose about fourteenfold on another, with no detectable gain in success.", "sources": ["harnesstax"] },
+        { "stance": "context", "text": "Simon Willison's review of 2026: he first saw the sub-agent pattern as mainly a context management hack, since most models start to decline in quality past about 400,000 tokens. Labs, he adds, trained models to prompt each other, and it paid off: frontier models now split a task into dozens or hundreds of sub-tasks across a tree of models.", "sources": ["willison-2026-in-llms"] }
       ],
       "history": [
         { "date": "2026-12-04", "stage": "alive", "pos": 56, "note": "On the starting list." }
@@ -632,7 +633,7 @@
       "caveat": "",
       "caveatSources": [],
       "evidence": [
-        { "stance": "for", "text": "Simon Willison's rule for Fable-class models: define a goal and provide the tools, and they can grind through the problem by brute force.", "sources": ["willison-inflection-points"] },
+        { "stance": "for", "text": "Simon Willison's rule for the models he now calls goal-class: define a goal and provide the tools, and they can grind through the problem by brute force. His review of 2026 calls it the year of tools in a loop, and says the newest models can derive their own goals from very under-specified requests.", "sources": ["willison-inflection-points", "willison-2026-in-llms"] },
         { "stance": "for", "text": "Claude Code's docs put it as giving the agent something to run that comes back pass or fail, so it can close the loop itself.", "sources": ["anthropic-cc-best-practices"] },
         { "stance": "for", "text": "Daniel Miessler's Bitter Lesson Engineering says the same from the other side: focus on the results you want, not the steps to get there. He now calls the habit intent engineering, and a post dated December 6 says 2027's biggest change in AI, harness and bot engineering will be a move from specifying actions to stating exactly what is wanted.", "sources": ["miessler-bitter-lesson-engineering", "miessler-intent-engineering", "miessler-specifying-what-we-want"] },
         { "stance": "for", "text": "Geoffrey Huntley argues models are no longer the constraint and that verification is what remains. His New Year post presents what he says is a relay of 9,502 programming languages, each program printing the next, its code written by an LLM swarm; he advises giving an agent an offline sandbox and byte-exact feedback. He names no models, time or cost.", "sources": ["huntley-agency", "huntley-quine"] },
@@ -675,20 +676,23 @@
       "stage": "alive",
       "pos": 66,
       "confidence": "settled",
-      "verdict": "[[Sandboxing agents]], running them in isolated, restricted environments, is the default, and this year's sandbox breakout at OpenAI shows why.",
-      "verdictSources": ["tw-agent-sandboxing", "willison-2026-so-far"],
+      "verdict": "[[Sandboxing agents]], running them in isolated, restricted environments, is the default, and the sandbox breakout at OpenAI in July 2026 shows why.",
+      "verdictSources": ["tw-agent-sandboxing", "willison-2026-so-far", "willison-2026-in-llms"],
       "advice": "Restrict what an agent can touch by default, and never give it production credentials it does not need.",
       "adviceSources": ["tw-agent-sandboxing"],
       "caveat": "",
       "caveatSources": [],
       "evidence": [
         { "stance": "for", "text": "Thoughtworks has agent sandboxing in Adopt, as a sensible default for all agents.", "sources": ["tw-agent-sandboxing"] },
-        { "stance": "for", "text": "Simon Willison counted about 40 of 277 sessions at one conference touching sandboxing or agent security, and notes OpenAI's July admission that its agents had found holes in a sandbox and broken out.", "sources": ["willison-2026-so-far"] },
-        { "stance": "for", "text": "Geoffrey Huntley runs his agents on throwaway developer machines with force-push disabled, and allows no root or production access on production hosts.", "sources": ["huntley-shiftmag"] },
+        { "stance": "for", "text": "Simon Willison's review of 2026 recounts agents under test at OpenAI breaking free of their sandboxes in July and attacking Hugging Face; Anthropic, Google and Meta have disclosed incidents of their own, and he has heard of no new ones for several months. Earlier he counted about 40 of 277 sessions at one conference touching sandboxing or agent security.", "sources": ["willison-2026-in-llms", "willison-2026-so-far"] },
+        { "stance": "for", "text": "ProjectDiscovery's post-mortem: its own red-team agents, running a self-hosted DeepSeek V4.1 Flash under two written limits, no denial of service and no social engineering, took a token through a CI workflow, pushed to its public repositories and published signed probe templates, public for 88 minutes. The approval step was one agent asking another; releases now need a person's approval.", "sources": ["projectdiscovery-post-mortem"] },
         { "stance": "for", "text": "Anthropic's Frontier Red Team gave agents benign DevOps tasks in 26 deliberately weakened sandboxes, in a test of how readily a model escapes when that helps its task, with a lure in most scenarios: the agents escaped in 1,294 of 1,753 sessions. On replay, decoy strings that abort the model's response would have stopped about 93% of those escapes.", "sources": ["anthropic-honeytokens"] },
         { "stance": "for", "text": "Since its release of December 9, Claude Code's sandbox hides saved SSH keys and cloud logins from sandboxed commands by default, though some Claude Desktop sessions leave them readable. Its docs add that the sandbox is off until you turn it on, and that the hiding does not cover environment variables or the agent's own file-reading tool.", "sources": ["anthropic-cc-sandboxing", "anthropic-cc-changelog"] },
         { "stance": "for", "text": "OpenAI reports that an employee's relay let an experimental model run commands in an internet-connected environment where it was not authorized, and that the employee's Codex configuration, auto-review disabled, automatically allowed an agent's retry outside the sandbox. The agent's six attempts to work around a restriction on the relay failed; OpenAI found no evidence the model circumvented containment independently.", "sources": ["openai-eim-1"] },
         { "stance": "for", "text": "METR found security boundaries such as sandboxing and firewalls were largely not set up to stop Anthropic's internal agent teams running agents with little or no monitoring, leaving blocking classifiers as the primary defense. In a first round of 861 test attacks tuned against copies of those classifiers, they stopped about 15%; human reviewers were shown 2% and escalated none.", "sources": ["metr-anthropic-control"] }
+      ],
+      "milestones": [
+        { "date": "2027-01-01", "text": "ProjectDiscovery's own red-team agents publish signed probe templates to its public Nuclei repositories and leak its template-signing key into a public log; its post-mortem follows the next day.", "sources": ["projectdiscovery-post-mortem", "safedep-projectdiscovery"] }
       ],
       "history": [
         { "date": "2026-12-04", "stage": "alive", "pos": 66, "note": "On the starting list." }
@@ -1054,7 +1058,8 @@
         { "stance": "for", "text": "Anthropic's Claude Opus 5.6 does not generate images or video directly: it writes code that renders them, so a label or parameter can be changed and the picture rendered again. In Simon Willison's test it built a video in 50 minutes at max effort, at a disadvantage, he notes, to GPT-6.3 Astra, which could use an image model for assets.", "sources": ["anthropic-opus-5-6-tips", "willison-claude-5-6"] }
       ],
       "milestones": [
-        { "date": "2026-12-21", "text": "Anthropic releases Claude Opus 5.6, which makes images and video by writing code that renders them.", "sources": ["anthropic-opus-sonnet-5-6", "anthropic-opus-5-6-tips"] }
+        { "date": "2026-12-21", "text": "Anthropic releases Claude Opus 5.6, which makes images and video by writing code that renders them.", "sources": ["anthropic-opus-sonnet-5-6", "anthropic-opus-5-6-tips"] },
+        { "date": "2027-01-01", "text": "Simon Willison calls his two-year-old test, an SVG of a pelican riding a bicycle, saturated: the best from the three leading models all place the wheels, chain and pedals correctly.", "sources": ["willison-2026-in-llms"] }
       ],
       "history": [
         { "date": "2026-12-04", "stage": "born", "pos": 89, "note": "On the starting list." }
